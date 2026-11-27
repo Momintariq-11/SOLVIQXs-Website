@@ -35,27 +35,22 @@ h1 em,h2 em{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:
 .js .rise.in{opacity:1;transform:none}
 /* == TOP BAR and its gliding highlight == */
 header{position:fixed;z-index:40;top:20px;left:50%;translate:-50% 0;width:min(1360px,calc(100% - 48px));height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 10px 0 28px}
-header:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;pointer-events:none;opacity:0;transform:scale(.965);background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) 34%,rgba(255,255,255,0) 72%,rgba(255,255,255,.18)) rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px) saturate(180%);backdrop-filter:blur(8px) saturate(180%);box-shadow:inset 1px 1.5px 0 rgba(255,255,255,.95),inset -1px -1.5px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.2),inset 10px 8px 18px -12px rgba(255,255,255,.95),inset -10px -8px 18px -12px rgba(255,255,255,.7),0 0 0 .5px rgba(14,19,24,.18),0 14px 34px -14px rgba(14,19,24,.38);transition:opacity .3s ease,transform .6s cubic-bezier(.3,2.1,.45,1)}
+header:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;pointer-events:none;opacity:0;transform:scale(.965);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(14,19,24,.1),0 1px 2px rgba(14,19,24,.04),0 12px 32px -8px rgba(14,19,24,.16);transition:opacity .3s ease,transform .6s cubic-bezier(.3,2.1,.45,1)}
 header.up:before{opacity:1;transform:scale(var(--sx,1),var(--sy,1))}
-/* over dark parts the glass is shaded a little, so white lettering stays readable */
-header.on-dark:before{background-color:rgba(14,19,24,.4)}
-header.on-dark .burger{color:#fff}
-header.on-dark .home{color:#fff}
-header.on-dark nav a{color:rgba(255,255,255,.9);text-shadow:0 0 3px #0E1318,0 0 7px #0E1318,0 0 14px #0E1318}
-header.on-dark nav a.sel{color:var(--em)}
+/* one frosted white bar with dark lettering everywhere; the current page is marked by green lettering */
 header .home{display:block;width:124px;flex:none;color:var(--char)}
 header .home svg{display:block;width:100%;height:auto}
 header nav{display:flex;gap:clamp(2px,.7vw,12px);position:relative}
-header nav a{position:relative;z-index:1;padding:11px 14px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#26323A;text-shadow:0 0 3px #fff,0 0 7px #fff,0 0 14px rgba(255,255,255,.9);transition:none}
+header nav a{position:relative;z-index:1;padding:11px 14px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#26323A;transition:color .3s}
+header nav a:hover{color:var(--char)}
 header nav a.sel{color:var(--em-ink)}
 .slide{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:translate .45s cubic-bezier(.5,0,.15,1),width .45s cubic-bezier(.5,0,.15,1),height .3s,opacity .25s}
 .slide.on{opacity:1}
 .slide.still{transition:opacity .25s}
-header nav .slide{border-radius:10px;background:rgba(19,201,138,.16)}
-header .btn{flex:none;min-height:48px;padding:0 22px;border-radius:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--em);color:var(--char)}
+header nav .slide{display:none}
+header .btn{flex:none;min-height:48px;padding:0 22px;border-radius:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--em);color:var(--char)}
+header .btn:after{content:"→"}
 header .btn:hover,header .btn:focus-visible{translate:0;color:#fff}
-header.on-dark .btn{--fill:#fff}
-header.on-dark .btn:hover,header.on-dark .btn:focus-visible{color:var(--char)}
 @media (max-width:1079px){
 header nav{gap:0}
 header nav a{padding:10px 9px;font-size:11.5px;letter-spacing:.08em}
@@ -535,9 +530,8 @@ header .btn{min-height:40px}
 .burger{display:grid;flex:none;margin-left:-4px}
 header nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:0;padding:10px;border-radius:17px;background:#fff;color:var(--char);box-shadow:var(--soft)}
 header.open nav{display:flex}
-header nav a,header.on-dark nav a{color:var(--char);text-shadow:none}
-header nav .slide{display:none}
-header nav a.on,header nav a.sel,header.on-dark nav a.on,header.on-dark nav a.sel{color:var(--char)}
+header nav a{color:var(--char)}
+header nav a.on,header nav a.sel{color:var(--char)}
 header nav a{padding:13px 18px;border-radius:11px;font-size:13px}
 header nav a.on{background:var(--em-soft)}
 }

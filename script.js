@@ -329,9 +329,6 @@
       clearTimeout(settle); settle = setTimeout(() => { header.style.removeProperty('--sy'); header.style.removeProperty('--sx'); }, 110);
     }
     lastY = scrollY;
-    // white lettering only when both the logo and the middle of the bar sit over something dark
-    const dark = [header.getBoundingClientRect().left + 80, innerWidth / 2].every((x) => { const el = document.elementsFromPoint(x, 54).find((e) => !header.contains(e)), tone = el && el.closest('[data-dark],[data-light]'); return !!(tone && tone.hasAttribute('data-dark')); });
-    header.classList.toggle('on-dark', dark);
     onScroll.forEach((f) => f(h));
     let on = ''; ['about', 'workflow', 'services', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
     links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
