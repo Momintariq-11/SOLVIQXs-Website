@@ -53,6 +53,9 @@ header nav{display:flex;gap:clamp(2px,.7vw,12px);position:relative}
 header nav a{position:relative;z-index:1;padding:11px 14px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#26323A;transition:color .3s}
 header nav a:hover{color:var(--char)}
 header nav a.sel{color:var(--em-ink)}
+/* the line under the green word: it draws itself from the left each time a word turns green */
+header nav a:after{content:"";position:absolute;left:14px;right:14px;bottom:2px;height:2px;border-radius:2px;background:var(--em);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+header nav a.sel:after{transform:none;transition:transform .55s cubic-bezier(.5,0,.15,1)}
 .slide{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:translate .45s cubic-bezier(.5,0,.15,1),width .45s cubic-bezier(.5,0,.15,1),height .3s,opacity .25s}
 .slide.on{opacity:1}
 .slide.still{transition:opacity .25s}
@@ -63,6 +66,7 @@ header .btn:hover,header .btn:focus-visible{translate:0;color:#fff}
 @media (max-width:1079px){
 header nav{gap:0}
 header nav a{padding:10px 9px;font-size:11.5px;letter-spacing:.08em}
+header nav a:after{left:9px;right:9px}
 header .home{width:108px}
 header .btn{padding:0 15px;font-size:11px}
 }
@@ -543,6 +547,7 @@ header nav a{color:var(--char)}
 header nav a.on,header nav a.sel{color:var(--char)}
 header nav a{padding:13px 18px;border-radius:11px;font-size:13px}
 header nav a.on{background:var(--em-soft)}
+header nav a:after{display:none}
 }
 .svc .fit{transition:transform .25s ease-out}
 .svc:hover .fit{transform:perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
