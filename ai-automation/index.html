@@ -28,9 +28,11 @@
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SOLVIQX", "item": "https://solviqx.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://solviqx.com/services/"}, {"@type": "ListItem", "position": 3, "name": "AI solutions and automation", "item": "https://solviqx.com/ai-automation/"}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<!-- lettering loads on the side, so the page shows without waiting for it -->
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap"></noscript>
 <!-- look: styles.css. behaviour: script.js (both shared by every page) -->
-<link rel="stylesheet" href="/styles.css?v=202611292300">
+<link rel="stylesheet" href="/styles.css?v=202611292400">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')})</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "@id": "https://solviqx.com/ai-automation/#webpage", "url": "https://solviqx.com/ai-automation/", "name": "AI Automation & AI Development in Pakistan — SOLVIQX", "description": "SOLVIQX builds AI automation, document reading, smart reports and AI features for businesses in Pakistan and abroad.", "inLanguage": "en", "dateModified": "2026-11-28", "isPartOf": {"@type": "WebSite", "name": "SOLVIQX", "url": "https://solviqx.com/"}, "about": {"@type": "Organization", "@id": "https://solviqx.com/#organization", "name": "SOLVIQX", "url": "https://solviqx.com/"}}
@@ -81,10 +83,10 @@
 <section class="c-block"><div class="wrap"><h2>More from the same team</h2><div class="c-grid"><a class="c-card rise" style="--i:0" href="/branding-design/"><h3>Branding &amp; design</h3><p>Identity, graphic design and more.</p></a>
       <a class="c-card rise" style="--i:1" href="/digital-marketing/"><h3>Digital marketing</h3><p>Google Ads, meta ads and more.</p></a>
       <a class="c-card rise" style="--i:2" href="/mobile-app-development/"><h3>iOS &amp; Android apps</h3><p>iPhone &amp; iPad apps, android &amp; foldable apps and more.</p></a></div></div></section>
-<section class="what" data-dark><div class="wrap"><h2>Have a project in mind?</h2><a class="go" href="/#contact">Talk to us <span aria-hidden="true">→</span></a></div></section>
+<section class="what"><div class="wrap"><h2>Have a project in mind?</h2><a class="go" href="/#contact">Talk to us <span aria-hidden="true">→</span></a></div></section>
 </main>
 <!-- FOOTER (the same in every page) -->
-<footer data-dark>
+<footer>
   <div class="wrap">
     <!-- footer columns: slogan, Explore links, We build links, contact and social -->
     <div class="fgrid">
@@ -113,6 +115,6 @@
     <div class="fend"><span>© <span id="year">2026</span> solviqx.com. All rights reserved.</span><a href="/services/">Services</a></div>
   </div>
 </footer>
-<script src="/script.js?v=202611292300"></script>
+<script src="/script.js?v=202611292400"></script>
 </body>
 </html>

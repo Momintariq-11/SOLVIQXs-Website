@@ -31,11 +31,12 @@
       const d = 'M' + X.map(([x, y]) => `${cx + x * size},${cy + y * size}`).join('L') + 'Z';
       cut.setAttribute('d', d); green.setAttribute('d', d); green.style.opacity = 1 - part((grow - .12) / .45);
     };
-    const play = () => { if (over) return; const start = performance.now(); const run = (now) => { const t = (now - start) / 1000; if (t >= 2.7) return finish(); draw(t); frame = requestAnimationFrame(run); }; frame = requestAnimationFrame(run); };
+    const play = () => { if (over) return; const start = performance.now(); const run = (now) => { const t = (now - start) / 1000 * 1.8; if (t >= 2.7) return finish(); draw(t); frame = requestAnimationFrame(run); }; frame = requestAnimationFrame(run); };
     intro.addEventListener('click', finish);
     ['keydown', 'wheel', 'touchmove'].forEach((name) => addEventListener(name, () => { if (!over) finish(); }, { passive: true, once: true }));
     // wait briefly for the lettering, never long
-    Promise.race([document.fonts.load('800 100px Orbitron'), new Promise((r) => setTimeout(r, 900))]).then(play, play);
+    const sheet = $('#fonts'), listed = new Promise((r) => { if (!sheet || sheet.media === 'all') r(); else sheet.addEventListener('load', r); });
+    Promise.race([listed.then(() => document.fonts.load('800 100px Orbitron')), new Promise((r) => setTimeout(r, 500))]).then(play, play);
   } else if (intro) intro.remove();
 
   const clamp = (v) => Math.min(Math.max(v, 0), 1);
@@ -223,7 +224,7 @@
       area.style.setProperty('--top', Math.max(34, Math.round((Math.max(H, h + 90) - h - dipAt(radius)) * .45)) + 'px');
       wheel.innerHTML = Array.from({ length: n }, (_, i) => plate(i)).join(''); plates = $$('span', wheel); place();
     };
-    deal(); document.fonts.ready.then(deal);
+    deal(); document.fonts.ready.then(deal); document.fonts.addEventListener('loadingdone', deal);
     addEventListener('resize', () => { if (innerWidth !== seenW || Math.abs(innerHeight - seenH) > 90) deal(); });
     // it holds under a mouse pointer on a computer, and under a resting finger on a phone
     const tick = (now) => {
@@ -368,6 +369,7 @@
   addEventListener('scroll', () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; scroll(); }); }, { passive: true });
   addEventListener('resize', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); });
   document.fonts.ready.then(() => { fitMega(); layout(); scroll(); menu.again(); });
+  document.fonts.addEventListener('loadingdone', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); });
   layout(); scroll();
 
   // phone menu button

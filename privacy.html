@@ -14,9 +14,11 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=202611280300">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<!-- lettering loads on the side, so the page shows without waiting for it -->
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap"></noscript>
 <!-- look: styles.css. behaviour: script.js (both shared by every page) -->
-<link rel="stylesheet" href="/styles.css?v=202611292300">
+<link rel="stylesheet" href="/styles.css?v=202611292400">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')})</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "@id": "https://solviqx.com/privacy#webpage", "url": "https://solviqx.com/privacy", "name": "Privacy Policy — SOLVIQX", "description": "How SOLVIQX handles your information, who owns the work we create for you, and our terms.", "inLanguage": "en", "dateModified": "2026-11-28", "isPartOf": {"@type": "WebSite", "name": "SOLVIQX", "url": "https://solviqx.com/"}, "about": {"@type": "Organization", "@id": "https://solviqx.com/#organization", "name": "SOLVIQX", "url": "https://solviqx.com/"}}
@@ -39,7 +41,7 @@
   <section class="p-top head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">PRIVACY</text></svg><h1>Privacy <em>Policy.</em></h1><p class="lead">Your information, your work and how we work together.</p><span class="p-date">Last updated: 27 November 2026</span></section>
   <div class="wrap p-legal">
     <!-- contents list: each link points to the section with the same id below -->
-    <nav class="p-toc" data-dark aria-label="On this page" data-dark>
+    <nav class="p-toc" aria-label="On this page">
       <b>Privacy</b><a href="#who">Who we are</a>
         <a href="#collect">What we collect</a>
         <a href="#reach">How it reaches us</a>
@@ -97,7 +99,7 @@
   </div>
 </main>
 <!-- FOOTER (the same in every page) -->
-<footer data-dark>
+<footer>
   <div class="wrap">
     <!-- footer columns: slogan, Explore links, We build links, contact and social -->
     <div class="fgrid">
@@ -126,6 +128,6 @@
     <div class="fend"><span>© <span id="year">2026</span> solviqx.com. All rights reserved.</span><a href="/services/">Services</a></div>
   </div>
 </footer>
-<script src="/script.js?v=202611292300"></script>
+<script src="/script.js?v=202611292400"></script>
 </body>
 </html>

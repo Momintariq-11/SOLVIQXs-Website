@@ -10,9 +10,11 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<!-- lettering loads on the side, so the page shows without waiting for it -->
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap"></noscript>
 <!-- look: styles.css. behaviour: script.js (both shared by every page) -->
-<link rel="stylesheet" href="/styles.css?v=202611292300">
+<link rel="stylesheet" href="/styles.css?v=202611292400">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')})</script>
 </head>
 <body>
@@ -33,7 +35,7 @@
 <section class="p-top head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">404</text></svg><h1>This page doesn't exist.</h1><p class="lead">The link may be broken, or the page may have moved.</p><div class="cta"><a class="btn em" href="/">Back to home <span aria-hidden="true">→</span></a><a class="btn white" href="/#services"><span>Our capabilities</span></a></div></section>
 </main>
 <!-- FOOTER (the same in every page) -->
-<footer data-dark>
+<footer>
   <div class="wrap">
     <!-- footer columns: slogan, Explore links, We build links, contact and social -->
     <div class="fgrid">
@@ -62,6 +64,6 @@
     <div class="fend"><span>© <span id="year">2026</span> solviqx.com. All rights reserved.</span><a href="/services/">Services</a></div>
   </div>
 </footer>
-<script src="/script.js?v=202611292300"></script>
+<script src="/script.js?v=202611292400"></script>
 </body>
 </html>
