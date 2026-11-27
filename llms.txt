@@ -1,0 +1,206 @@
+# SOLVIQX
+
+> SOLVIQX is a software house based in Faisalabad, Punjab, Pakistan. It builds mobile and desktop apps, websites, SaaS products, web apps and AI automation for startups, B2B companies and growing businesses, and handles branding and digital marketing with the same team.
+
+## Company facts
+
+- Name: SOLVIQX
+- Type: Software house and IT company
+- Founder & CEO: Muhammad Momin Tariq
+- Based in: Faisalabad, Punjab, Pakistan
+- Works with: startups, B2B companies and growing businesses in Pakistan and worldwide, mostly remotely
+- Website: https://solviqx.com/
+- Email: team@solviqx.com
+- LinkedIn: https://www.linkedin.com/company/solviqx/
+- Instagram: https://www.instagram.com/solviqx/
+- GitHub: https://github.com/solviqx
+- Crunchbase: https://www.crunchbase.com/organization/solviqx
+- Behance: https://www.behance.net/5b0bdd2b
+
+## Services
+
+### Mobile apps
+
+SOLVIQX designs and builds iOS and Android apps for businesses in Pakistan and abroad: apps your customers use, and apps your own team works in, from the first screen to the app stores.
+
+- iPhone & iPad apps: Quick, clean Apple apps designed around how people actually use a phone.
+- Android & foldable apps: Layouts that work on small phones, large phones and foldable screens.
+- Customer apps: Ordering, booking and payment journeys that are easy to finish.
+- Team apps: Approvals, field reports and daily tasks for staff on the move.
+
+Page: https://solviqx.com/mobile-app-development/
+
+### Desktop and POS software
+
+SOLVIQX builds custom Mac and Windows software for the counter, the office and the store: point of sale, stock and accounts systems shaped around the way your business already works.
+
+- Point of sale: Billing, receipts and daily closing at the counter.
+- Stock & accounts: Items, purchases, ledgers and balances in one place.
+- Works offline: The counter keeps running without internet and syncs later.
+- Connected hardware: Printers, barcode scanners and cash drawers.
+
+Page: https://solviqx.com/pos-desktop-software/
+
+### Websites
+
+SOLVIQX designs and develops distinctive, fast websites for businesses in Pakistan and abroad, including company websites, online stores and landing pages that give every visitor a clear next step.
+
+- Business websites: Your services explained clearly, with easy ways to enquire.
+- Online stores: Products, cart and payments.
+- Landing pages: One page with one goal, for a campaign or a launch.
+- Search ready: Fast pages, clean structure and the SEO basics.
+
+Page: https://solviqx.com/website-development/
+
+### Web apps and SaaS
+
+SOLVIQX builds web applications and SaaS products: software for your own operations, or a product you sell by subscription, with dashboards, ledgers and management systems.
+
+- SaaS products: Sign-up, plans, billing and an admin panel.
+- Dashboards: Live figures at a glance.
+- Ledgers: Income, expenses and balances you can trust.
+- Management systems: Orders, stock, staff and customers in one system.
+
+Page: https://solviqx.com/saas-web-app-development/
+
+### AI solutions and automation
+
+SOLVIQX builds AI that takes repetitive work off your team: automation that reads documents, fills in records, sorts requests, summarises reports and follows up, plus AI features inside your own software.
+
+- Workflow automation: Tasks move to the next step on their own.
+- Document reading: Invoices and forms turned into clean entries.
+- Smart reports: Summaries prepared on a schedule.
+- AI features: Search and suggestions inside your product.
+
+Page: https://solviqx.com/ai-automation/
+
+### Branding and design
+
+SOLVIQX creates brands people remember: logo and identity, graphic design, packaging and video editing, kept consistent everywhere your business appears.
+
+- Identity: Logo, colour and type.
+- Graphic design: Social posts, print and presentations.
+- Packaging: Labels and boxes prepared for print.
+- Video editing: Reels and product videos.
+
+Page: https://solviqx.com/branding-design/
+
+### Digital marketing
+
+SOLVIQX runs campaigns across search, social media and email, including Google Ads and Meta Ads, with clear reporting so you can see what your spending does.
+
+- Google Ads: Be found when people search.
+- Meta Ads: Reach people on Facebook and Instagram.
+- Email: Newsletters and follow-ups.
+- Social media: Calendar, posts and replies.
+
+Page: https://solviqx.com/digital-marketing/
+
+## How a project runs
+
+1. Understand: We map your workflow, your users and the real problem before writing a line of code.
+2. Plan: Must-haves, the right technology, a timeline and a clear quote.
+3. Build: Design and development in stages, with demos you can try and give feedback on.
+4. Launch & support: Deployment, training for your team, fixes and improvements as you grow.
+
+## Ownership
+
+The client's design is theirs. Nothing from a project is used without the client's permission.
+
+## Questions and answers
+
+### What is SOLVIQX?
+
+SOLVIQX is a software house based in Faisalabad, Punjab, Pakistan. It builds mobile and desktop apps, websites, SaaS products, web apps and AI automation for startups, B2B companies and growing businesses, and handles branding and digital marketing with the same team.
+
+### Who founded SOLVIQX?
+
+Muhammad Momin Tariq is the Founder & CEO of SOLVIQX.
+
+### Where is SOLVIQX based?
+
+In Faisalabad, Punjab, Pakistan. We work with businesses across Pakistan and in other countries, mostly remotely.
+
+### What services does SOLVIQX offer?
+
+iOS and Android apps, Mac and Windows software including point of sale, websites, web apps and SaaS products, AI solutions and automation, branding and design, and digital marketing.
+
+### How do I contact SOLVIQX?
+
+Use the project form on solviqx.com or write to team@solviqx.com.
+
+### What kind of products do you build?
+
+iOS and Android apps, Mac and Windows software, websites, web apps and SaaS products including ledgers and management systems, AI solutions, and the branding and marketing around them.
+
+### Which industries do you work with?
+
+Any business where software can remove manual work or open a new way to sell, such as retail, food, education, services, B2B companies and startups.
+
+### Do you build for both iPhone and Android?
+
+Yes. We build apps for iOS and Android, whether they are for your customers or for your own team.
+
+### Can you build a system around how we already work?
+
+Yes. We start with your workflow, your users and the problem, then design the product around them.
+
+### What can AI do for my business?
+
+It can read documents, fill in records, sort requests, summarise reports and automate follow-ups. We can also add AI features inside your software.
+
+### How do we start?
+
+Send us the form or an email. We talk through what you need, then share a plan, a timeline and a quote.
+
+### How much does a project cost?
+
+It depends on what it needs to do. After a short conversation, we send a clear quote that separates must-have features from optional extras.
+
+### How long does a project take?
+
+A simple website is much quicker than a custom management system. You get a timeline before any work starts, and progress demos along the way.
+
+### Do you work with clients in other countries?
+
+Yes. We work with businesses anywhere in the world.
+
+### Can you improve what we already have?
+
+Yes. We review it, explain what works and what does not, and recommend whether to improve it or rebuild.
+
+### Do you support us after launch?
+
+Yes. We help with deployment, fix issues and keep improving the system as your business grows.
+
+### Will you train our team?
+
+Yes. Training is part of the launch, so your team is comfortable using what we build.
+
+### Can we add features later?
+
+Yes. We plan products so new features can be added as your needs change.
+
+### Do you handle marketing once the product is live?
+
+Yes. Search and social ads, email, social media and content are handled by the same team.
+
+### What if something stops working?
+
+Write to team@solviqx.com with what you saw, and we will look into it and fix it.
+
+## Pages
+
+- https://solviqx.com/
+- https://solviqx.com/about/
+- https://solviqx.com/services/
+- https://solviqx.com/mobile-app-development/
+- https://solviqx.com/pos-desktop-software/
+- https://solviqx.com/website-development/
+- https://solviqx.com/saas-web-app-development/
+- https://solviqx.com/ai-automation/
+- https://solviqx.com/branding-design/
+- https://solviqx.com/digital-marketing/
+- https://solviqx.com/software-house-pakistan/
+- https://solviqx.com/software-house-faisalabad/
+- https://solviqx.com/privacy

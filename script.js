@@ -2,7 +2,6 @@
 
    WHERE TO CHANGE THINGS (search for "EDIT:")
      front page plates ......... offer and PLATE: names, colours, one line each
-     questions and answers ..... FAQ (also copy changes into index.html, for search engines)
      form delivery key ......... FORM_KEY
      sample pictures on cards .. ART and the app screens above it
 */
@@ -234,33 +233,7 @@
     new IntersectionObserver(([e]) => { away = !e.isIntersecting; }).observe($('.hero'));
 
     /* ---------- FAQs by topic ---------- */
-    // EDIT: questions and answers, grouped by tab. Format: ['Question', 'Answer'],
-    const FAQ = {
-      'Products': [
-        ['What kind of products do you build?', 'iOS and Android apps, Mac and Windows software, websites, web apps and SaaS products including ledgers and management systems, AI solutions, and the branding and marketing around them.'],
-        ['Which industries do you work with?', 'Any business where software can remove manual work or open a new way to sell, such as retail, food, education, services, B2B companies and startups.'],
-        ['Do you build for both iPhone and Android?', 'Yes. We build apps for iOS and Android, whether they are for your customers or for your own team.'],
-        ['Can you build a system around how we already work?', 'Yes. We start with your workflow, your users and the problem, then design the product around them.'],
-        ['What can AI do for my business?', 'It can read documents, fill in records, sort requests, summarise reports and automate follow-ups. We can also add AI features inside your software.'],
-      ],
-      'Working with us': [
-        ['How do we start?', 'Send us the form or an email. We talk through what you need, then share a plan, a timeline and a quote.'],
-        ['How much does a project cost?', 'It depends on what it needs to do. After a short conversation, we send a clear quote that separates must-have features from optional extras.'],
-        ['How long does a project take?', 'A simple website is much quicker than a custom management system. You get a timeline before any work starts, and progress demos along the way.'],
-        ['Do you work with clients in other countries?', 'Yes. We work with businesses anywhere in the world.'],
-        ['Can you improve what we already have?', 'Yes. We review it, explain what works and what does not, and recommend whether to improve it or rebuild.'],
-      ],
-      'After launch': [
-        ['Do you support us after launch?', 'Yes. We help with deployment, fix issues and keep improving the system as your business grows.'],
-        ['Will you train our team?', 'Yes. Training is part of the launch, so your team is comfortable using what we build.'],
-        ['Can we add features later?', 'Yes. We plan products so new features can be added as your needs change.'],
-        ['Do you handle marketing once the product is live?', 'Yes. Search and social ads, email, social media and content are handled by the same team.'],
-        ['What if something stops working?', 'Write to team@solviqx.com with what you saw, and we will look into it and fix it.'],
-      ],
-    };
     const tabs = $('#tabs'), panels = $('#panels');
-    tabs.innerHTML = Object.keys(FAQ).map((t, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${t}</button>`).join('');
-    panels.innerHTML = Object.values(FAQ).map((list, i) => `<div class="panel ${i ? '' : 'on'}" role="tabpanel">${list.map(([q, a], j) => `<div class="faq"><button type="button" aria-expanded="false">${q}<i></i></button><div class="ans"><div><p>${a}</p></div></div></div>`).join('')}</div>`).join('');
     tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('button', tabs).forEach((x) => x.setAttribute('aria-selected', x === b)); $$('.panel', panels).forEach((p, i) => p.classList.toggle('on', i === +b.dataset.i)); });
     panels.addEventListener('click', (e) => { const b = e.target.closest('.faq button'); if (!b) return; const f = b.parentElement, open = !f.classList.contains('open'); $$('.faq', f.parentElement).forEach((x) => { const on = open && x === f; x.classList.toggle('open', on); $('button', x).setAttribute('aria-expanded', on); }); });
 
@@ -335,7 +308,6 @@
       const stack = $('.stack'), gap = parseFloat(getComputedStyle(stack).rowGap);
       scrollTo({ top: stack.getBoundingClientRect().top + scrollY + tiles.slice(0, i).reduce((sum, t) => sum + t.offsetHeight + gap, 0) - parseFloat(tiles[i].style.top), behavior });
     };
-    $$('a[href^="#service-"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goCraft(+a.hash.slice(9)); }));
     const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services', '#work': '#services' };
     const forward = () => { const to = OLD[location.hash]; if (to) { history.replaceState(null, '', to); document.querySelector(to).scrollIntoView(); } };
     addEventListener('hashchange', forward); forward();
