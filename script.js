@@ -12,29 +12,6 @@
   const clamp = (v) => Math.min(Math.max(v, 0), 1);
   const header = $('header'), navBox = $('header nav'), links = $$('header nav a'), burger = $('.burger');
 
-  /* ---------- liquid glass: a map that bends the page along the edges of the top bar ---------- */
-  const refracts = !!window.chrome && !/iP(hone|ad|od)/.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url(#liquid)');
-  const glassMap = () => {
-    const w = header.offsetWidth, h = header.offsetHeight, r = innerWidth <= 900 ? 17 : 18, edge = 22;
-    if (!w || !h) return;
-    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), img = g.createImageData(w, h);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const qx = Math.abs(x + .5 - w / 2) - (w / 2 - r), qy = Math.abs(y + .5 - h / 2) - (h / 2 - r);
-      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy);
-      const depth = r - (len + Math.min(Math.max(qx, qy), 0));          // distance in from the edge
-      let nx = 0, ny = 0; if (len > 0) { nx = ox / len; ny = oy / len; } else if (qx > qy) nx = 1; else ny = 1;
-      const k = Math.pow(Math.max(0, 1 - Math.max(depth, 0) / edge), 2), i = (y * w + x) * 4;
-      img.data[i] = 128 - Math.sign(x - w / 2) * nx * k * 127; img.data[i + 1] = 128 - Math.sign(y - h / 2) * ny * k * 127; img.data[i + 2] = 128; img.data[i + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
-    const m = $('#lmap'); m.setAttribute('width', w); m.setAttribute('height', h); m.setAttribute('href', c.toDataURL());
-  };
-  if (refracts) {
-    // the filter that does the bending (added here so the pages do not each carry a copy)
-    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="0" y="0" width="100%" height="100%" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage id="lmap" x="0" y="0" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="d0"/><feColorMatrix in="d0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c0"/><feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" result="d1"/><feColorMatrix in="d1" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c1"/><feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G" result="d2"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c2"/><feBlend mode="screen" in="c0" in2="c1" result="c01"/><feBlend mode="screen" in="c01" in2="c2"/></filter></svg>`);
-    header.classList.add('refract');
-  }
-
   /* ---------- the big words: natural letter shapes, sized to run almost edge to edge ---------- */
   const megas = $$('.mega');
   const fitMega = () => megas.forEach((m) => {
@@ -360,10 +337,12 @@
     links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
     if (chosen) release(200); else if (!navBox.matches(':hover')) menu.rest();
   };
-  addEventListener('scroll', scroll, { passive: true });
-  addEventListener('resize', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); if (refracts) glassMap(); });
+  // at most once per screen refresh, however many scroll events arrive
+  let waiting = false;
+  addEventListener('scroll', () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; scroll(); }); }, { passive: true });
+  addEventListener('resize', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); });
   document.fonts.ready.then(() => { fitMega(); layout(); scroll(); menu.again(); });
-  layout(); scroll(); if (refracts) glassMap();
+  layout(); scroll();
 
   // phone menu button
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', header.classList.toggle('open')));
