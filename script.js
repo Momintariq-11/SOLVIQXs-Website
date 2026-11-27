@@ -10,12 +10,13 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const clamp = (v) => Math.min(Math.max(v, 0), 1);
-  const header = $('header'), footer = $('footer'), main = $('main'), navBox = $('header nav'), links = $$('header nav a'), burger = $('.burger');
+  const header = $('header'), navBox = $('header nav'), links = $$('header nav a'), burger = $('.burger');
 
   /* ---------- liquid glass: a map that bends the page along the edges of the top bar ---------- */
   const refracts = !!window.chrome && !/iP(hone|ad|od)/.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url(#liquid)');
   const glassMap = () => {
-    const w = header.offsetWidth, h = header.offsetHeight, r = innerWidth <= 900 ? 17 : 18, edge = 19;
+    const w = header.offsetWidth, h = header.offsetHeight, r = innerWidth <= 900 ? 17 : 18, edge = 22;
+    if (!w || !h) return;
     const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), img = g.createImageData(w, h);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const qx = Math.abs(x + .5 - w / 2) - (w / 2 - r), qy = Math.abs(y + .5 - h / 2) - (h / 2 - r);
@@ -30,7 +31,7 @@
   };
   if (refracts) {
     // the filter that does the bending (added here so the pages do not each carry a copy)
-    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="0" y="0" width="100%" height="100%" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage id="lmap" x="0" y="0" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="d0"/><feColorMatrix in="d0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c0"/><feDisplacementMap in="SourceGraphic" in2="map" scale="43" xChannelSelector="R" yChannelSelector="G" result="d1"/><feColorMatrix in="d1" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c1"/><feDisplacementMap in="SourceGraphic" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G" result="d2"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c2"/><feBlend mode="screen" in="c0" in2="c1" result="c01"/><feBlend mode="screen" in="c01" in2="c2"/></filter></svg>`);
+    document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="liquid" x="0" y="0" width="100%" height="100%" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage id="lmap" x="0" y="0" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="d0"/><feColorMatrix in="d0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c0"/><feDisplacementMap in="SourceGraphic" in2="map" scale="44" xChannelSelector="R" yChannelSelector="G" result="d1"/><feColorMatrix in="d1" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c1"/><feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G" result="d2"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c2"/><feBlend mode="screen" in="c0" in2="c1" result="c01"/><feBlend mode="screen" in="c01" in2="c2"/></filter></svg>`);
     header.classList.add('refract');
   }
 
@@ -42,7 +43,7 @@
     t.style.fontSize = size + 'px'; t.style.letterSpacing = gap + 'px'; t.setAttribute('y', size * .72);
     m.style.height = size * .67 + 'px'; m.closest('section').style.setProperty('--mh', size * .67 + 'px');
   });
-  document.fonts.load('700 100px "IBM Plex Sans"').then(fitMega, fitMega);
+  document.fonts.load('800 100px Orbitron').then(fitMega, fitMega);
 
   /* ---------- the gliding highlight ---------- */
   const glide = (box, current) => {
@@ -245,8 +246,9 @@
       e.preventDefault(); const f = e.target, note = $('.note', f);
       const data = { ...Object.fromEntries(new FormData(f)), subject: 'Project inquiry', access_key: FORM_KEY };
       send.disabled = true; note.textContent = 'Sending…';
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
       try {
-        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const res = await fetch('https://api.web3forms.com/submit', { signal: stop.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
         if (!(await res.json()).success) throw new Error('not accepted');
         f.reset();
         note.textContent = 'Sent. We will reply to you by email.';
@@ -254,7 +256,7 @@
         // what was typed stays in the form
         note.innerHTML = 'Not sent. Please try again, or email <a href="mailto:team@solviqx.com"><b>team@solviqx.com</b></a>';
       }
-      send.disabled = false;
+      clearTimeout(timer); send.disabled = false;
     });
 
     /* ---------- founder quote: [bracketed] phrases are highlighted; words darken with the scroll ---------- */
@@ -293,12 +295,9 @@
     };
     onLayout.push(stackCards);
     onScroll.push((h) => {
-      // a card with the next one on top of it is not drawn: less work, so fast scrolling does not leave half-drawn cards
-      const tops = tiles.map((t) => t.getBoundingClientRect().top);
-      tiles.forEach((t, i) => t.classList.toggle('buried', tops[i + 1] - tops[i] < 40));
       const q = quote.getBoundingClientRect(), p = clamp((h * .86 - q.top) / (q.height * .6 + h * .2));
       words.forEach((w, i) => w.classList.toggle('lit', i < p * words.length));
-      const s = steps.getBoundingClientRect(), sp = clamp((h * .85 - s.top) / Math.max(s.height * .85, h * .35));
+      const s = steps.getBoundingClientRect(), sp = clamp((h * .96 - s.top) / Math.max(s.height * .85, h * .35));
       lis.forEach((li, i) => li.classList.toggle('on', sp > i / 4 + .06));
     });
     // on a computer, the service pictures lean gently toward the pointer
@@ -311,6 +310,7 @@
       const stack = $('.stack'), gap = parseFloat(getComputedStyle(stack).rowGap);
       scrollTo({ top: stack.getBoundingClientRect().top + scrollY + tiles.slice(0, i).reduce((sum, t) => sum + t.offsetHeight + gap, 0) - parseFloat(tiles[i].style.top), behavior });
     };
+    tiles.forEach((t, i) => t.addEventListener('focusin', (e) => { try { if (e.target.matches(':focus-visible')) goCraft(i); } catch (err) { goCraft(i); } }));
     const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services', '#work': '#services' };
     const forward = () => { const to = OLD[location.hash]; if (to) { history.replaceState(null, '', to); document.querySelector(to).scrollIntoView(); } };
     addEventListener('hashchange', forward); forward();
@@ -336,11 +336,9 @@
   }
 
   /* ================= every page ================= */
-  // sizes things to the screen; the footer is revealed from behind the page when it fits
+  // sizes things to the screen
   const layout = () => {
     onLayout.forEach((f) => f());
-    const room = footer.offsetHeight < innerHeight - 40;
-    footer.classList.toggle('static', !room); main.style.marginBottom = room ? footer.offsetHeight + 'px' : '0';
   };
   let lastY = scrollY, settle;
   // top bar: appears as glass once scrolled, white over dark parts, marks the current page
@@ -357,8 +355,6 @@
     // white lettering only when both the logo and the middle of the bar sit over something dark
     const dark = [header.getBoundingClientRect().left + 80, innerWidth / 2].every((x) => { const el = document.elementsFromPoint(x, 54).find((e) => !header.contains(e)), tone = el && el.closest('[data-dark],[data-light]'); return !!(tone && tone.hasAttribute('data-dark')); });
     header.classList.toggle('on-dark', dark);
-    // the footer waits behind the page: drawn only near the end, so it can never show through higher up
-    footer.style.opacity = footer.classList.contains('static') || main.getBoundingClientRect().bottom < h * 1.5 ? '' : '0';
     onScroll.forEach((f) => f(h));
     let on = ''; ['about', 'workflow', 'services', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
     links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
@@ -366,7 +362,6 @@
   };
   addEventListener('scroll', scroll, { passive: true });
   addEventListener('resize', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); if (refracts) glassMap(); });
-  new ResizeObserver(layout).observe(footer);
   document.fonts.ready.then(() => { fitMega(); layout(); scroll(); menu.again(); });
   layout(); scroll(); if (refracts) glassMap();
 
