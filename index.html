@@ -868,7 +868,7 @@ footer.static{position:relative}
   document.fonts.ready.then(() => { layout(); scroll(); });
   layout(); scroll(); if (refracts) glassMap();
   const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services', '#work': '#services' };
-  const forward = () => { if (OLD[location.hash]) { history.replaceState(null, '', OLD[location.hash]); document.querySelector(OLD[location.hash]).scrollIntoView(); } };
+  const forward = () => { const to = OLD[location.hash]; if (to) { history.replaceState(null, '', to); document.querySelector(to).scrollIntoView(); } };
   addEventListener('hashchange', forward); forward();
   // arriving from another page with #section in the address: land on it once everything has its size
   if (location.hash) document.fonts.ready.then(() => requestAnimationFrame(() => {
@@ -894,6 +894,10 @@ footer.static{position:relative}
   const giant = $('.giant');
   giant.addEventListener('pointermove', (e) => { const r = giant.getBoundingClientRect(); giant.style.setProperty('--x', e.clientX - r.left + 'px'); giant.style.setProperty('--y', e.clientY - r.top + 'px'); });
   $('#year').textContent = new Date().getFullYear();
+  // keep the address clean: scroll to the section, then drop the #name
+  const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+  addEventListener('hashchange', clean);
+  document.fonts.ready.then(() => requestAnimationFrame(clean));
 })();
 </script>
 </body>

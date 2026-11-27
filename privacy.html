@@ -532,6 +532,10 @@ footer.static{position:relative}
   const giant = $('.giant');
   giant.addEventListener('pointermove', (e) => { const r = giant.getBoundingClientRect(); giant.style.setProperty('--x', e.clientX - r.left + 'px'); giant.style.setProperty('--y', e.clientY - r.top + 'px'); });
   $('#year').textContent = new Date().getFullYear();
+  // keep the address clean: scroll to the section, then drop the #name
+  const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+  addEventListener('hashchange', clean);
+  document.fonts.ready.then(() => requestAnimationFrame(clean));
 })();
 </script>
 </body>
