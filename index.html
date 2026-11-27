@@ -37,13 +37,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <!-- look: styles.css. behaviour: script.js (both shared by every page) -->
-<link rel="stylesheet" href="/styles.css?v=202611292100">
+<link rel="stylesheet" href="/styles.css?v=202611292200">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')})</script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "@id": "https://solviqx.com/#webpage", "url": "https://solviqx.com/", "name": "SOLVIQX — Software Company in Pakistan | Apps, SaaS & AI", "description": "SOLVIQX is a software house in Pakistan building mobile and desktop apps, websites, SaaS, web apps and AI automation, with branding and marketing in-house.", "inLanguage": "en", "dateModified": "2026-11-28", "isPartOf": {"@type": "WebSite", "name": "SOLVIQX", "url": "https://solviqx.com/"}, "about": {"@type": "Organization", "@id": "https://solviqx.com/#organization", "name": "SOLVIQX", "url": "https://solviqx.com/"}}
 </script>
+<!-- welcome screen: home page only, once per visit; not for links to a section, visitors coming from another page of this site, or motion turned off. It removes itself even if script.js fails -->
+<script>try{var d=document.documentElement;if(!location.hash&&!sessionStorage.getItem('welcomed')&&document.referrer.indexOf(location.origin)!==0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('welcomed','1');d.classList.add('intro-on');setTimeout(function(){d.classList.remove('intro-on')},6000)}}catch(e){}</script>
 </head>
 <body>
+
+<!-- WELCOME: letters rise, the X grows and the page is seen through it (animation in script.js) -->
+<div class="intro" aria-hidden="true">
+  <svg><mask id="intro-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/><path class="cut" fill="#000"/></mask><rect width="100%" height="100%" fill="#0E1318" mask="url(#intro-hole)"/><path class="green" fill="#13C98A"/></svg>
+  <div class="words"><small>WELCOME TO</small><b><span>S</span><span>O</span><span>L</span><span>V</span><span>I</span><span>Q</span><span>X</span></b></div>
+</div>
 
 <!-- TOP BAR (the same in every page): logo, page names, project button, phone menu button -->
 <header>
@@ -235,6 +243,6 @@
   </div>
 </footer>
 
-<script src="/script.js?v=202611292100"></script>
+<script src="/script.js?v=202611292200"></script>
 </body>
 </html>

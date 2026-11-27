@@ -22,6 +22,8 @@ Run locally: `python3 -m http.server 8000`, then open http://localhost:8000.
 
 The contact form is delivered by email through Web3Forms (free plan). Its key is `FORM_KEY` in `script.js`.
 
+The home page opens with a short welcome (once per visit): markup in `index.html`, animation in `script.js`, look in `styles.css`.
+
 ## Changing text
 
 - Headlines, cards, steps, founder note: `index.html` (each part is labelled).
