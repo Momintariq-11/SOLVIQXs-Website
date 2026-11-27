@@ -9,76 +9,58 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"></noscript>
-<style>
-  :root { --charcoal: #0E1318; --emerald: #13C98A; --offwhite: #F8F8F8; --display: 'Space Grotesk', system-ui, sans-serif; --body: 'DM Sans', system-ui, sans-serif; --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
-  * { box-sizing: border-box; }
-  html { scrollbar-width: none; }
-  html::-webkit-scrollbar { display: none; }
-  body { margin: 0; min-height: 100vh; background: var(--charcoal); color: var(--offwhite); font-family: var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-
-  .grid-bg { position: fixed; inset: 0; pointer-events: none;
-    background-image: linear-gradient(rgba(248,248,248,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(248,248,248,.045) 1px, transparent 1px);
-    background-size: 64px 64px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 80%);
-            mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 30%, transparent 80%); }
-
-  .bar { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 10px 10px clamp(22px, 2.6vw, 36px); border-radius: 999px; background: rgba(14,19,24,.74); border: 1px solid rgba(248,248,248,.14);
-    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
-  .bar img { height: 22px; width: auto; display: block; }
-
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 14px 30px; border-radius: 999px;
-    font: 600 16px/1 var(--body); text-decoration: none; transition: transform .2s ease, border-color .2s, color .2s; }
-  .btn:hover { transform: translateY(-2px); }
-  .btn-primary { background: var(--emerald); color: var(--charcoal); }
-  .btn-ghost { border: 1.5px solid rgba(248,248,248,.35); color: var(--offwhite); }
-  .btn-ghost:hover { border-color: var(--emerald); color: var(--emerald); }
-  .bar .btn { min-height: 44px; padding: 11px 22px; font-size: 15px; }
-
-  main { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px 80px; }
-
-  .code { position: relative; font-family: var(--display); font-weight: 700; line-height: .9; letter-spacing: -.05em;
-    font-size: clamp(120px, 24vw, 300px); color: transparent; -webkit-text-stroke: 1.5px rgba(248,248,248,.22); user-select: none; }
-  .code .mid { color: var(--emerald); -webkit-text-stroke: 0; }
-  .glitch { animation: glitch 4.5s steps(1) infinite; display: inline-block; }
-  @keyframes glitch { 0%, 92%, 100% { transform: none; } 93% { transform: translate(-6px, 2px) skewX(-8deg); } 95% { transform: translate(5px, -2px); } 97% { transform: translate(-2px, 0) skewX(4deg); } }
-
-
-  h1 { margin: 0 0 14px; font-family: var(--display); font-weight: 600; font-size: clamp(30px, 4.2vw, 52px); letter-spacing: -.03em; line-height: 1.05; }
-  p.sub { margin: 0 auto 36px; max-width: 520px; font-size: 18px; line-height: 1.6; color: rgba(248,248,248,.72); }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-
-  .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
-  :focus-visible { outline: 2px solid var(--emerald); outline-offset: 3px; }
-  @media (max-width: 600px) { .bar .btn { padding: 10px 16px; font-size: 14px; } .bar img { height: 17px; } }
-  @media (prefers-reduced-motion: reduce) { .rise, .glitch { animation: none; } }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600&family=IBM+Plex+Sans:wght@700&display=swap" rel="stylesheet">
+<!-- look: styles.css. behaviour: script.js (both shared by every page) -->
+<link rel="stylesheet" href="/styles.css?v=202611280300">
+<script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')})</script>
 </head>
 <body>
-<div class="grid-bg" aria-hidden="true"></div>
-
-<header class="bar">
-  <a href="/" aria-label="SOLVIQX home"><img src="/assets/wordmark.webp" alt="SOLVIQX" width="484" height="72"></a>
-  <a href="/#contact" class="btn btn-primary">Talk to Us</a>
+<!-- TOP BAR (the same in all five pages): logo, page names, project button, phone menu button -->
+<header>
+  <a class="home" href="/" aria-label="SOLVIQX home"><svg viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg></a>
+  <nav id="menu" aria-label="Main"><a href="/#about">What we do</a>
+        <a href="/#workflow">Approach</a>
+        <a href="/#services">Capabilities</a>
+        <a href="/#faqs">Answers</a>
+        <a href="/#contact">Contact</a></nav>
+  <a class="btn" href="/#contact">Start a project</a>
+  <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </header>
 
+<!-- PAGE CONTENT -->
 <main>
-  <div class="code rise" aria-hidden="true" style="margin-bottom:28px">4<span class="mid glitch">0</span>4</div>
-
-
-  <h1 class="rise" style="animation-delay:.25s">This page doesn't exist.</h1>
-  <p class="sub rise" style="animation-delay:.35s">The link may be broken, or the page may have moved. Let's get you back on track.</p>
-
-  <div class="actions rise" style="animation-delay:.45s">
-    <a href="/" class="btn btn-primary">Back to home</a>
-    <a href="/#contact" class="btn btn-ghost">Contact us</a>
-  </div>
+<section class="p-top head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">404</text></svg><h1>This page doesn't exist.</h1><p class="lead">The link may be broken, or the page may have moved.</p><div class="cta"><a class="btn em" href="/">Back to home <span aria-hidden="true">→</span></a><a class="btn white" href="/#services"><span>Our capabilities</span></a></div></section>
 </main>
-
+<!-- FOOTER (the same in all five pages) -->
+<footer data-dark>
+  <div class="wrap">
+    <!-- footer columns: slogan, Explore links, We build links, contact and social -->
+    <div class="fgrid">
+      <div><p>Software, AI and brands, <em>built by one team.</em></p></div>
+      <div><h4>Explore</h4><a href="/#about">What we do</a>
+        <a href="/#workflow">Approach</a>
+        <a href="/#services">Capabilities</a>
+        <a href="/#faqs">Answers</a>
+        <a href="/#contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a></div>
+      <div><h4>We build</h4><ul class="build">
+          <li><a href="/#service-0">iOS &amp; Android apps</a></li>
+          <li><a href="/#service-1">Mac &amp; Windows apps</a></li>
+          <li><a href="/#service-2">Websites</a></li>
+          <li><a href="/#service-3">Web apps &amp; SaaS</a></li>
+          <li><a href="/#service-4">AI solutions</a></li>
+          <li><a href="/#service-5">Branding &amp; design</a></li>
+          <li><a href="/#service-6">Digital marketing</a></li></ul>
+          </div>
+      <div><h4>Reach us</h4><a href="mailto:team@solviqx.com">team@solviqx.com</a><div class="social"><a href="https://www.linkedin.com/company/solviqx/" target="_blank" rel="noopener noreferrer" aria-label="SOLVIQX on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3.1V19H5zM6.55 4.4a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10.4 9.2h3v1.35c.5-.85 1.6-1.6 3.1-1.6 3.1 0 3.6 2 3.6 4.6V19H17v-4.9c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v5h-3.1z"/></svg></a>
+        <a href="https://www.instagram.com/solviqx/" target="_blank" rel="noopener noreferrer" aria-label="SOLVIQX on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="16.7" cy="7.3" r="1.25"/></svg></a></div></div>
+    </div>
+    <!-- large name that brightens under the mouse, then the copyright line -->
+    <div class="giant" aria-hidden="true"><div class="sink"><svg class="low" viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg><svg class="high" viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg></div></div>
+    <div class="fend"><span>© <span id="year">2026</span> solviqx.com. All rights reserved.</span></div>
+  </div>
+</footer>
+<script src="/script.js?v=202611280300"></script>
 </body>
 </html>

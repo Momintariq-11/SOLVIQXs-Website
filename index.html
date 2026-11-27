@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEARCH AND SHARING: title, description, preview image, icons -->
 <title>SOLVIQX — SaaS, AI Systems &amp; Software Engineering</title>
 <meta name="description" content="SOLVIQX builds mobile and desktop apps, websites, SaaS products, web apps and AI automation for startups and B2B companies, with brand and marketing in-house.">
 <link rel="canonical" href="https://solviqx.com/">
@@ -18,11 +19,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SOLVIQX — Creative ideas, built into working software">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico?v=202611270000" sizes="48x48">
-<link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png?v=202611270000">
-<link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png?v=202611270000">
-<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=202611270000">
+<link rel="icon" href="/favicon.ico?v=202611280300" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-48.png?v=202611280300">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png?v=202611280300">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=202611280300">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<!-- company details and questions for search engines. If you change a question in script.js, change it here too -->
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebSite", "name": "SOLVIQX", "alternateName": ["Solviqx"], "url": "https://solviqx.com/"}
 </script>
@@ -34,406 +36,28 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600&family=IBM+Plex+Sans:wght@700&display=swap" rel="stylesheet">
-<style>
-/* SOLVIQX brand colours only: charcoal, emerald, off-white (plus their shades) */
-:root{
-  --char:#0E1318;--char2:#171F25;--em:#13C98A;--em-ink:#087A55;--em-soft:#E5F8F0;--em-mid:#BDEEDA;--off:#F8F8F8;--white:#fff;--silver:#E4E8E9;
-  --mut:#56616A;--e:cubic-bezier(.2,.75,.2,1);
-  --soft:0 1px 2px rgba(14,19,24,.05),0 14px 28px -14px rgba(14,19,24,.18),0 44px 84px -34px rgba(14,19,24,.28);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:104px}
-body{background:var(--char);color:var(--char);font:400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;background:none;border:0}
-ul{list-style:none}
-:focus-visible{outline:2px solid var(--em);outline-offset:3px;border-radius:10px}
-main{position:relative;z-index:1;background:var(--off);border-radius:0 0 44px 44px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1.08}
-h1{font-size:clamp(38px,min(6.2vw,8.8vh),82px)}
-h2{font-size:clamp(32px,4.2vw,56px)}
-h1 em,h2 em{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.01em;color:var(--em-ink)}
-.eye{font:600 11px Orbitron,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--em-ink)}
-.lead{font-size:clamp(16px,1.35vw,19px);color:var(--mut)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:0;border-radius:16px;font-weight:700;font-size:15px;white-space:nowrap;transition:translate .3s var(--e),box-shadow .3s,background .3s}
-.btn:hover{translate:0 -2px}
-.btn{position:relative;overflow:hidden;isolation:isolate}
-.btn:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill,var(--char));transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.5,0,.15,1)}
-.btn:hover:before,.btn:focus-visible:before{transform:none;transform-origin:left}
-.btn.dark{background:var(--char);color:#fff;box-shadow:0 14px 28px -14px rgba(14,19,24,.7)}
-.btn.em{background:var(--em);color:var(--char);box-shadow:0 14px 30px -14px rgba(19,201,138,.85)}
-.btn.white{background:#fff;color:var(--char);box-shadow:inset 0 0 0 1px rgba(14,19,24,.16)}
-.btn.em:hover,.btn.em:focus-visible{color:#fff}
-.btn.white,.btn.dark{--fill:var(--em)}.btn.white:hover,.btn.dark:hover,.btn.white:focus-visible,.btn.dark:focus-visible{color:var(--char)}
-.cta .btn,.send .btn{min-height:56px;padding:0 32px;border-radius:99px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
-.send .btn:hover #count{background:var(--char);color:#fff}
-.js .rise{opacity:0;transform:translateY(30px);transition:opacity .7s ease calc(var(--i,0)*80ms),transform .9s var(--e) calc(var(--i,0)*80ms)}
-.js .rise.in{opacity:1;transform:none}
-
-/* top bar, in the style of kolonx.com: in place from the start with nothing behind it; once the page moves,
-   a light glass panel pops in exactly where the bar already stands (no sliding from any side) */
-header{position:fixed;z-index:40;top:20px;left:50%;translate:-50% 0;width:min(1360px,calc(100% - 48px));height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 10px 0 28px}
-header:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:18px;pointer-events:none;opacity:0;transform:scale(.965);background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(7px) saturate(185%);backdrop-filter:blur(7px) saturate(185%);
-  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1.5px 0 rgba(255,255,255,.75),inset 1.5px 0 0 rgba(255,255,255,.7),inset -1.5px 0 0 rgba(255,255,255,.7),inset 0 0 26px rgba(255,255,255,.55),0 0 0 .5px rgba(14,19,24,.22),0 18px 38px -16px rgba(14,19,24,.4);
-  transition:opacity .3s ease,transform .6s cubic-bezier(.3,2.1,.45,1),background .3s}
-/* stretches like a drop while the page is moving, and wobbles back when it stops */
-header.up:before{opacity:1;transform:scale(var(--sx,1),var(--sy,1))}
-/* browsers that can refract (Chrome, Edge) bend what is behind the glass like a lens */
-header.refract:before{-webkit-backdrop-filter:url(#liquid) blur(3.5px) saturate(165%);backdrop-filter:url(#liquid) blur(3.5px) saturate(165%)}
-header.on-dark:before{background:rgba(14,19,24,.2);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1.5px 0 rgba(255,255,255,.24),inset 1.5px 0 0 rgba(255,255,255,.24),inset -1.5px 0 0 rgba(255,255,255,.24),inset 0 0 26px rgba(255,255,255,.1),0 18px 38px -16px rgba(0,0,0,.65)}
-header.on-dark .burger{color:#fff}
-header.on-dark .home{color:#fff}header.on-dark nav a{color:rgba(255,255,255,.72);text-shadow:0 0 12px rgba(14,19,24,.95)}header.on-dark nav a.sel{color:var(--em)}
-header .home{display:block;width:124px;flex:none;color:var(--char)}header .home svg{display:block;width:100%;height:auto}
-header nav{display:flex;gap:clamp(2px,.7vw,12px);position:relative}
-header nav a{position:relative;z-index:1;padding:11px 14px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#56616A;text-shadow:0 0 12px rgba(255,255,255,.95);transition:color .3s}
-header nav a.sel{color:var(--em-ink)}
-/* the highlight glides to whatever is pointed at, then rests on what is selected */
-.slide{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:translate .45s cubic-bezier(.5,0,.15,1),width .45s cubic-bezier(.5,0,.15,1),height .3s,opacity .25s}.slide.on{opacity:1}.slide.still{transition:opacity .25s}
-header nav .slide{border-radius:10px;background:rgba(19,201,138,.16)}
-header nav .slide:after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:1.5px;background:var(--em-ink)}
-header.on-dark nav .slide:after{background:var(--em)}
-header .btn{flex:none;min-height:48px;padding:0 22px;border-radius:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;background:var(--em);color:var(--char)}
-header .btn:hover,header .btn:focus-visible{translate:0;color:#fff}
-header.on-dark .btn{--fill:#fff}header.on-dark .btn:hover,header.on-dark .btn:focus-visible{color:var(--char)}
-header.bare nav{display:none}
-@media (max-width:1079px){header nav{gap:0}header nav a{padding:10px 9px;font-size:11.5px;letter-spacing:.08em}header nav .slide:after{left:9px;right:9px}header .home{width:108px}header .btn{padding:0 15px;font-size:11px}}
-@media (max-width:899px){header nav{display:none}}
-@media (min-width:900px){header nav{transition:opacity .35s ease,translate .5s var(--e)}header:not(.up) nav:not(:focus-within){opacity:0;translate:0 -8px;pointer-events:none}}
-.burger{display:none;width:42px;height:42px;place-content:center;gap:5px}.burger i{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
-
-/* first page: a slowly turning wheel of glass plates, one per service */
-.hero{position:relative;min-height:600px;min-height:max(600px,100vh);min-height:max(600px,100svh);display:flex;flex-direction:column;text-align:center;overflow:hidden;background:var(--off);border-radius:0 0 44px 44px}
-.htext{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:clamp(108px,14vh,148px) 24px 0}
-.hero h1{margin:0 auto 18px}
-.hero .lead{max-width:660px;margin:0 auto}
-.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-/* --R wheel radius, --w/--h plate size, --cy height of the topmost plate's centre */
-.a3{--R:1400px;--w:200px;--h:230px;position:relative;flex:1;min-height:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.a3 .half{position:absolute;left:50%;top:calc(var(--top,34px) + var(--h)/2 + var(--R));width:calc((var(--R) + var(--h)*.18)*2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--em)}
-/* the script places each plate on a gentle arc and measures its text, so no description is ever cut */
-.wheel{position:absolute;left:50%;top:var(--top,34px);width:0;height:0}
-.wheel span{position:absolute;left:calc(var(--w)/-2);top:0;width:var(--w);height:var(--h);will-change:transform}
-.wheel b{display:flex;flex-direction:column;align-items:flex-start;gap:9px;width:100%;height:100%;padding:19px 18px;text-align:left;border-radius:26px;color:var(--ink);background:var(--c);font-size:var(--t,15px);line-height:1.25;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 28px rgba(255,255,255,.1),0 22px 36px -24px rgba(14,19,24,.6);transition:translate .4s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
-.wheel small{font-weight:500;font-size:var(--d,12.5px);line-height:1.45;opacity:.86}
-.wheel.measure span,.wheel.measure b{height:auto}
-.a3.tight .wheel b{gap:5px;padding:12px 13px;border-radius:19px}
-.wheel span.touched b{translate:0 -28px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 0 0 1.5px rgba(255,255,255,.55),0 36px 46px -20px rgba(14,19,24,.65)}
-@media (hover:hover){.wheel span:hover b{translate:0 -28px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 0 0 1.5px rgba(255,255,255,.55),0 36px 46px -20px rgba(14,19,24,.65)}}
-
-/* big faded word behind each section heading (sized to the width by the script) */
-.mega{display:block;width:100%;height:12vw;overflow:hidden;fill:var(--silver);pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(#000 40%,transparent 100%);mask-image:linear-gradient(#000 40%,transparent 100%)}
-.mega text{font-family:'IBM Plex Sans','Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17vw;text-anchor:middle}
-.head{text-align:center}
-.head>:not(.mega){position:relative;z-index:1;margin-left:auto;margin-right:auto;padding:0 22px}
-.head>h2{margin-top:calc(var(--mh,12vw)*-.28);margin-bottom:20px;max-width:940px}
-.head>.lead{max-width:760px}
-
-/* scaled device and screen mock-ups: drawn at a fixed size, resized to fit */
-.fit{position:relative;width:100%;text-align:left}
-.cv{position:absolute;top:0;left:0;transform-origin:0 0;line-height:1.4;color:var(--char)}
-.at{position:absolute;width:0;height:0}
-.float{animation:bob 6s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -12px}}
-
-/* iPhone 18 Pro Max */
-.ip{position:relative;width:300px;height:624px;border-radius:58px;padding:4px;background:linear-gradient(145deg,#aab1b6,#343a3f 16%,#6a7177 50%,#23282c 84%,#99a0a5);box-shadow:0 50px 70px -34px rgba(14,19,24,.65),inset 0 0 3px rgba(255,255,255,.8)}
-.ip .bz{height:100%;border-radius:54px;background:#000;padding:8px}
-.ip .scr,.s26 .scr,.duo .scr{position:relative;height:100%;overflow:hidden;background:var(--off)}
-.ip .scr{border-radius:47px}
-.island{position:absolute;z-index:3;top:21px;left:50%;translate:-50% 0;width:80px;height:25px;border-radius:20px;background:#000}
-.island:after{content:"";position:absolute;right:9px;top:8px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2c4a5a,#05090c 70%)}
-.key{position:absolute;width:4px;border-radius:3px;background:linear-gradient(#8b9297,#33393e)}
-/* Galaxy S26 Ultra */
-.s26{position:relative;width:304px;height:640px;border-radius:40px;padding:3px;background:linear-gradient(145deg,#e4e8ea,#6a7177 15%,#b5bcc1 50%,#596067 85%,#dde1e4);box-shadow:0 50px 70px -34px rgba(14,19,24,.65)}
-.s26 .bz{height:100%;border-radius:37px;background:#000;padding:5px}
-.s26 .scr{border-radius:33px}
-.punch{position:absolute;z-index:3;top:19px;left:50%;translate:-50% 0;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#31505f,#000 62%);box-shadow:0 0 0 2px #000}
-.s26 .glare{inset:8px;border-radius:33px}
-/* iPhone Duo, opened */
-.duo{position:relative;width:760px;height:544px;border-radius:40px;padding:4px;background:linear-gradient(145deg,#aab1b6,#3a4046 18%,#767d83 50%,#2a3034 82%,#a5acb1);box-shadow:0 50px 70px -34px rgba(14,19,24,.6)}
-.duo .bz{height:100%;border-radius:36px;background:#000;padding:9px}
-.duo .scr{border-radius:28px}
-.duo .scr:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:44px;translate:-50% 0;background:linear-gradient(90deg,transparent,rgba(14,19,24,.05) 35%,rgba(255,255,255,.5) 50%,rgba(14,19,24,.05) 65%,transparent);pointer-events:none}
-.hinge{position:absolute;left:50%;translate:-50% 0;width:54px;height:5px;border-radius:4px;background:linear-gradient(90deg,#4b5257,#9aa1a6,#4b5257)}
-/* phone backs */
-
-/* app screens */
-.sb{display:flex;justify-content:space-between;align-items:center;height:50px;padding:8px 26px 0;font-size:13px;font-weight:800}
-.s26 .sb{height:46px;padding:6px 22px 0;font-weight:700}
-.sb svg{width:52px;height:12px;fill:currentColor}
-.app{position:absolute;inset:0;display:flex;flex-direction:column;font-size:12px}
-.app .pad{flex:1;min-height:0;padding:10px 16px 0;display:flex;flex-direction:column;gap:11px;overflow:hidden}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.title{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
-.muted{color:#7A858C}
-.round{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(14,19,24,.35);flex:none}
-.round svg,.tabbar svg,.search svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.search{display:flex;gap:9px;align-items:center;padding:11px 14px;border-radius:15px;background:#fff;color:#8A949B}
-.cats{display:flex;gap:7px}.cats span{padding:7px 12px;border-radius:12px;background:#fff;font-weight:700;font-size:11px}.cats span:first-child{background:var(--char);color:#fff}
-.feature{display:grid;grid-template-columns:1fr 96px;align-items:end;padding:14px 8px 0 16px;border-radius:22px;background:var(--char);color:#fff;height:128px;flex:none}
-.feature b{font-size:16px;line-height:1.2;display:block}.feature span{display:inline-block;margin-top:9px;padding:6px 12px;border-radius:10px;background:var(--em);color:var(--char);font-weight:800;font-size:11px}.feature>div{align-self:center;padding-bottom:14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.prod{background:#fff;border-radius:19px;padding:8px 10px 10px}.prod .pic{height:94px;border-radius:14px;background:var(--em-soft);display:flex;align-items:flex-end;justify-content:center;margin-bottom:7px}.prod .pic svg{height:86px}.prod b{display:block;font-size:12px}
-.plus{width:24px;height:24px;border-radius:9px;background:var(--char);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
-.tabbar{display:flex;justify-content:space-around;align-items:center;height:68px;padding-bottom:12px;background:#fff;color:#9AA3A9;flex:none}.tabbar span{display:grid;justify-items:center;gap:2px;font-size:9.5px;font-weight:700}.tabbar span:first-child{color:var(--em-ink)}
-.map{position:relative;flex:none;height:272px;margin:0 -16px;background:#E7EFEB}.map svg{width:100%;height:100%}
-.sheet{margin:-46px -2px 0;position:relative;background:#fff;border-radius:24px;padding:16px;box-shadow:0 -12px 30px -18px rgba(14,19,24,.35);display:flex;flex-direction:column;gap:12px}
-.track{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.track i{height:5px;border-radius:5px;background:#E3E8EA}.track i.on{background:var(--em)}
-.person{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:var(--off)}.ava{width:38px;height:38px;border-radius:50%;background:var(--char);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
-.items{display:grid;gap:7px}.items .row{padding:9px 12px;border-radius:13px;border:1px solid #E8ECEE}
-.pane2{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px 20px;font-size:12px}
-.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 10px 24px -18px rgba(14,19,24,.4)}
-.bars{display:flex;align-items:flex-end;gap:7px;height:118px;margin-top:12px}.bars i{flex:1;border-radius:7px 7px 3px 3px;background:var(--em-mid)}.bars i:nth-child(3n){background:var(--em)}
-
-/* laptops */
-.mac{position:relative;width:720px;height:440px;font-size:10.5px}
-.mac .lid{position:absolute;left:46px;top:0;width:628px;height:416px;border-radius:22px 22px 6px 6px;background:#0b0e11;border:2px solid #6a7278;padding:11px 11px 14px}
-.mac .scr,.win .scr{position:relative;width:100%;height:100%;overflow:hidden;background:var(--off);border-radius:8px}
-.notch{position:absolute;z-index:2;top:11px;left:50%;translate:-50% 0;width:92px;height:15px;border-radius:0 0 10px 10px;background:#0b0e11}
-.mac .base,.win .base{position:absolute;left:0}
-.mac .base{bottom:6px;width:720px;height:18px;border-radius:3px 3px 20px 20px;background:#a7afb4;box-shadow:inset 0 2px 0 #e3e7e9,inset 0 -5px 0 #737b81,0 34px 40px -22px rgba(14,19,24,.6)}
-.mac .base:after,.win .base:after{content:"";position:absolute;left:50%;top:0;translate:-50% 0;width:116px;height:7px;border-radius:0 0 12px 12px;background:#7b8389}
-.win{position:relative;width:560px;height:356px;font-size:10.5px}
-.win .lid{position:absolute;left:34px;top:0;width:492px;height:334px;border-radius:13px 13px 3px 3px;background:#14181c;border:2px solid #c6cdd0;padding:9px 9px 12px}
-.win .scr{border-radius:3px}
-.win .base{bottom:4px;width:560px;height:18px;border-radius:2px 2px 9px 9px;background:#d9dee0;box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 #a4acb1,0 30px 36px -20px rgba(14,19,24,.55)}
-.menubar{display:flex;gap:14px;align-items:center;height:22px;padding:0 12px;background:#fff;font-weight:600}.menubar .sp{margin-left:auto}
-.pos{display:flex;flex-direction:column;height:100%}.pos-body{flex:1;min-height:0;display:grid;grid-template-columns:104px 1fr 150px;gap:9px;padding:9px}
-.pos aside{display:flex;flex-direction:column;gap:4px;padding:10px 8px;border-radius:10px;background:var(--char);color:rgba(255,255,255,.7)}.pos aside>span:not(.lights){padding:6px 9px;border-radius:7px;font-weight:600}.pos aside .on{background:var(--em);color:var(--char)}
-.lights{display:flex;gap:5px;margin:0 0 8px 4px}.lights i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
-.pos-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:8px;min-height:0}.pos-grid>div{display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding:8px;border-radius:10px;background:#fff}.pos-grid svg{flex:1;min-height:0;width:100%;margin-bottom:6px;border-radius:8px;background:var(--em-soft)}.pos-grid small{color:#7A858C}
-.pos-cart{display:flex;flex-direction:column;gap:9px;padding:11px;border-radius:10px;background:#fff}.pos-cart .total{margin-top:auto;padding-top:9px;border-top:1px solid #E5E9EB;font-size:12px}.pos-cart em{font-style:normal;font-weight:800;text-align:center;padding:9px;border-radius:9px;background:var(--em)}
-.wapp{display:flex;flex-direction:column;height:100%;background:#fff}.wbar{display:flex;justify-content:space-between;padding:6px 11px;background:var(--char);color:#fff}.wbar span{letter-spacing:.5em}
-.wtabs{display:flex;gap:4px;padding:7px 9px;background:#EEF1F2;font-weight:700}.wtabs span{padding:4px 11px;border-radius:5px}.wtabs .on{background:var(--em)}
-.wtable{flex:1;padding:4px 11px}.wtable>div{display:grid;grid-template-columns:1.5fr 1fr .8fr .8fr;padding:5.5px 0;border-bottom:1px solid #EDF0F2}.wtable .th{font-weight:800;color:#7A858C}
-.wstat{display:flex;justify-content:space-between;padding:4px 11px;color:#7A858C;font-size:9.5px}
-.task{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;height:29px;background:#E4E9EB}.task i{width:15px;height:15px;border-radius:4px;background:var(--char)}.task i:nth-child(2),.task i:nth-child(4){background:var(--em)}.task span{position:absolute;right:10px;font-weight:600}
-
-/* SaaS console: glass over deep brand colour */
-.glass-app{position:relative;width:900px;height:580px;border-radius:30px;overflow:hidden;color:#EFF5F3;font-size:12.5px;background:#0A1512;box-shadow:0 50px 80px -40px rgba(14,19,24,.7)}
-.glass-app:before,.glass-app:after{content:"";position:absolute;border-radius:50%;background:var(--em)}.glass-app:before{width:290px;height:290px;left:-50px;top:-80px;opacity:.8}.glass-app:after{width:330px;height:330px;right:-70px;bottom:-110px;opacity:.65}
-.gl{z-index:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:20px;-webkit-backdrop-filter:blur(34px);backdrop-filter:blur(34px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 30px -22px rgba(0,0,0,.7)}
-.ga-side{position:absolute;left:16px;top:16px;bottom:16px;width:164px;padding:18px 12px;display:flex;flex-direction:column;gap:5px}
-.gl.ga-side>svg{flex:none;width:44px;height:auto;margin:0 8px 16px}.ga-side span{padding:9px 12px;border-radius:12px;font-weight:600;color:rgba(239,245,243,.68)}.ga-side span.on{background:var(--em);color:var(--char)}
-.ga-main{z-index:1;position:absolute;left:196px;right:16px;top:16px;bottom:16px;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto 1.05fr 1fr;gap:12px}
-.ga-top{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;padding:4px 4px 0}.ga-top b{font-size:20px;letter-spacing:-.02em}.ga-top span{padding:8px 16px;border-radius:12px;background:var(--em);color:var(--char);font-weight:800}
-.ga-main .gl{padding:16px;min-height:0;display:flex;flex-direction:column}
-.big{font-size:32px;font-weight:800;letter-spacing:-.035em}
-.dim{color:rgba(239,245,243,.64)}
-.gl svg{flex:1;width:100%;min-height:0}
-.led{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12)}.led:last-child{border:0}.led em{font-style:normal;font-weight:800}.led em.in{color:#6FF0BE}
-.meter{height:7px;border-radius:7px;background:rgba(255,255,255,.14);margin:5px 0 11px}.meter i{display:block;height:100%;border-radius:7px;background:var(--em)}
-
-/* sample website */
-.site{width:900px;height:620px;border-radius:26px;overflow:hidden;background:var(--off);box-shadow:var(--soft);font-size:12.5px}
-.chrome{display:flex;align-items:center;gap:7px;height:44px;padding:0 18px;background:#fff;border-bottom:1px solid #E9EDEF}.chrome i{width:11px;height:11px;border-radius:50%;background:#D5DBDE}.chrome span{margin:0 auto;padding:4px 80px;border-radius:9px;background:var(--off);color:#7A858C}
-.site .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;font-weight:600}.site .nav b{font:400 25px 'Instrument Serif',serif;font-style:italic}.site .nav div{display:flex;gap:26px;color:var(--mut)}.site .nav span{padding:8px 16px;border-radius:99px;background:var(--char);color:#fff}
-.site-hero{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;padding:6px 40px 0;height:350px}
-.site-hero h4{font:400 76px/.95 'Instrument Serif',serif;letter-spacing:-.02em;margin:30px 0 16px}.site-hero h4 i{color:var(--em-ink)}
-.site-hero p{color:var(--mut);max-width:330px;font-size:14px}.site-hero .go{display:inline-flex;gap:10px;margin-top:22px}.site-hero .go span{padding:12px 20px;border-radius:99px;background:var(--em);font-weight:700}.site-hero .go span+span{background:transparent;border:1.5px solid var(--char)}
-.arch{position:relative;border-radius:200px 200px 26px 26px;background:var(--char);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}.arch svg{height:300px}.arch:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:var(--em);top:46px;opacity:.28}
-.tag{position:absolute;right:18px;bottom:24px;padding:10px 16px;border-radius:16px;background:#fff;box-shadow:var(--soft);font-weight:700}.tag small{display:block;color:var(--em-ink)}
-.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 40px}.shelf>div{display:flex;gap:10px;align-items:center;padding:8px;border-radius:70px 18px 18px 70px;background:#fff}.shelf .pic{width:58px;height:58px;border-radius:50%;background:var(--em-soft);display:flex;align-items:flex-end;justify-content:center;flex:none}.shelf svg{height:50px}.shelf b{display:block}.shelf small{color:#7A858C}
-
-/* AI automation board */
-.ai{position:relative;width:900px;height:580px;font-size:13px}
-.ai>svg{position:absolute;inset:0;width:100%;height:100%}
-.ai>svg path{fill:none;stroke:var(--char);stroke-opacity:.55;stroke-width:2.5;stroke-dasharray:7 9;animation:dash 1.4s linear infinite}
-@keyframes dash{to{stroke-dashoffset:-32}}
-.node{position:absolute;width:236px;padding:16px;border-radius:22px;background:#fff;box-shadow:var(--soft);display:flex;gap:12px;align-items:center}
-.node i{width:44px;height:44px;border-radius:14px;background:var(--char);display:grid;place-items:center;flex:none}.node i svg{width:22px;height:22px;fill:none;stroke:var(--em);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.node b{display:block;line-height:1.25}.node small{color:#7A858C}
-.core{position:absolute;left:358px;top:198px;width:184px;height:184px;border-radius:50%;background:var(--char);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 30px 50px -20px rgba(14,19,24,.6)}
-.core:before,.core:after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px solid rgba(14,19,24,.35);animation:ping 2.8s ease-out infinite}.core:after{animation-delay:1.4s}
-@keyframes ping{from{transform:scale(.86);opacity:1}to{transform:scale(1.3);opacity:0}}
-.core b{font-size:40px;color:var(--em);display:block;line-height:1}.core span{font-weight:700}
-
-/* brand board */
-.brand{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;width:640px;height:480px;font-size:14px}
-.brand .mark{grid-row:1/3;border-radius:32px;background:var(--char);display:grid;place-items:center;box-shadow:var(--soft)}.brand .mark svg{width:54%}
-.brand .sw{display:grid;grid-template-columns:repeat(5,1fr);gap:11px;padding:20px;border-radius:30px;background:#fff;box-shadow:var(--soft)}.brand .sw i{border-radius:99px;box-shadow:inset 0 0 0 1px rgba(14,19,24,.08)}
-.brand .type{display:flex;align-items:center;gap:20px;padding:24px;border-radius:30px;background:#fff;box-shadow:var(--soft)}.brand .type b{font-size:64px;letter-spacing:-.05em;line-height:1}.brand .type span{color:var(--mut)}
-
-/* marketing board */
-.mkt{position:relative;width:900px;height:580px;font-size:12.5px}
-.mkt .box{position:absolute;background:#fff;border-radius:22px;padding:16px;box-shadow:0 34px 50px -30px rgba(0,0,0,.65)}
-.lab{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:12px;margin-bottom:11px}.lab i{width:9px;height:9px;border-radius:50%;background:var(--em)}
-.q{display:flex;gap:9px;align-items:center;padding:10px 14px;border:1px solid #E1E6E8;border-radius:99px;color:var(--mut)}
-.ad b.l{display:block;color:var(--em-ink);font-size:16px;margin:2px 0}.ad small{color:#7A858C}
-.post .pic{position:relative;height:210px;margin:10px -16px;background:#0f4a37;display:flex;justify-content:center;align-items:flex-end}.post .pic svg{height:180px}.post .pic em{position:absolute;left:16px;top:14px;color:#fff;font:400 30px/1.05 'Instrument Serif',serif}
-.shop{padding:8px 14px;border-radius:10px;background:var(--em);font-weight:800}
-.mail{display:grid;grid-template-columns:36px 1fr auto;gap:2px 10px;align-items:center;padding:9px 0;border-top:1px solid #EDF0F2}.mail .ava{grid-row:1/3;width:36px;height:36px}.mail small{color:#7A858C;grid-column:2/4}
-.stat{display:flex;gap:26px}.stat b{display:block;font-size:24px;letter-spacing:-.03em}
-
-section{position:relative}
-/* what we do: one large statement on a charcoal panel; its words arrive one after another */
-.what{position:relative;overflow:hidden;margin:12px 8px 0;border-radius:52px;background:var(--char);color:#fff;text-align:center;padding:clamp(100px,16vh,168px) 0}
-.what>svg{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(960px,118vw);fill:none;stroke:rgba(255,255,255,.07);stroke-width:.7}
-.what .wrap{position:relative}.what .eye{color:var(--em)}
-.what h2{max-width:1000px;margin:34px auto 0;font-size:clamp(30px,4.5vw,60px);line-height:1.24;text-wrap:balance}
-.what h2 span{display:inline-block;translate:0 .55em;transition:opacity .6s ease calc(var(--i)*34ms),translate .8s var(--e) calc(var(--i)*34ms)}
-.js .what:not(.in) h2 span{opacity:0;translate:0 .55em}
-.what.in h2 span{opacity:1;translate:0 0}.what h2 .hl{color:var(--em)}
-.what .go{display:inline-flex;align-items:center;gap:18px;margin-top:48px;padding:20px 34px;border-radius:99px;border:1.5px solid var(--em);color:var(--em);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s,gap .3s var(--e)}
-.what .go:hover{background:var(--em);color:var(--char);gap:26px}
-
-/* services: tiles stack up, the last one stays in place and the workflow panel rises over it */
-.services{background:#fff;padding-top:130px}
-.services .head{margin-bottom:84px}
-.stack{display:flex;flex-direction:column;gap:64px}
-.svc{position:sticky;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center;width:min(1104px,calc(100% - 36px));margin:0 auto;padding:56px;border-radius:44px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 -5px 12px -7px rgba(14,19,24,.42);border:1px solid rgba(14,19,24,.06)}
-.svc>*{min-width:0}
-.svc h3{font-size:clamp(30px,3.2vw,44px);margin:0 0 14px}
-.svc p{color:var(--mut);font-size:16px;line-height:1.6;max-width:420px}
-.points{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;row-gap:22px;margin-top:34px}
-.points li{padding-top:13px;border-top:1px solid rgba(14,19,24,.16)}
-.points b{display:block;font-size:14px;line-height:1.35;margin-bottom:3px}
-.points span{display:block;font-size:12.5px;line-height:1.45;color:var(--mut)}
-.t-dark .points li,.t-deep .points li{border-color:rgba(255,255,255,.2)}.t-dark .points span,.t-deep .points span{color:rgba(255,255,255,.7)}.t-em .points li{border-color:rgba(14,19,24,.28)}.t-em .points span{color:rgba(14,19,24,.76)}
-.t-soft{background:#CDF1E1}.t-white{background:var(--silver)}.t-deep{background:var(--em-ink);color:#fff}.t-deep p{color:rgba(255,255,255,.82)}.t-deep .ai>svg path{stroke:#fff;stroke-opacity:.65}.t-deep .core:before,.t-deep .core:after{border-color:rgba(255,255,255,.5)}
-.t-dark{background:var(--char);color:#fff}.t-dark p{color:rgba(255,255,255,.72)}
-.t-em{background:var(--em)}.t-em p{color:rgba(14,19,24,.82)}
-
-/* workflow */
-/* approach: light, four cards that light up in turn */
-.flow{padding:120px 0 130px;background:var(--off)}.flow .wrap{width:100%}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:70px}
-.steps li{display:flex}
-.steps .box{flex:1;padding:34px 30px 36px;border-radius:24px;background:#fff;border:1px solid rgba(14,19,24,.08);box-shadow:0 1px 2px rgba(14,19,24,.04),0 14px 34px -14px rgba(14,19,24,.16);opacity:.5;translate:0 22px}
-.steps li.on .box{opacity:1;translate:0 0}
-.num{display:block;margin-bottom:40px;font-size:62px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#E1E7E8;transition:color .6s}
-.steps li.on .num{color:var(--em)}
-.steps h3{font-size:21px;margin-bottom:12px}.steps p{font-size:14.5px;color:var(--mut)}
-
-/* founder: words go from light to dark as you scroll */
-.founder{background:#fff;padding:70px 0 100px;text-align:center}
-.founder blockquote{text-wrap:balance;position:relative;z-index:1;max-width:760px;margin:calc(var(--mh,12vw)*-.34) auto 0;font-size:clamp(20px,2.2vw,31px);line-height:1.65;font-weight:600;letter-spacing:-.02em}
-.founder .w{opacity:.13;transition:opacity .25s,color .35s}.founder .w.lit{opacity:1}.founder .w.hl.lit{color:var(--em-ink)}
-.sign{margin-top:48px;display:flex;flex-direction:column;align-items:center}
-.sign a{position:relative;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--char);color:#fff;font-weight:800;font-size:34px;box-shadow:var(--soft);transition:transform .35s var(--e)}
-.sign a:hover{transform:scale(1.07)}
-.sign b{margin-top:18px;font-size:18px}.sign span{font-size:14px;color:var(--mut)}
-
-/* faqs */
-.faqs{background:#EEF4F2;border-radius:44px;padding:70px 0 110px}.faqs .mega{fill:#D8E3DF}.faqs .wrap{max-width:920px}
-.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:36px 0 26px}
-.tabs{position:relative}.tabs button{position:relative;z-index:1;padding:12px 20px;border-radius:14px;font-size:14.5px;font-weight:700;color:var(--mut);transition:color .3s,box-shadow .3s}
-.tabs .slide{border-radius:14px;background:var(--char);box-shadow:0 14px 26px -14px rgba(14,19,24,.6)}
-.tabs button[aria-selected="true"]{color:var(--char);box-shadow:inset 0 0 0 1.5px var(--char)}.tabs button.sel{color:#fff;box-shadow:none}
-.panel{display:none;flex-direction:column;gap:12px;min-height:490px}.panel.on{display:flex;animation:fade .5s var(--e)}
-@keyframes fade{from{opacity:0;transform:translateY(16px)}}
-.faq{border-radius:24px;background:rgba(255,255,255,.7);border:1px solid #fff;transition:background .3s,box-shadow .3s}
-.faq.open{background:#fff;box-shadow:var(--soft)}
-.faq button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;text-align:left;padding:21px 22px 21px 28px;font-weight:700;font-size:16.5px}
-.faq button i{position:relative;width:34px;height:34px;border-radius:12px;background:#EDF1F2;flex:none;transition:background .3s}
-.faq button i:before,.faq button i:after{content:"";position:absolute;left:11px;right:11px;top:16px;height:2px;border-radius:2px;background:var(--char)}.faq button i:after{transform:rotate(90deg);transition:transform .35s var(--e)}
-.faq.open button i{background:var(--em)}.faq.open button i:after{transform:rotate(0)}
-.ans{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--e),visibility .45s}.ans>div{overflow:hidden}.ans p{padding:0 60px 26px 28px;color:var(--mut)}
-.faq.open .ans{grid-template-rows:1fr;visibility:visible}
-
-/* contact */
-.contact{padding:56px 0 110px}.contact>.wrap{position:relative;z-index:1;margin-top:calc(var(--mh,12vw)*-.2)}
-.talk{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:56px;border-radius:48px;background:var(--char);color:#fff;box-shadow:var(--soft)}
-.talk h2{margin:16px 0 18px}.talk h2 em,.talk .eye{color:var(--em)}.talk .lead{color:rgba(255,255,255,.72)}.talk .lead a{font-weight:700;color:#fff}
-form{display:grid;gap:12px;padding:30px;border-radius:34px;background:#fff;color:var(--char);box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px}
-.ask{font-size:13.5px;font-weight:700;color:var(--mut);padding:6px 4px 0}
-.chip{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:13px;font-size:13.5px;font-weight:700;color:var(--mut);background:#F1F3F4;transition:color .3s,translate .25s var(--e),box-shadow .3s}
-.chip:hover{translate:0 -2px;box-shadow:0 10px 18px -12px rgba(14,19,24,.45)}
-.chip i{position:absolute;z-index:-1;left:var(--rx,50%);top:var(--ry,50%);width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--char);transform:scale(0);transition:transform .55s var(--e)}
-.chip[aria-pressed="true"]{color:#fff}.chip[aria-pressed="true"] i{transform:scale(19)}
-.chip.pop{animation:chip .55s cubic-bezier(.3,1.7,.5,1)}
-@keyframes chip{0%{transform:scale(.88)}60%{transform:scale(1.08)}100%{transform:none}}
-.flyer{position:fixed;z-index:60;pointer-events:none;margin:-8px 0 0 -14px;padding:8px 14px;border-radius:11px;background:var(--em);color:var(--char);font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap}
-.send .btn{width:100%;min-height:56px}
-#count{display:none;min-width:24px;height:24px;padding:0 7px;border-radius:12px;place-items:center;background:var(--em);color:var(--char);font-size:12px}#count.on{display:grid}
-form label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-form input,form textarea{width:100%;border:1px solid transparent;background:#F2F4F5;border-radius:16px;padding:15px 20px;outline:none;transition:border-color .25s,background .25s}
-form input:focus,form textarea:focus{border-color:var(--em);background:#fff}
-form textarea{min-height:110px;resize:vertical}
-.note{font-size:13px;color:var(--mut);text-align:center}
-
-/* footer: revealed from behind the page; the name lights up under the pointer */
-footer{position:fixed;z-index:0;left:0;right:0;bottom:0;background:var(--char);color:#fff;padding:74px 0 26px;overflow:hidden}
-footer.static{position:relative}
-.fgrid{display:grid;grid-template-columns:1.35fr .75fr 1.5fr 1fr;gap:30px}
-.fgrid .build{display:flex;flex-wrap:wrap;gap:8px}.fgrid .build li{padding:0}
-.fgrid .build a{display:inline-flex;align-items:center;min-height:40px;padding:0 15px;border-radius:12px;font-size:13.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);transition:background .3s,color .3s,translate .3s var(--e)}
-.fgrid .build a:hover,.fgrid .build a:focus-visible{background:var(--em);color:var(--char);translate:0 -3px}
-.fgrid p{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.3;max-width:360px}.fgrid p em{font-family:'Instrument Serif',serif;font-weight:400;color:var(--em)}
-.fgrid h4{font:600 10.5px Orbitron,sans-serif;letter-spacing:.26em;color:rgba(255,255,255,.45);margin-bottom:16px;text-transform:uppercase}
-.fgrid a,.fgrid li{display:block;padding:5px 0;font-size:14.5px;color:rgba(255,255,255,.76);transition:color .25s,translate .3s var(--e)}.fgrid a:hover{color:var(--em);translate:4px 0}
-.giant{position:relative;margin:48px 0 0;cursor:crosshair;border-bottom:1px solid rgba(255,255,255,.14)}
-.giant .sink{position:relative;-webkit-mask-image:linear-gradient(#000 36%,transparent 97%);mask-image:linear-gradient(#000 36%,transparent 97%)}
-.giant svg{display:block;width:100%;height:auto;color:#fff}.giant .low{opacity:.2}
-.giant .high{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .45s;-webkit-mask-image:radial-gradient(ellipse 250px 160% at var(--x,50%) 50%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%);mask-image:radial-gradient(ellipse 250px 160% at var(--x,50%) 50%,#000 0,rgba(0,0,0,.6) 45%,transparent 100%)}
-.giant:hover .high{opacity:1}
-@media (hover:none){.giant .low{opacity:.55}.giant .high{display:none}}
-.social{display:flex;gap:10px;margin-top:14px}
-.fgrid .social a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:14px;color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);translate:0;transition:background .3s,color .3s,transform .3s var(--e)}
-.fgrid .social a:hover{background:var(--em);color:var(--char);transform:translateY(-4px)}
-.social svg{width:21px;height:21px;fill:currentColor}
-
-.fend{display:flex;justify-content:center;align-items:center;gap:16px;padding-top:18px;font-size:13px;color:rgba(255,255,255,.5)}
-
-@media (max-width:900px){
-  header{top:12px;width:calc(100% - 24px);height:60px;gap:10px;padding:0 9px 0 18px}header:before{border-radius:17px}header .home{width:104px;margin-right:auto}header .btn{min-height:42px;padding:0 13px;font-size:11px;letter-spacing:.08em}
-  .wrap{padding:0 18px}
-  .talk{grid-template-columns:1fr;gap:20px}.what{margin-inline:6px;padding:78px 0;border-radius:34px}.what .go{gap:12px;padding:17px 24px;font-size:11.5px;margin-top:34px}
-  .services{padding-top:76px}.services .head{margin-bottom:48px}.stack{gap:34px}
-  .svc{grid-template-columns:1fr;align-content:start;gap:22px;padding:26px 20px;border-radius:32px;min-height:0}
-  .flow{padding:76px 0 80px}
-  .steps{grid-template-columns:1fr;gap:14px;margin-top:44px}.steps .box{padding:24px 22px}.num{font-size:46px;margin-bottom:18px}
-  .founder{padding:60px 0 90px}
-  .faqs{border-radius:30px;padding:48px 0 76px}.panel{min-height:0}.faq button{font-size:15px;padding:18px 16px 18px 20px}.ans p{padding:0 20px 20px}
-  .contact{padding:34px 0 70px}.talk{padding:26px 16px;border-radius:32px}form{padding:20px 16px;border-radius:26px}
-  footer{padding-top:52px}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child,.fgrid>div:nth-child(3){grid-column:1/-1}.fgrid>div:nth-child(3){order:1}.fgrid>div:nth-child(4){order:0}.giant{margin:34px 0 0}.fend{flex-direction:column;gap:12px}
-}
-@media (max-width:900px){.htext{padding:86px 18px 0}}
-@media (max-width:400px){.hero h1{font-size:33px}.hero .lead{font-size:14.5px}}
-@media (max-height:760px){.htext{padding-top:100px}.hero .lead{font-size:15px}.cta{margin-top:18px}}
-@media (max-height:760px) and (min-width:901px){.svc{padding:36px 46px}.svc h3{font-size:28px;margin-bottom:8px}.svc p{font-size:14px;line-height:1.5}.points{margin-top:18px;row-gap:12px}.points li{padding-top:9px}.points b{font-size:13px;margin:0}.points span{font-size:12px;line-height:1.4}}
-@media (max-width:900px){.svc p{font-size:14px;line-height:1.55}.points{margin-top:18px;column-gap:14px;row-gap:14px}.points li{padding-top:9px}.points b{font-size:13px}.points span{font-size:12px;line-height:1.4}}
-@media (max-width:900px) and (max-height:760px){.svc{padding:20px 16px;gap:12px}.svc h3{font-size:23px;margin-bottom:6px}.svc p{font-size:12.5px;line-height:1.45}.points{margin-top:10px;row-gap:8px}.points li{padding-top:6px}.points b{font-size:12px;margin:0}.points span{font-size:11px;line-height:1.35}}
-@media (max-width:699px){.cta .btn{min-height:50px;padding:0 20px;font-size:11px;letter-spacing:.1em}.cta .wide{display:none}}
-/* very small phones: the top bar items shrink to fit */
-@media (max-width:360px){header{gap:6px;padding:0 6px 0 13px}header .home{width:86px}header .btn{padding:0 9px;font-size:10px;letter-spacing:.05em}.burger{width:36px;margin-left:-2px}.hero h1{font-size:29px}.htext{padding-top:80px}}
-/* phones held sideways: a shorter front page, so the plates are in view */
-@media (max-height:500px) and (min-width:901px){header{top:10px;height:56px}header .btn{min-height:40px}}
-@media (max-height:500px){.htext{padding-top:76px}.hero h1{font-size:30px;margin-bottom:8px}.hero h1 br{display:none}.hero .lead{font-size:13.5px}.cta{margin-top:12px}.cta .btn{min-height:44px}.hero{min-height:100vh;min-height:100svh}}
-@media (max-height:500px) and (orientation:landscape){.svc{grid-template-columns:1.2fr .8fr;gap:18px;padding:14px 20px;border-radius:24px}.svc h3{font-size:19px;margin-bottom:4px}.svc p{font-size:11.5px;line-height:1.35}.points{grid-template-columns:1fr 1fr;margin-top:8px;column-gap:14px;row-gap:6px}.points li{padding-top:4px}.points b{font-size:11px;margin:0}.points span{display:block;font-size:10px;line-height:1.3}.stack{gap:24px}}
-@media (hover:none) and (max-width:900px){
-  .burger{display:grid;flex:none;margin-left:-4px}
-  header nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:0;padding:10px;border-radius:17px;background:#fff;color:var(--char);box-shadow:var(--soft)}
-  header.open nav{display:flex}header.bare nav{display:none}header nav a,header.on-dark nav a{color:var(--char);text-shadow:none}header nav .slide{display:none}header nav a.on,header nav a.sel,header.on-dark nav a.on,header.on-dark nav a.sel{color:var(--char)}header.bare.open nav{display:flex}header nav a{padding:13px 18px;border-radius:11px;font-size:13px}header nav a.on{background:var(--em-soft)}
-}
-.svc .fit{transform:perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .25s ease-out}
-.faq,.steps .box{transition-property:translate,opacity,transform,background,box-shadow;transition-duration:.35s}
-@media (hover:hover){.faq:hover{translate:0 -4px}.steps li:hover .box{translate:0 -8px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.js .rise{opacity:1;transform:none}.what h2 span{opacity:1;translate:none}.founder .w{opacity:1}.steps .box{opacity:1;translate:none}.svc{position:relative;top:auto!important}}
-</style>
+<!-- look: styles.css. behaviour: script.js (both shared by every page) -->
+<link rel="stylesheet" href="/styles.css?v=202611280300">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')})</script>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="liquid" x="0" y="0" width="100%" height="100%" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-    <feImage id="lmap" x="0" y="0" preserveAspectRatio="none" result="map"/>
-    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G" result="d0"/><feColorMatrix in="d0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c0"/><feDisplacementMap in="SourceGraphic" in2="map" scale="43" xChannelSelector="R" yChannelSelector="G" result="d1"/><feColorMatrix in="d1" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="c1"/><feDisplacementMap in="SourceGraphic" in2="map" scale="46" xChannelSelector="R" yChannelSelector="G" result="d2"/><feColorMatrix in="d2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="c2"/><feBlend mode="screen" in="c0" in2="c1" result="c01"/><feBlend mode="screen" in="c01" in2="c2"/>
-  </filter>
-  <symbol id="wm" viewBox="0 0 800 119"><path fill="currentColor" fill-rule="evenodd" d="M28.00 11.98L26.25 12.80L23.75 13.01L18.02 16.00L13.01 21.00L10.14 26.75L9.43 41.75L10.09 51.25L12.15 55.75L18.00 61.61L24.25 64.58L28.75 64.91L101.00 65.05L103.50 65.94L104.68 67.25L104.94 72.25L103.23 74.50L101.00 75.59L10.50 75.66L9.74 76.75L9.62 87.25L9.76 97.25L10.34 98.50L17.25 98.92L109.25 98.87L113.50 98.12L119.50 95.50L125.64 89.50L128.66 82.25L128.65 58.50L127.50 55.27L124.83 51.00L120.75 46.98L117.59 45.00L115.25 43.97L109.50 42.91L36.50 42.92L35.25 42.35L33.76 40.00L34.00 35.81L35.70 34.00L38.50 32.90L125.25 32.82L125.95 31.25L125.92 13.50L125.50 12.10ZM155.25 11.96L149.50 14.04L143.00 18.80L139.04 24.25L136.94 31.00L136.99 79.25L138.05 83.50L140.03 87.50L143.00 91.65L145.25 93.72L151.25 97.23L159.50 98.95L237.50 98.93L242.50 98.10L247.50 96.28L252.41 92.50L255.75 88.76L258.84 82.50L259.74 77.75L259.83 32.25L258.75 27.50L256.79 23.25L255.57 21.25L250.50 16.04L244.50 12.95L240.25 11.95ZM270.25 11.97L269.44 12.50L269.28 13.50L269.01 97.25L269.63 98.50L290.00 98.99L377.25 98.99L378.00 98.59L377.80 97.00L373.58 91.25L361.77 76.00L360.50 75.42L295.06 75.50L294.14 74.25L294.09 13.00L293.00 11.94ZM338.25 11.97L337.47 12.75L339.00 15.53L392.72 94.50L395.02 97.75L396.75 98.55L415.50 98.56L417.47 97.50L467.55 24.50L475.05 12.75L474.00 11.93L446.25 12.04L434.56 30.50L433.00 32.10L410.72 66.25L407.00 71.05L406.25 70.74L401.21 63.50L397.74 57.25L388.91 44.50L388.62 43.25L387.11 41.75L367.50 12.00ZM480.25 11.99L479.67 13.75L479.74 97.50L480.75 98.49L503.50 98.51L504.90 97.25L504.79 13.25L503.25 11.94ZM534.50 11.96L528.25 14.00L522.03 18.00L517.25 23.93L514.50 31.00L514.52 79.50L517.17 86.50L519.12 89.50L523.25 93.61L532.25 98.14L537.50 98.88L597.75 98.93L601.69 102.25L604.00 105.71L608.75 110.47L637.96 110.25L638.09 109.00L633.50 103.25L598.50 61.84L569.25 61.89L569.14 63.00L579.08 74.25L579.62 75.25L579.00 75.70L544.00 75.54L541.25 74.47L538.87 70.25L538.86 38.50L540.08 35.75L542.00 33.92L546.75 32.89L611.25 32.96L613.91 34.00L616.87 37.50L616.98 70.75L630.00 86.62L632.25 88.94L633.50 88.73L637.67 83.50L640.76 76.50L641.64 65.00L641.02 30.25L637.91 23.25L633.64 18.00L629.50 14.89L621.25 11.95ZM168.00 32.97L165.00 33.88L163.25 35.14L161.56 39.50L161.60 69.75L162.33 72.50L164.50 74.62L167.75 75.46L228.00 75.66L231.92 74.75L233.73 73.50L234.75 71.25L234.76 37.50L233.50 35.09L232.09 34.00L228.00 32.83Z"/><path fill="#13C98A" d="M644.25 10.99L643.81 11.50L644.27 12.50L672.25 35.25L694.62 54.50L643.25 97.20L643.13 98.75L684.25 98.86L716.25 72.91L720.75 76.14L743.25 95.57L748.25 99.11L789.94 98.75L789.75 97.69L786.77 95.00L738.25 55.75L737.97 55.00L740.39 52.25L789.50 12.50L789.75 11.04L748.00 11.09L718.50 35.54L716.50 36.56L686.50 11.03Z"/></symbol>
-</svg>
-
+<!-- TOP BAR (the same in all five pages): logo, page names, project button, phone menu button -->
 <header>
-  <a class="home" href="#top" aria-label="SOLVIQX home"><svg viewBox="0 0 800 119"><use href="#wm"/></svg></a>
-  <nav id="menu" aria-label="Main"><a href="#about">What we do</a><a href="#workflow">Approach</a><a href="#services">Capabilities</a><a href="#faqs">Answers</a><a href="#contact">Contact</a></nav>
+  <a class="home" href="#top" aria-label="SOLVIQX home"><svg viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg></a>
+  <nav id="menu" aria-label="Main"><a href="#about">What we do</a>
+        <a href="#workflow">Approach</a>
+        <a href="#services">Capabilities</a>
+        <a href="#faqs">Answers</a>
+        <a href="#contact">Contact</a></nav>
   <a class="btn" href="#contact">Start a project</a>
   <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </header>
 
+<!-- PAGE CONTENT -->
 <main>
 
+<!-- 1. FRONT PAGE: headline, two buttons, turning service plates (their text is in script.js) -->
 <section class="hero" id="top">
     <div class="htext">
       <h1 class="rise">We build what<br><em>moves you forward.</em></h1>
@@ -443,15 +67,18 @@ footer.static{position:relative}
     <div class="a3" aria-hidden="true"><div class="half"></div><div class="wheel" id="fan"></div></div>
 </section>
 
+<!-- 2. WHAT WE DO: one large statement; words inside [ ] show in emerald -->
 <section class="what" id="about" data-dark>
   <svg viewBox="0 0 398 241" aria-hidden="true"><path d="M122.3 10H270.7L270.3 11.7L221.3 57.7H139L122.7 73.3L204.7 157.7L154.7 205L127.3 230.7L11.7 230.3L23.3 218L59 185H111.7L139.7 158.3L55 74.7V73Z"/><path d="M308.3 10H385.7V11.3L308 83L269.3 118.7L234 80.7ZM142.7 74H211L358 228.7L359 229.3L358 230.7H293.3L143 75.7Z"/></svg>
   <div class="wrap">
     <div class="eye rise">What SOLVIQX does</div>
-    <h2 id="statement">We design it, build it and bring it to people, [so your business can focus on what it does best.]</h2>
+
+      <h2 id="statement">We design it, build it and bring it to people, [so your business can focus on what it does best.]</h2>
     <a class="go rise" style="--i:6" href="#services">See our capabilities <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
+<!-- 3. APPROACH: the four steps -->
 <section class="flow" id="workflow">
   <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">APPROACH</text></svg><h2 class="rise">From first call to launch, <em>and after.</em></h2><p class="lead rise" style="--i:1">Four clear steps, so you always know what happens next.</p></div>
   <div class="wrap">
@@ -464,20 +91,57 @@ footer.static{position:relative}
   </div>
 </section>
 
+<!-- 4. CAPABILITIES: one <article> per card. t-soft, t-dark, t-em, t-white, t-deep set its colour; data-art picks its drawing -->
 <section class="services" id="services">
   <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">CAPABILITIES</text></svg><h2 class="rise">Everything it takes to <em>build and grow.</em></h2><p class="lead rise" style="--i:1">Seven services, one team. The screens shown are our own sample designs.</p></div>
   <div class="stack">
-    <article class="svc t-soft"><div><h3>iOS &amp; Android apps</h3><p>Apps for your customers and your team, designed, built and published to the stores.</p><ul class="points"><li><b>iPhone &amp; iPad</b><span>Quick, clean Apple apps.</span></li><li><b>Android &amp; foldables</b><span>Layouts for every screen.</span></li><li><b>Customer apps</b><span>Orders, bookings, payments.</span></li><li><b>Team apps</b><span>Approvals and field reports.</span></li></ul></div><div class="fit" data-w="800" data-h="750" data-art="mobile" role="img" aria-label="Apps on iPhone 18 Pro Max, Galaxy S26 Ultra and iPhone Duo"></div></article>
-    <article class="svc t-dark" data-dark><div><h3>Desktop applications</h3><p>Mac and Windows software for the counter, the office and the store.</p><ul class="points"><li><b>Point of sale</b><span>Billing, receipts, closing.</span></li><li><b>Stock &amp; accounts</b><span>Items, purchases, ledgers.</span></li><li><b>Works offline</b><span>Keeps running, syncs later.</span></li><li><b>Connected hardware</b><span>Printers, scanners, cash drawers.</span></li></ul></div><div class="fit" data-w="900" data-h="600" data-art="desktop" role="img" aria-label="Sample desktop software on a Mac and a Windows laptop"></div></article>
-    <article class="svc t-em"><div><h3>Websites</h3><p>Distinctive, fast websites that give every visitor a clear next step.</p><ul class="points"><li><b>Business websites</b><span>Services and enquiries.</span></li><li><b>Online stores</b><span>Products, cart, payments.</span></li><li><b>Landing pages</b><span>One page, one goal.</span></li><li><b>Search ready</b><span>Fast, structured, SEO basics.</span></li></ul></div><div class="fit" data-w="900" data-h="620" data-art="website" role="img" aria-label="Sample website for a plant shop"></div></article>
-    <article class="svc t-white"><div><h3>Web apps &amp; SaaS products</h3><p>Browser software for your own operations, or a product you sell by subscription.</p><ul class="points"><li><b>SaaS products</b><span>Plans, billing and admin.</span></li><li><b>Dashboards</b><span>Live figures at a glance.</span></li><li><b>Ledgers</b><span>Income, expenses, balances.</span></li><li><b>Management systems</b><span>Orders, stock, staff, customers.</span></li></ul></div><div class="fit" data-w="900" data-h="580" data-art="saas" role="img" aria-label="Sample business console with cash flow, ledger and stock"></div></article>
-    <article class="svc t-deep" data-dark><div><h3>AI solutions &amp; automation</h3><p>AI that takes repetitive work off your team.</p><ul class="points"><li><b>Workflow automation</b><span>Tasks move on their own.</span></li><li><b>Document reading</b><span>Invoices into clean entries.</span></li><li><b>Smart reports</b><span>Summaries on schedule.</span></li><li><b>AI features</b><span>Search and suggestions inside.</span></li></ul></div><div class="fit" data-w="900" data-h="580" data-art="ai" role="img" aria-label="An automation that reads an invoice and updates records"></div></article>
-    <article class="svc t-soft"><div><h3>Branding &amp; design</h3><p>A look people remember, consistent everywhere you show up.</p><ul class="points"><li><b>Identity</b><span>Logo, colour and type.</span></li><li><b>Graphic design</b><span>Social, print and decks.</span></li><li><b>Packaging</b><span>Labels and boxes for print.</span></li><li><b>Video editing</b><span>Reels and product videos.</span></li></ul></div><div class="fit" data-w="640" data-h="480" data-art="brand" role="img" aria-label="A brand board with logo, colours and type"></div></article>
-    <article class="svc t-dark" data-dark><div><h3>Digital marketing</h3><p>Campaigns across search, social and inbox, with clear reporting.</p><ul class="points"><li><b>Google Ads</b><span>Be found when people search.</span></li><li><b>Meta Ads</b><span>Reach on Facebook and Instagram.</span></li><li><b>Email</b><span>Newsletters and follow-ups.</span></li><li><b>Social media</b><span>Calendar, posts and replies.</span></li></ul></div><div class="fit" data-w="900" data-h="580" data-art="marketing" role="img" aria-label="Sample Google search ad, Meta feed ad and email campaign"></div></article>
+    <article class="svc t-soft"><div><h3>iOS &amp; Android apps</h3><p>Apps for your customers and your team, designed, built and published to the stores.</p><ul class="points">
+          <li><b>iPhone &amp; iPad</b><span>Quick, clean Apple apps.</span></li>
+          <li><b>Android &amp; foldables</b><span>Layouts for every screen.</span></li>
+          <li><b>Customer apps</b><span>Orders, bookings, payments.</span></li>
+          <li><b>Team apps</b><span>Approvals and field reports.</span></li></ul>
+          </div><div class="fit" data-w="800" data-h="750" data-art="mobile" role="img" aria-label="Apps on iPhone 18 Pro Max, Galaxy S26 Ultra and iPhone Duo"></div></article>
+    <article class="svc t-dark" data-dark><div><h3>Desktop applications</h3><p>Mac and Windows software for the counter, the office and the store.</p><ul class="points">
+          <li><b>Point of sale</b><span>Billing, receipts, closing.</span></li>
+          <li><b>Stock &amp; accounts</b><span>Items, purchases, ledgers.</span></li>
+          <li><b>Works offline</b><span>Keeps running, syncs later.</span></li>
+          <li><b>Connected hardware</b><span>Printers, scanners, cash drawers.</span></li></ul>
+          </div><div class="fit" data-w="900" data-h="600" data-art="desktop" role="img" aria-label="Sample desktop software on a Mac and a Windows laptop"></div></article>
+    <article class="svc t-em"><div><h3>Websites</h3><p>Distinctive, fast websites that give every visitor a clear next step.</p><ul class="points">
+          <li><b>Business websites</b><span>Services and enquiries.</span></li>
+          <li><b>Online stores</b><span>Products, cart, payments.</span></li>
+          <li><b>Landing pages</b><span>One page, one goal.</span></li>
+          <li><b>Search ready</b><span>Fast, structured, SEO basics.</span></li></ul>
+          </div><div class="fit" data-w="900" data-h="620" data-art="website" role="img" aria-label="Sample website for a plant shop"></div></article>
+    <article class="svc t-white"><div><h3>Web apps &amp; SaaS products</h3><p>Browser software for your own operations, or a product you sell by subscription.</p><ul class="points">
+          <li><b>SaaS products</b><span>Plans, billing and admin.</span></li>
+          <li><b>Dashboards</b><span>Live figures at a glance.</span></li>
+          <li><b>Ledgers</b><span>Income, expenses, balances.</span></li>
+          <li><b>Management systems</b><span>Orders, stock, staff, customers.</span></li></ul>
+          </div><div class="fit" data-w="900" data-h="580" data-art="saas" role="img" aria-label="Sample business console with cash flow, ledger and stock"></div></article>
+    <article class="svc t-deep" data-dark><div><h3>AI solutions &amp; automation</h3><p>AI that takes repetitive work off your team.</p><ul class="points">
+          <li><b>Workflow automation</b><span>Tasks move on their own.</span></li>
+          <li><b>Document reading</b><span>Invoices into clean entries.</span></li>
+          <li><b>Smart reports</b><span>Summaries on schedule.</span></li>
+          <li><b>AI features</b><span>Search and suggestions inside.</span></li></ul>
+          </div><div class="fit" data-w="900" data-h="580" data-art="ai" role="img" aria-label="An automation that reads an invoice and updates records"></div></article>
+    <article class="svc t-soft"><div><h3>Branding &amp; design</h3><p>A look people remember, consistent everywhere you show up.</p><ul class="points">
+          <li><b>Identity</b><span>Logo, colour and type.</span></li>
+          <li><b>Graphic design</b><span>Social, print and decks.</span></li>
+          <li><b>Packaging</b><span>Labels and boxes for print.</span></li>
+          <li><b>Video editing</b><span>Reels and product videos.</span></li></ul>
+          </div><div class="fit" data-w="640" data-h="480" data-art="brand" role="img" aria-label="A brand board with logo, colours and type"></div></article>
+    <article class="svc t-dark" data-dark><div><h3>Digital marketing</h3><p>Campaigns across search, social and inbox, with clear reporting.</p><ul class="points">
+          <li><b>Google Ads</b><span>Be found when people search.</span></li>
+          <li><b>Meta Ads</b><span>Reach on Facebook and Instagram.</span></li>
+          <li><b>Email</b><span>Newsletters and follow-ups.</span></li>
+          <li><b>Social media</b><span>Calendar, posts and replies.</span></li></ul>
+          </div><div class="fit" data-w="900" data-h="580" data-art="marketing" role="img" aria-label="Sample Google search ad, Meta feed ad and email campaign"></div></article>
   </div>
 </section>
 
 
+<!-- 5. VISION: the founder's note; words inside [ ] show in emerald -->
 <section class="founder" id="founder">
   <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">VISION</text></svg></div>
   <div class="wrap">
@@ -486,6 +150,7 @@ footer.static{position:relative}
   </div>
 </section>
 
+<!-- 6. ANSWERS: the questions are in script.js (FAQ) -->
 <section class="faqs" id="faqs">
   <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">ANSWERS</text></svg><h2 class="rise">Good questions, <em>clear answers.</em></h2><p class="lead rise" style="--i:1">Can't find yours? Ask us at <a href="mailto:team@solviqx.com"><b>team@solviqx.com</b></a></p></div>
   <div class="wrap">
@@ -494,6 +159,7 @@ footer.static{position:relative}
   </div>
 </section>
 
+<!-- 7. CONTACT: the form; the "What do you need?" choices are in script.js -->
 <section class="contact" id="contact">
   <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">CONTACT</text></svg></div>
   <div class="wrap"><div class="talk" data-dark>
@@ -513,392 +179,36 @@ footer.static{position:relative}
 
 </main>
 
+<!-- FOOTER (the same in all five pages) -->
 <footer data-dark>
   <div class="wrap">
+    <!-- footer columns: slogan, Explore links, We build links, contact and social -->
     <div class="fgrid">
       <div><p>Software, AI and brands, <em>built by one team.</em></p></div>
-      <div><h4>Explore</h4><a href="#about">What we do</a><a href="#workflow">Approach</a><a href="#services">Capabilities</a><a href="#faqs">Answers</a><a href="#contact">Contact</a><a href="privacy.html">Privacy Policy</a></div>
-      <div><h4>We build</h4><ul class="build"><li><a href="#service-0">iOS &amp; Android apps</a></li><li><a href="#service-1">Mac &amp; Windows apps</a></li><li><a href="#service-2">Websites</a></li><li><a href="#service-3">Web apps &amp; SaaS</a></li><li><a href="#service-4">AI solutions</a></li><li><a href="#service-5">Branding &amp; design</a></li><li><a href="#service-6">Digital marketing</a></li></ul></div>
-      <div><h4>Reach us</h4><a href="mailto:team@solviqx.com">team@solviqx.com</a><div class="social"><a href="https://www.linkedin.com/company/solviqx/" target="_blank" rel="noopener noreferrer" aria-label="SOLVIQX on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3.1V19H5zM6.55 4.4a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10.4 9.2h3v1.35c.5-.85 1.6-1.6 3.1-1.6 3.1 0 3.6 2 3.6 4.6V19H17v-4.9c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v5h-3.1z"/></svg></a><a href="https://www.instagram.com/solviqx/" target="_blank" rel="noopener noreferrer" aria-label="SOLVIQX on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="16.7" cy="7.3" r="1.25"/></svg></a></div></div>
+      <div><h4>Explore</h4><a href="#about">What we do</a>
+        <a href="#workflow">Approach</a>
+        <a href="#services">Capabilities</a>
+        <a href="#faqs">Answers</a>
+        <a href="#contact">Contact</a>
+        <a href="privacy.html">Privacy Policy</a></div>
+      <div><h4>We build</h4><ul class="build">
+          <li><a href="#service-0">iOS &amp; Android apps</a></li>
+          <li><a href="#service-1">Mac &amp; Windows apps</a></li>
+          <li><a href="#service-2">Websites</a></li>
+          <li><a href="#service-3">Web apps &amp; SaaS</a></li>
+          <li><a href="#service-4">AI solutions</a></li>
+          <li><a href="#service-5">Branding &amp; design</a></li>
+          <li><a href="#service-6">Digital marketing</a></li></ul>
+          </div>
+      <div><h4>Reach us</h4><a href="mailto:team@solviqx.com">team@solviqx.com</a><div class="social"><a href="https://www.linkedin.com/company/solviqx/" target="_blank" rel="noopener noreferrer" aria-label="SOLVIQX on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3.1V19H5zM6.55 4.4a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10.4 9.2h3v1.35c.5-.85 1.6-1.6 3.1-1.6 3.1 0 3.6 2 3.6 4.6V19H17v-4.9c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v5h-3.1z"/></svg></a>
+        <a href="https://www.instagram.com/solviqx/" target="_blank" rel="noopener noreferrer" aria-label="SOLVIQX on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="16.7" cy="7.3" r="1.25"/></svg></a></div></div>
     </div>
-    <div class="giant" aria-hidden="true"><div class="sink"><svg class="low" viewBox="0 0 800 119"><use href="#wm"/></svg><svg class="high" viewBox="0 0 800 119"><use href="#wm"/></svg></div></div>
+    <!-- large name that brightens under the mouse, then the copyright line -->
+    <div class="giant" aria-hidden="true"><div class="sink"><svg class="low" viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg><svg class="high" viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg></div></div>
     <div class="fend"><span>© <span id="year">2026</span> solviqx.com. All rights reserved.</span></div>
   </div>
 </footer>
 
-<script>
-(() => {
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- drawings ---------- */
-  const icon = (d) => `<svg viewBox="0 0 24 24">${d}</svg>`;
-  const I = {
-    home: '<path d="M4 11l8-7 8 7v9H4z"/>', bag: '<path d="M6 8h12l-1 12H7zM9 8a3 3 0 016 0"/>', heart: '<path d="M12 20s-7-4.500-7-10a4 4 0 017-2.500A4 4 0 0119 10c0 5.500-7 10-7 10z"/>',
-    user: '<circle cx="12" cy="8" r="4"/><path d="M5 20c1-4 4-5.500 7-5.500s6 1.500 7 5.500"/>', search: '<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/>', bell: '<path d="M6 17V11a6 6 0 0112 0v6l1.500 1.500h-15zM10 21h4"/>',
-    call: '<path d="M6 4h4l1.500 5-2.500 1.500a12 12 0 005 5L15.500 13l4.500 1.500v4a2 2 0 01-2 2A15 15 0 014 6a2 2 0 012-2z"/>',
-    doc: '<path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h6M10 16h6"/>', book: '<path d="M5 4h13v16H7a2 2 0 01-2-2zM9 4v16"/>', box: '<path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/>', send: '<path d="M21 3L3 10.500l7 3 3 7zM10 13.500L21 3"/>',
-  };
-  const plant = (pot = '#0E1318', h = 0) => {
-    const leaf = (x, y, rx, ry, r, c) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})" fill="${c}"/>`;
-    const sets = [
-      [[30,44,13,25,-34],[70,40,13,27,32],[50,26,12,25,0],[36,64,9,20,-60],[66,62,9,20,56]],
-      [[42,38,7,34,-14],[56,34,7,38,6],[68,50,6,28,28],[30,52,6,28,-34],[50,56,6,24,-2]],
-      [[32,50,17,14,-20],[66,44,18,15,18],[50,28,16,15,0],[40,68,14,11,-8],[64,68,14,11,12]],
-    ];
-    return `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 92V40" stroke="#087A55" stroke-width="2.500"/>${sets[h % 3].map((l, i) => leaf(...l, i % 2 ? '#0FA873' : '#13C98A')).join('')}<path d="M30 84h40l-6 34H36z" fill="${pot}"/><rect x="27" y="80" width="46" height="8" rx="4" fill="${pot}"/></svg>`;
-  };
-  const status = `<div class="sb"><span>9:41</span><svg viewBox="0 0 52 12" aria-hidden="true"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 4h2v7H9zM13 1h2v10h-2zM25 11l-5-6a7.500 7.500 0 0110 0z"/><rect x="35" y="1.500" width="13" height="9" rx="2.500"/><path d="M49.500 4v4c1.500-.5 1.500-3.500 0-4z"/></svg></div>`;
-
-  /* app screens */
-  const tabbar = `<div class="tabbar">${[['home','Home'],['bag','Shop'],['heart','Saved'],['user','Me']].map(([i, t]) => `<span>${icon(I[i])}${t}</span>`).join('')}</div>`;
-  const shopApp = `<div class="app">${status}<div class="pad">
-    <div class="row"><div><div class="muted">Good morning, Sara</div><div class="title">Find your plant</div></div><div class="round">${icon(I.bell)}</div></div>
-    <div class="search">${icon(I.search)}Search plants and pots</div>
-    <div class="cats"><span>All</span><span>Indoor</span><span>Outdoor</span><span>Pots</span></div>
-    <div class="feature"><div><b>Low-light<br>favourites</b><span>Shop now</span></div>${plant('#F8F8F8', 0).replace('<svg ', '<svg height="112" ')}</div>
-    <div class="grid2">${[['Snake plant','Rs 1,450',1],['Monstera','Rs 2,400',0]].map(([n, p, k]) => `<div class="prod"><div class="pic">${plant('#0E1318', k)}</div><b>${n}</b><div class="row"><span class="muted">${p}</span><span class="plus">+</span></div></div>`).join('')}</div>
-    </div>${tabbar}</div>`;
-  const trackApp = `<div class="app">${status}<div class="pad" style="padding-top:4px">
-    <div class="row"><div class="round">‹</div><b style="font-size:14px">Order #318</b><div class="round">${icon(I.bell)}</div></div>
-    <div class="map"><svg viewBox="0 0 296 272" preserveAspectRatio="xMidYMid slice"><g stroke="#fff" stroke-width="11" fill="none"><path d="M-10 60H310M-10 150H310M-10 228H310M52 -10V290M150 -10V290M244 -10V290M-10 10L310 260"/></g><g fill="#D3E7DD"><rect x="68" y="78" width="66" height="54" rx="8"/><rect x="168" y="166" width="58" height="44" rx="8"/><rect x="168" y="14" width="58" height="30" rx="8"/></g><path d="M52 228V150H150V60H228" stroke="#13C98A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="228" r="9" fill="#0E1318"/><circle cx="150" cy="108" r="15" fill="#13C98A" opacity=".3"/><circle cx="150" cy="108" r="8" fill="#13C98A" stroke="#fff" stroke-width="3"/><circle cx="228" cy="60" r="10" fill="#0E1318" stroke="#fff" stroke-width="3"/></svg></div>
-    <div class="sheet"><div class="row"><div><div class="muted">Arriving in</div><div class="title">12 minutes</div></div><span class="plus" style="width:auto;padding:0 10px;height:28px;background:#13C98A;color:#0E1318;font-size:11px">On the way</span></div>
-      <div class="track"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-      <div class="person"><div class="ava">H</div><div style="flex:1"><b>Hamza</b><div class="muted">Your rider</div></div><div class="round">${icon(I.call)}</div></div></div>
-    <div class="items"><div class="row"><span>Monstera, medium</span><b>Rs 2,400</b></div><div class="row"><span>Ceramic pot</span><b>Rs 900</b></div></div>
-    </div></div>`;
-  const duoApp = `<div class="pane2">
-    <div style="display:flex;flex-direction:column;gap:12px;min-height:0"><div><div class="muted">Leafhaus owner app</div><div class="title" style="font-size:24px">Today at a glance</div></div>
-      <div class="card" style="background:#0E1318;color:#fff"><div style="opacity:.65">Sales today</div><div class="big" style="color:#13C98A">Rs 36,750</div><div style="opacity:.65">21 orders</div></div>
-      <div class="card" style="flex:1"><b>This week</b><div class="bars">${[44,58,52,74,66,92,80].map((h) => `<i style="height:${h}%"></i>`).join('')}</div></div></div>
-    <div class="card" style="display:flex;flex-direction:column;gap:9px;margin-left:8px"><div class="row"><b>Live orders</b><span class="muted">View all</span></div>
-      ${[['#318','Sara A.','On the way'],['#317','Bilal K.','Packing'],['#316','Hina R.','Delivered'],['#315','Usman T.','Delivered'],['#314','Ayesha M.','Delivered'],['#313','Danish S.','Delivered']].map(([o, n, s], i) => `<div class="row" style="padding:10px 12px;border-radius:14px;background:#F8F8F8"><div><b>${o} · ${n}</b><div class="muted">${s}</div></div><span style="width:10px;height:10px;border-radius:50%;background:${i < 2 ? '#13C98A' : '#CBD2D6'}"></span></div>`).join('')}</div></div>`;
-
-  /* devices */
-  const keys = (list) => list.map(([side, top, h]) => `<i class="key" style="${side}:-3px;top:${top}px;height:${h}px"></i>`).join('');
-  const iphone = (screen) => `<div class="ip">${keys([['left',108,30],['left',164,58],['left',232,58],['right',186,92],['right',392,48]])}<div class="bz"><div class="scr">${screen}</div></div><span class="island"></span></div>`;
-  const galaxy = (screen) => `<div class="s26">${keys([['right',138,100],['right',264,58]])}<div class="bz"><div class="scr">${screen}</div></div><span class="punch"></span></div>`;
-  const duo = (screen) => `<div class="duo"><i class="hinge" style="top:-3px"></i><i class="hinge" style="bottom:-3px"></i><div class="bz"><div class="scr">${screen}</div></div></div>`;
-  const at = (x, y, s, html, extra = '', r = 0) => `<div class="at ${extra}" style="left:${x}px;top:${y}px"><div style="transform:scale(${s}) rotate(${r}deg);transform-origin:0 0">${html}</div></div>`;
-
-  /* desktop software on a Mac and a Windows laptop */
-  const mac = (screen) => `<div class="mac"><div class="lid"><div class="scr">${screen}</div></div><span class="notch"></span><i class="base"></i></div>`;
-  const winlap = (screen) => `<div class="win"><div class="lid"><div class="scr">${screen}</div></div><i class="base"></i></div>`;
-  const posApp = `<div class="pos"><div class="menubar"><b>Leafhaus POS</b><span>File</span><span>Edit</span><span>View</span><span class="sp">9:41</span></div><div class="pos-body">
-    <aside><span class="lights"><i></i><i></i><i></i></span>${['Sell','Orders','Products','Customers','Reports'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</aside>
-    <div class="pos-grid">${[['Snake plant','1,450',1],['Monstera','2,400',0],['Palm','1,900',1],['Fiddle fig','3,200',2],['Pothos','850',2],['Aloe','700',1]].map(([n, p, k]) => `<div>${plant('#0E1318', k)}<b>${n}</b><small>Rs ${p}</small></div>`).join('')}</div>
-    <div class="pos-cart"><b>Current sale</b>${[['Monstera','2,400'],['Snake plant','1,450'],['Ceramic pot','900']].map(([n, p]) => `<div class="row"><span>${n}</span><b>${p}</b></div>`).join('')}<div class="row total"><span>Total</span><b>Rs 4,750</b></div><em>Charge Rs 4,750</em></div></div></div>`;
-  const stockApp = `<div class="wapp"><div class="wbar"><b>Leafhaus Stock</b><span>─□✕</span></div><div class="wtabs"><span class="on">Stock</span><span>Purchases</span><span>Accounts</span><span>Reports</span></div>
-    <div class="wtable"><div class="th"><span>Item</span><span>Code</span><span>In stock</span><span>Value</span></div>${[['Monstera','LH-014',36,'86,400'],['Snake plant','LH-002',19,'27,550'],['Fiddle fig','LH-021',8,'25,600'],['Ceramic pot','LH-110',12,'10,800'],['Pothos','LH-007',44,'37,400'],['Palm','LH-018',15,'28,500']].map((r) => `<div>${r.map((c) => `<span>${c}</span>`).join('')}</div>`).join('')}</div>
-    <div class="wstat"><span>6 items</span><span>All changes saved</span></div><div class="task"><i></i><i></i><i></i><i></i><i></i><span>9:41</span></div></div>`;
-
-  const SX = (a, b) => `<svg viewBox="0 0 398 241" aria-hidden="true"><path fill="${a}" d="M122.3 10H270.7L270.3 11.7L221.3 57.7H139L122.7 73.3L204.7 157.7L154.7 205L127.3 230.7L11.7 230.3L23.3 218L59 185H111.7L139.7 158.3L55 74.7V73Z"/><path fill="${b}" d="M308.3 10H385.7V11.3L308 83L269.3 118.7L234 80.7ZM142.7 74H211L358 228.7L359 229.3L358 230.7H293.3L143 75.7Z"/></svg>`;
-
-  /* boards */
-  const nodes = (x, y, i, t, s) => `<div class="node" style="left:${x}px;top:${y}px"><i>${icon(I[i])}</i><div><b>${t}</b><small>${s}</small></div></div>`;
-  const ART = {
-    saas: () => `<div class="glass-app"><div class="ga-side gl">${SX('#fff', '#13C98A')}${['Overview','Ledger','Orders','Inventory','Customers','Reports'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</div>
-      <div class="ga-main"><div class="ga-top"><b>Business overview</b><span>+ New entry</span></div>
-      <div class="gl"><div class="dim">Balance</div><div class="big">Rs 264,450</div><svg viewBox="0 0 300 80" preserveAspectRatio="none"><path d="M0 70C30 62 45 66 70 52S120 58 148 38S196 48 222 26S270 22 300 6V80H0Z" fill="rgba(19,201,138,.25)"/><path d="M0 70C30 62 45 66 70 52S120 58 148 38S196 48 222 26S270 22 300 6" fill="none" stroke="#6FF0BE" stroke-width="2.500" vector-effect="non-scaling-stroke"/></svg></div>
-      <div class="gl"><div class="dim" style="margin-bottom:4px">Ledger</div>${[['Invoice 1042','+48,000',1],['Supplier payment','−21,500'],['Counter sales','+36,750',1],['Utility bill','−9,400']].map(([a, b, c]) => `<div class="led"><span>${a}</span><em class="${c ? 'in' : ''}">${b}</em></div>`).join('')}</div>
-      <div class="gl"><div class="dim">Where the money goes</div><svg viewBox="0 0 320 120" preserveAspectRatio="none"><g fill="none" stroke="#13C98A" stroke-opacity=".55"><path d="M8 60C90 60 90 16 200 16" stroke-width="26"/><path d="M8 66C90 66 100 54 200 54" stroke-width="16" stroke-opacity=".4"/><path d="M8 70C90 70 100 82 200 82" stroke-width="10" stroke-opacity=".3"/><path d="M8 74C90 74 100 106 200 106" stroke-width="6" stroke-opacity=".22"/></g><rect x="2" y="42" width="8" height="38" rx="3" fill="#6FF0BE"/><g fill="#EFF5F3" font-size="11" font-family="Plus Jakarta Sans,sans-serif"><text x="208" y="20">Stock</text><text x="208" y="58">Salaries</text><text x="208" y="86">Rent</text><text x="208" y="110">Savings</text></g></svg></div>
-      <div class="gl"><div class="dim" style="margin-bottom:8px">Stock levels</div>${[['Monstera',72],['Snake plant',38],['Ceramic pots',16]].map(([n, v]) => `<div class="row"><span>${n}</span><b>${v}%</b></div><div class="meter"><i style="width:${v}%"></i></div>`).join('')}</div></div></div>`,
-    website: () => `<div class="site"><div class="chrome"><i></i><i></i><i></i><span>leafhaus.example</span></div>
-      <div class="nav"><b>Leafhaus</b><div><a>Shop</a><a>Plant care</a><a>Workshops</a><a>Visit us</a></div><span>Basket · 2</span></div>
-      <div class="site-hero"><div><h4>Bring the<br><i>outside</i> in.</h4><p>Healthy house plants, potted by hand and delivered with a care guide that actually helps.</p><div class="go"><span>Shop plants</span><span>Take the quiz</span></div></div><div class="arch">${plant('#F8F8F8', 0)}<div class="tag">Monstera<small>Rs 2,400</small></div></div></div>
-      <div class="shelf">${[['Snake plant','Rs 1,450',1],['Fiddle fig','Rs 3,200',2],['Palm','Rs 1,900',1],['Pothos','Rs 850',2]].map(([n, p, k]) => `<div><span class="pic">${plant('#0E1318', k)}</span><span><b>${n}</b><small>${p}</small></span></div>`).join('')}</div></div>`,
-    ai: () => `<div class="ai"><svg viewBox="0 0 900 580"><path d="M250 150C330 150 330 270 372 280"/><path d="M250 430C330 430 330 320 372 305"/><path d="M528 262C590 250 560 100 650 96"/><path d="M542 290H650"/><path d="M528 322C590 340 560 484 650 484"/></svg>
-      <div class="core"><div><b>AI</b><span>reads &amp; decides</span></div></div>
-      ${nodes(20,108,'doc','Invoice arrives','PDF or photo')}${nodes(20,388,'send','Customer order','Form or email')}${nodes(644,54,'book','Ledger updated','Entry recorded')}${nodes(644,248,'box','Stock adjusted','Counts stay right')}${nodes(644,442,'bell','Report sent','Summary each week')}</div>`,
-    brand: () => `<div class="brand"><div class="mark">${SX('#fff', '#13C98A')}</div><div class="sw"><i style="background:#0E1318"></i><i style="background:#13C98A"></i><i style="background:#087A55"></i><i style="background:#BDEEDA"></i><i style="background:#F8F8F8"></i></div><div class="type"><b>Aa</b><span>A clear type system for every screen and print</span></div></div>`,
-    marketing: () => `<div class="mkt">
-      <div class="box ad" style="left:10px;top:16px;width:470px"><div class="lab"><i></i>Google Ads · Search</div><div class="q">${'<span>⌕</span>'}plant shop near me</div><div style="margin-top:13px"><small><b style="color:#0E1318">Sponsored</b> · leafhaus.example</small><b class="l">Healthy house plants, delivered</b><small style="font-size:12.5px;color:#56616A">Hand-potted plants with a free care guide. Order today.</small></div></div>
-      <div class="box post" style="right:10px;top:36px;width:344px"><div class="lab"><i></i>Meta Ads · Feed</div><div class="row" style="justify-content:flex-start"><div class="ava">L</div><div><b>Leafhaus</b><div class="muted">Sponsored</div></div></div><div class="pic"><em>Green looks<br>good on you.</em>${plant('#F8F8F8', 2)}</div><div class="row"><span><b>Free delivery</b><br><span class="muted">leafhaus.example</span></span><span class="shop">Shop now</span></div></div>
-      <div class="box" style="left:40px;top:216px;width:440px"><div class="lab"><i></i>Email campaign</div>${[['Your care guide is here','Three habits that keep plants happy','9:12'],['New arrivals this week','Fiddle figs are back in stock','Tue']].map(([t, s, d]) => `<div class="mail"><div class="ava">L</div><b>${t}</b><span class="muted">${d}</span><small>${s}</small></div>`).join('')}</div>
-      <div class="box" style="left:10px;top:428px;width:520px"><div class="lab"><i></i>Sample report</div><div class="row" style="align-items:flex-end"><div class="stat"><div><span class="muted">Reach</span><b>48.2k</b></div><div><span class="muted">Clicks</span><b>3,150</b></div><div><span class="muted">Leads</span><b>214</b></div></div><svg width="150" height="62" viewBox="0 0 150 62"><path d="M2 56C26 50 34 54 52 40S88 42 104 24S132 18 148 6" fill="none" stroke="#13C98A" stroke-width="3.500" stroke-linecap="round"/></svg></div></div></div>`,
-    mobile: () => at(103, 8, .78, duo(duoApp)) + at(34, 190, .86, iphone(shopApp), 'float') + at(504, 190, .86, galaxy(trackApp), 'float'),
-    desktop: () => at(180, 0, 1, mac(posApp)) + at(0, 244, 1, winlap(stockApp)),
-  };
-
-  /* draw every mock-up at its design size, then scale it to the space available */
-  const fits = $$('.fit');
-  fits.forEach((el) => { el.innerHTML = `<div class="cv" style="width:${el.dataset.w}px;height:${el.dataset.h}px">${ART[el.dataset.art]()}</div>`; });
-  const size = (el, maxH = Infinity) => {
-    const w = el.clientWidth; if (!w) return;
-    const s = Math.min(w / el.dataset.w, maxH / el.dataset.h, 1), cv = el.firstElementChild;
-    cv.style.transform = `scale(${s})`; cv.style.left = (w - el.dataset.w * s) / 2 + 'px'; el.style.height = el.dataset.h * s + 'px';
-  };
-
-  const header = $('header');
-  // add ?links=0 to the address to see the bar without page names
-  if (new URLSearchParams(location.search).get('links') === '0') header.classList.add('bare');
-
-  /* ---------- liquid glass: a map that bends the page along the edges of the top bar ---------- */
-  const refracts = !!window.chrome && !/iP(hone|ad|od)/.test(navigator.userAgent) && CSS.supports('backdrop-filter', 'url(#liquid)');
-  const glassMap = () => {
-    const w = header.offsetWidth, h = header.offsetHeight, r = innerWidth <= 900 ? 17 : 18, edge = 19;
-    const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), img = g.createImageData(w, h);
-    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-      const qx = Math.abs(x + .5 - w / 2) - (w / 2 - r), qy = Math.abs(y + .5 - h / 2) - (h / 2 - r);
-      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), len = Math.hypot(ox, oy);
-      const depth = r - (len + Math.min(Math.max(qx, qy), 0));          // distance in from the edge
-      let nx = 0, ny = 0; if (len > 0) { nx = ox / len; ny = oy / len; } else if (qx > qy) nx = 1; else ny = 1;
-      const k = Math.pow(Math.max(0, 1 - Math.max(depth, 0) / edge), 2), i = (y * w + x) * 4;
-      img.data[i] = 128 - Math.sign(x - w / 2) * nx * k * 127; img.data[i + 1] = 128 - Math.sign(y - h / 2) * ny * k * 127; img.data[i + 2] = 128; img.data[i + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
-    const m = $('#lmap'); m.setAttribute('width', w); m.setAttribute('height', h); m.setAttribute('href', c.toDataURL());
-  };
-  if (refracts) header.classList.add('refract');
-
-  /* ---------- first page: the turning wheel of service plates ---------- */
-  const offer = [['iOS & Android apps', 'phone'], ['Mac & Windows software', 'laptop'], ['Websites', 'globe'], ['Web apps & SaaS', 'layers'], ['AI automation', 'spark'], ['Branding & design', 'pen'], ['Digital marketing', 'horn']];
-  // each plate: colour, text colour, one line about the service (company colours only)
-  const PLATE = {
-    phone: ['#D6F5E8', '#0E1318', 'Apps for iPhone, Android and foldables, from design to the store.'],
-    laptop: ['#0E1318', '#FFFFFF', 'Point of sale, stock and accounts on Mac and Windows.'],
-    globe: ['#FFFFFF', '#0E1318', 'Fast, distinctive sites that turn visitors into enquiries.'],
-    layers: ['#E1E7E8', '#0E1318', 'Platforms, dashboards, ledgers and management systems.'],
-    spark: ['#087A55', '#FFFFFF', 'Automation that reads, records and reports for your team.'],
-    pen: ['#AFEBD2', '#0E1318', 'Logo, identity, packaging and video that stay consistent.'],
-    horn: ['#1F2B32', '#FFFFFF', 'Google, Meta, email and social campaigns with clear reports.'],
-  };
-  const wheel = $('#fan'), area = $('.a3'), small = matchMedia('(max-width: 699px)'), pointer = matchMedia('(hover: hover)');
-  let plates = [], radius = 1400, gap = 220, loop = 3080, travel = 0, held = false, away = false, then = 0, seenW = 0, seenH = 0;
-  const plate = (i) => { const [t, k] = offer[i % offer.length], [c, ink, text] = PLATE[k]; return `<span style="--c:${c};--ink:${ink}"><b>${t}<small>${text}</small></b></span>`; };
-  // every plate sits on the same arc, upright to the curve
-  const place = () => plates.forEach((el, i) => {
-    const along = (((i * gap + travel) % loop) + loop) % loop - loop / 2, a = along / radius;
-    el.style.transform = `translate(${radius * Math.sin(a)}px,${radius * (1 - Math.cos(a))}px) rotate(${a}rad)`;
-  });
-  // size the plates around their text, then bend the arc only as far as keeps every plate whole
-  const deal = () => {
-    seenW = innerWidth; seenH = innerHeight; area.style.minHeight = '';
-    const W = area.clientWidth, H = area.clientHeight, tight = H < 330, compact = tight || small.matches;
-    const w = small.matches ? 172 : Math.round(Math.min(Math.max(W * .14, tight ? 202 : 178), 214));
-    area.classList.toggle('tight', tight);
-    area.style.setProperty('--t', (compact ? 13 : 15) + 'px'); area.style.setProperty('--d', (compact ? 11.5 : 12.5) + 'px'); area.style.setProperty('--w', w + 'px');
-    wheel.innerHTML = offer.map((_, i) => plate(i)).join(''); wheel.classList.add('measure');
-    const h = Math.max(...$$('b', wheel).map((el) => el.offsetHeight)) + 4;
-    wheel.classList.remove('measure'); area.style.setProperty('--h', h + 'px');
-    // very short screens: the front page grows a little instead of cutting the plates
-    if (H < h + 90) area.style.minHeight = h + 90 + 'px';
-    const room = Math.max(H, h + 90) - 40 - h, half = W / 2;
-    // how far a plate at the edge of the screen hangs below the one in the middle
-    const dipAt = (r) => { const a = Math.asin(Math.min(1, half / r)); return r * (1 - Math.cos(a)) + (w * Math.sin(a) + h * Math.cos(a) - h) / 2; };
-    gap = w * 1.12; radius = Math.max(half * 1.25, 400); while (dipAt(radius) > room) radius *= 1.04;
-    const n = offer.length * Math.ceil((2 * radius * Math.asin(Math.min(1, (half + w) / radius)) + gap) / (offer.length * gap));
-    loop = n * gap; radius = Math.max(radius, loop / 2 / 1.45); area.style.setProperty('--R', radius + 'px');
-    area.style.setProperty('--top', Math.max(34, Math.round((Math.max(H, h + 90) - h - dipAt(radius)) * .45)) + 'px');
-    wheel.innerHTML = Array.from({ length: n }, (_, i) => plate(i)).join(''); plates = $$('span', wheel); place();
-  };
-  deal(); document.fonts.ready.then(deal);
-  addEventListener('resize', () => { if (innerWidth !== seenW || Math.abs(innerHeight - seenH) > 90) deal(); });
-  // it holds under a mouse pointer on a computer, and under a resting finger on a phone
-  const tick = (now) => {
-    const dt = Math.min((now - then) / 1000, .05); then = now;
-    if (!held && !away && !(pointer.matches && wheel.querySelector('span:hover'))) { travel += dt * 42; place(); }
-    requestAnimationFrame(tick);
-  };
-  if (!calm) requestAnimationFrame(tick);
-  area.addEventListener('touchstart', (e) => { held = true; e.target.closest('span')?.classList.add('touched'); }, { passive: true });
-  ['touchend', 'touchcancel'].forEach((name) => area.addEventListener(name, (e) => {
-    if (e.touches.length) return;
-    held = false; $$('.touched', wheel).forEach((el) => el.classList.remove('touched'));
-  }, { passive: true }));
-  new IntersectionObserver(([e]) => { away = !e.isIntersecting; }).observe($('.hero'));
-
-  /* ---------- the big words: natural letter shapes, sized to run almost edge to edge ---------- */
-  const megas = $$('.mega');
-  const fitMega = () => megas.forEach((m) => {
-    const t = m.firstElementChild, W = m.clientWidth; t.style.letterSpacing = '0px'; t.style.fontSize = '100px';
-    const per = t.getComputedTextLength() / 100, size = Math.min(W * .95 / per, W * .19), gap = Math.max(0, Math.min((W * .95 - per * size) / t.textContent.length, size * .36));
-    t.style.fontSize = size + 'px'; t.style.letterSpacing = gap + 'px'; t.setAttribute('y', size * .72);
-    m.style.height = size * .67 + 'px'; m.closest('section').style.setProperty('--mh', size * .67 + 'px');
-  });
-  document.fonts.load('700 100px "IBM Plex Sans"').then(fitMega, fitMega);
-
-  /* ---------- FAQs by topic ---------- */
-  const FAQ = {
-    'Products': [
-      ['What kind of products do you build?', 'iOS and Android apps, Mac and Windows software, websites, web apps and SaaS products including ledgers and management systems, AI solutions, and the branding and marketing around them.'],
-      ['Which industries do you work with?', 'Any business where software can remove manual work or open a new way to sell, such as retail, food, education, services, B2B companies and startups.'],
-      ['Do you build for both iPhone and Android?', 'Yes. We build apps for iOS and Android, whether they are for your customers or for your own team.'],
-      ['Can you build a system around how we already work?', 'Yes. We start with your workflow, your users and the problem, then design the product around them.'],
-      ['What can AI do for my business?', 'It can read documents, fill in records, sort requests, summarise reports and automate follow-ups. We can also add AI features inside your software.'],
-    ],
-    'Working with us': [
-      ['How do we start?', 'Send us the form or an email. We talk through what you need, then share a plan, a timeline and a quote.'],
-      ['How much does a project cost?', 'It depends on what it needs to do. After a short conversation, we send a clear quote that separates must-have features from optional extras.'],
-      ['How long does a project take?', 'A simple website is much quicker than a custom management system. You get a timeline before any work starts, and progress demos along the way.'],
-      ['Do you work with clients in other countries?', 'Yes. We work with businesses anywhere in the world.'],
-      ['Can you improve what we already have?', 'Yes. We review it, explain what works and what does not, and recommend whether to improve it or rebuild.'],
-    ],
-    'After launch': [
-      ['Do you support us after launch?', 'Yes. We help with deployment, fix issues and keep improving the system as your business grows.'],
-      ['Will you train our team?', 'Yes. Training is part of the launch, so your team is comfortable using what we build.'],
-      ['Can we add features later?', 'Yes. We plan products so new features can be added as your needs change.'],
-      ['Do you handle marketing once the product is live?', 'Yes. Search and social ads, email, social media and content are handled by the same team.'],
-      ['What if something stops working?', 'Write to team@solviqx.com with what you saw, and we will look into it and fix it.'],
-    ],
-  };
-  const tabs = $('#tabs'), panels = $('#panels');
-  tabs.innerHTML = Object.keys(FAQ).map((t, i) => `<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${t}</button>`).join('');
-  panels.innerHTML = Object.values(FAQ).map((list, i) => `<div class="panel ${i ? '' : 'on'}" role="tabpanel">${list.map(([q, a], j) => `<div class="faq"><button type="button" aria-expanded="false">${q}<i></i></button><div class="ans"><div><p>${a}</p></div></div></div>`).join('')}</div>`).join('');
-  tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('button', tabs).forEach((x) => x.setAttribute('aria-selected', x === b)); $$('.panel', panels).forEach((p, i) => p.classList.toggle('on', i === +b.dataset.i)); });
-  panels.addEventListener('click', (e) => { const b = e.target.closest('.faq button'); if (!b) return; const f = b.parentElement, open = !f.classList.contains('open'); $$('.faq', f.parentElement).forEach((x) => { const on = open && x === f; x.classList.toggle('open', on); $('button', x).setAttribute('aria-expanded', on); }); });
-
-  /* ---------- project form: opens the visitor's email app with everything filled in ---------- */
-  const need = $('#need'), count = $('#count'), send = $('.send .btn');
-  need.innerHTML = [['Mobile app', 'phone'], ['Desktop app', 'laptop'], ['Website', 'globe'], ['Web app / SaaS', 'layers'], ['AI solution', 'spark'], ['Branding', 'pen'], ['Marketing', 'horn']]
-    .map(([t, k]) => `<button type="button" class="chip" aria-pressed="false"><i></i><span>${t}</span></button>`).join('');
-  need.addEventListener('click', (e) => {
-    const c = e.target.closest('.chip'); if (!c) return;
-    const on = c.getAttribute('aria-pressed') !== 'true', r = c.getBoundingClientRect();
-    // colour spreads from where the finger or pointer landed (keyboard: from the middle)
-    c.style.setProperty('--rx', (e.clientX ? e.clientX - r.left : r.width / 2) + 'px'); c.style.setProperty('--ry', (e.clientY ? e.clientY - r.top : r.height / 2) + 'px');
-    c.setAttribute('aria-pressed', on); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-    const n = $$('[aria-pressed="true"]', need).length, show = () => { count.textContent = n || ''; count.classList.toggle('on', n > 0); };
-    if (!on || calm) return show();
-    // the chosen service's name flies down into the send button
-    const from = $('span', c).getBoundingClientRect(), to = send.getBoundingClientRect(), f = document.createElement('span');
-    f.className = 'flyer'; f.textContent = c.textContent.trim(); f.setAttribute('aria-hidden', 'true');
-    f.style.left = from.left + 'px'; f.style.top = from.top + 'px'; document.body.appendChild(f);
-    const dx = to.left + to.width / 2 - from.left - from.width / 2, dy = to.top + to.height / 2 - from.top - from.height / 2;
-    f.animate([{ transform: 'none' }, { transform: `translate(${dx * .45}px,${dy * .25 - 46}px) scale(1.12) rotate(5deg)`, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(.45)`, opacity: .2 }], { duration: 750, easing: 'cubic-bezier(.5,0,.4,1)' })
-      .finished.then(() => { f.remove(); show(); send.animate([{ scale: 1 }, { scale: 1.045 }, { scale: 1 }], { duration: 320 }); });
-  });
-
-  /* ---------- project form: opens the visitor's email app with everything filled in ---------- */
-  $('#form').addEventListener('submit', (e) => {
-    e.preventDefault(); const f = e.target, picked = $$('[aria-pressed="true"]', need).map((c) => c.textContent.trim()).join(', ');
-    const body = `Name: ${f.elements.name.value}\nEmail: ${f.elements.email.value}\nPhone: ${f.elements.phone.value || 'Not given'}\nNeeds: ${picked || 'Not specified'}\n\n${f.elements.message.value}`;
-    const a = document.createElement('a'); a.href = `mailto:team@solviqx.com?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(body)}`; document.body.appendChild(a); a.click(); a.remove();
-  });
-
-  /* ---------- founder quote: [bracketed] phrases are highlighted; words darken with the scroll ---------- */
-  const quote = $('#quote'); let hl = false;
-  quote.innerHTML = quote.textContent.trim().split(/\s+/).map((w) => { if (w.startsWith('[')) hl = true; const cls = hl ? 'w hl' : 'w'; if (w.includes(']')) hl = false; return `<span class="${cls}">${w.replace(/[\[\]]/g, '')}</span>`; }).join(' ');
-  const words = $$('.w', quote);
-
-  const statement = $('#statement'); let bright = false;
-  statement.innerHTML = statement.textContent.trim().split(/\s+/).map((w, i) => { if (w.startsWith('[')) bright = true; const c = bright ? 'hl' : ''; if (w.includes(']')) bright = false; return `<span class="${c}" style="--i:${i}">${w.replace(/[\[\]]/g, '')}</span>`; }).join(' ');
-
-  /* ---------- the gliding highlight ---------- */
-  const glide = (box, current) => {
-    const mark = document.createElement('i'); mark.className = 'slide'; mark.setAttribute('aria-hidden', 'true'); box.appendChild(mark);
-    let shown = null;
-    const go = (el) => {
-      if (shown && shown !== el) shown.classList.remove('sel');
-      mark.classList.toggle('still', !shown); shown = el; mark.classList.toggle('on', !!el); if (!el) return;
-      el.classList.add('sel'); Object.assign(mark.style, { width: el.offsetWidth + 'px', height: el.offsetHeight + 'px', translate: `${el.offsetLeft}px ${el.offsetTop}px` });
-    };
-    const rest = () => go(current());
-    box.addEventListener('pointerover', (e) => { const el = e.target.closest('a, button'); if (el && e.pointerType === 'mouse') go(el); });
-    box.addEventListener('pointerleave', rest);
-    box.addEventListener('focusin', (e) => { try { if (e.target.matches(':focus-visible')) go(e.target); } catch (err) { go(e.target); } });
-    box.addEventListener('focusout', rest);
-    box.addEventListener('click', (e) => { const el = e.target.closest('a, button'); if (el) go(el); });
-    return { go, rest, again: () => { if (shown) shown.classList.remove('sel'); shown = null; rest(); } };
-  };
-  const navBox = $('header nav'); let chosen = null;
-  const menu = glide(navBox, () => chosen || $('header nav a.on'));
-  const topics = glide(tabs, () => $('#tabs [aria-selected="true"]'));
-  // after a menu click the highlight stays on the chosen page while the screen scrolls there
-  let unlock;
-  const release = (ms) => { clearTimeout(unlock); unlock = setTimeout(() => { chosen = null; if (!navBox.matches(':hover')) menu.rest(); }, ms); };
-  navBox.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { chosen = a; release(900); } });
-  const settleMarks = () => { menu.again(); topics.again(); };
-  document.fonts.ready.then(settleMarks); addEventListener('resize', settleMarks); topics.rest();
-
-  /* ---------- scrolling ---------- */
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); else if (e.boundingClientRect.top > 0) e.target.classList.remove('in'); }), { threshold: .1 });
-  $$('.rise, .what').forEach((el) => io.observe(el));
-
-  const tiles = $$('.svc'), steps = $('#steps'), lis = $$('li', steps), links = $$('header nav a'), footer = $('footer'), main = $('main');
-  let lastY = scrollY, settle;
-  const clamp = (v) => Math.min(Math.max(v, 0), 1);
-  const layout = () => {
-    tiles.forEach((t) => { t.style.marginTop = t.style.marginBottom = ''; });
-    const side = innerHeight <= 500 && innerWidth > innerHeight, narrow = innerWidth <= 900 && !side, first = narrow || side ? 78 : 100, step = side ? 6 : narrow ? (innerHeight > 760 && innerWidth > 480 ? 15 : 11) : innerHeight < 720 ? 13 : 19;
-    const space = innerHeight - first - step * (tiles.length - 1) - 10;
-    tiles.forEach((t) => { t.style.minHeight = ''; });
-    tiles.forEach((t) => {
-      const art = $('.fit', t), cs = getComputedStyle(t); let other = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) * 2;
-      if (narrow) other += t.firstElementChild.offsetHeight + parseFloat(cs.rowGap);
-      size(art, Math.max(side ? 90 : innerHeight < 760 ? 100 : 150, space - other));
-    });
-    const tallest = Math.max(...tiles.map((t) => t.offsetHeight)), gap = Math.min(step, Math.floor((innerHeight - first - 10 - tallest) / (tiles.length - 1)));
-    // only on a screen too small even for narrow edges do the cards share one position, so nothing is cut off
-    const stacked = gap >= 6, height = stacked ? Math.max(tallest, Math.min(space, 540)) : tallest;
-    tiles.forEach((t, i) => { t.style.minHeight = height + 'px'; t.style.top = (stacked ? first + i * gap : Math.min(first, innerHeight - height - 10)) + 'px'; });
-    const lowest = parseFloat(tiles[tiles.length - 1].style.top), hold = Math.round(innerHeight * .14);
-    tiles.forEach((t, i) => {
-      const extra = lowest - parseFloat(t.style.top) + hold;
-      t.style.marginBottom = extra + 'px'; if (tiles[i + 1]) tiles[i + 1].style.marginTop = -extra + 'px';
-    });
-    const room = footer.offsetHeight < innerHeight - 40;
-    footer.classList.toggle('static', !room); main.style.marginBottom = room ? footer.offsetHeight + 'px' : '0';
-  };
-  const scroll = () => {
-    const h = innerHeight;
-    header.classList.toggle('up', scrollY > 40);
-    const speed = Math.min(Math.abs(scrollY - lastY) / 70, 1);
-    if (speed > .2) { header.classList.remove('open'); $('.burger').setAttribute('aria-expanded', 'false'); }
-    if (!calm && speed) {
-      header.style.setProperty('--sy', (1 + speed * .14).toFixed(3)); header.style.setProperty('--sx', (1 + speed * .01).toFixed(3));
-      clearTimeout(settle); settle = setTimeout(() => { header.style.removeProperty('--sy'); header.style.removeProperty('--sx'); }, 110);
-    }
-    lastY = scrollY;
-    // white lettering only when both the logo and the middle of the bar sit over something dark
-    const dark = [header.getBoundingClientRect().left + 80, innerWidth / 2].every((x) => { const el = document.elementsFromPoint(x, 54).find((e) => !header.contains(e)), tone = el && el.closest('[data-dark],[data-light]'); return !!(tone && tone.hasAttribute('data-dark')); });
-    header.classList.toggle('on-dark', dark);
-    // white lettering when the bar sits over something dark
-    const q = quote.getBoundingClientRect(), p = clamp((h * .86 - q.top) / (q.height * .6 + h * .2));
-    words.forEach((w, i) => w.classList.toggle('lit', i < p * words.length));
-    const s = steps.getBoundingClientRect(), sp = clamp((h * .85 - s.top) / Math.max(s.height * .85, h * .35));
-    lis.forEach((li, i) => li.classList.toggle('on', sp > i / 4 + .06));
-    let on = ''; ['about', 'workflow', 'services', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id).getBoundingClientRect().top < h * .45) on = id; });
-    links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
-    if (chosen) release(200); else if (!navBox.matches(':hover')) menu.rest();
-  };
-  addEventListener('scroll', scroll, { passive: true });
-  addEventListener('resize', () => { fitMega(); layout(); scroll(); if (refracts) glassMap(); });
-  new ResizeObserver(layout).observe(footer);
-  document.fonts.ready.then(() => { layout(); scroll(); });
-  layout(); scroll(); if (refracts) glassMap();
-  const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services', '#work': '#services' };
-  const forward = () => { const to = OLD[location.hash]; if (to) { history.replaceState(null, '', to); document.querySelector(to).scrollIntoView(); } };
-  addEventListener('hashchange', forward); forward();
-  // arriving from another page with #section in the address: land on it once everything has its size
-  if (location.hash) document.fonts.ready.then(() => requestAnimationFrame(() => {
-    const card = location.hash.match(/^#service-([0-6])$/);
-    if (card) goCraft(+card[1], 'instant'); else document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-  }));
-
-  const burger = $('.burger');
-  burger.addEventListener('click', () => burger.setAttribute('aria-expanded', header.classList.toggle('open')));
-  links.forEach((a) => a.addEventListener('click', () => { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
-
-  // on a computer, the service pictures lean gently toward the pointer
-  if (!calm && matchMedia('(hover: hover)').matches) $$('.svc').map((el) => [el, $('.fit', el), 5]).forEach(([zone, el, deg]) => {
-    zone.addEventListener('pointermove', (e) => { const r = zone.getBoundingClientRect(); el.style.setProperty('--tx', ((.5 - (e.clientY - r.top) / r.height) * deg).toFixed(2) + 'deg'); el.style.setProperty('--ty', (((e.clientX - r.left) / r.width - .5) * deg).toFixed(2) + 'deg'); });
-    zone.addEventListener('pointerleave', () => { el.style.removeProperty('--tx'); el.style.removeProperty('--ty'); });
-  });
-  // cards stick to the screen, so the place to scroll to is worked out from the stack
-  const goCraft = (i, behavior = 'smooth') => {
-    const stack = $('.stack'), gap = parseFloat(getComputedStyle(stack).rowGap);
-    scrollTo({ top: stack.getBoundingClientRect().top + scrollY + tiles.slice(0, i).reduce((sum, t) => sum + t.offsetHeight + gap, 0) - parseFloat(tiles[i].style.top), behavior });
-  };
-  $$('a[href^="#service-"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); goCraft(+a.hash.slice(9)); }));
-  const giant = $('.giant');
-  giant.addEventListener('pointermove', (e) => { const r = giant.getBoundingClientRect(); giant.style.setProperty('--x', e.clientX - r.left + 'px'); giant.style.setProperty('--y', e.clientY - r.top + 'px'); });
-  $('#year').textContent = new Date().getFullYear();
-  // keep the address clean: scroll to the section, then drop the #name
-  const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
-  addEventListener('hashchange', clean);
-  document.fonts.ready.then(() => requestAnimationFrame(clean));
-})();
-</script>
+<script src="/script.js?v=202611280300"></script>
 </body>
 </html>

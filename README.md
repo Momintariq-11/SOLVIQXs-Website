@@ -1,27 +1,25 @@
-# SOLVIQX website — final version
+# solviqx.com
 
-Static site: `index.html`, `404.html`, `styles.css`, `script.js`, and `assets/` (logo pieces and favicon). No build step.
+Static site, no build step. Pushing to `main` publishes it through Cloudflare.
 
-`404.html` is the custom "page not found" page. Cloudflare Pages uses it automatically for any address that doesn't exist. (The simple local Python server doesn't; open http://localhost:8000/404.html to preview it.)
+| File | What it is |
+|---|---|
+| `index.html` | Home page |
+| `privacy.html` | Privacy Policy, ownership and terms |
+| `software-house-pakistan/`, `software-house-faisalabad/` | Search landing pages |
+| `404.html` | Page not found |
+| `styles.css`, `script.js` | Look and behaviour, shared by every page |
+| `assets/wordmark.svg` | The logo in the top bar and footer |
+| `assets/`, `email/` | Icons and share image; images used by email signatures (keep) |
 
-## View it locally
+The header and footer are repeated in each HTML file: change them in all five. After editing `styles.css` or `script.js`, change the `?v=` number where the pages load them.
 
-Open a terminal in this folder and run:
+Run locally: `python3 -m http.server 8000`, then open http://localhost:8000.
 
-```
-python -m http.server 8000
-```
+The contact form opens the visitor's email app, addressed to team@solviqx.com.
 
-Then open http://localhost:8000 in Chrome or Edge. (Double-clicking `index.html` also works.)
+## Changing text
 
-## Put it live on solviqx.com (Cloudflare Pages)
-
-1. Cloudflare dashboard → Workers & Pages → Create → Pages → Upload assets.
-2. Upload this folder.
-3. In the project's Custom domains tab, add `solviqx.com` (DNS and SSL are set up automatically because the domain is already on Cloudflare).
-
-## Before / after launch
-
-- Contact form: currently opens the visitor's email app addressed to team@solviqx.com. Connect a form service (e.g. Formspree or Web3Forms) so inquiries arrive directly.
-- Fonts (Space Grotesk + DM Sans) load from Google Fonts.
-- After it's live, submit the site in Google Search Console so Google can index it.
+- Headlines, cards, steps, founder note: `index.html` (each part is labelled).
+- Questions, front page plates, form choices, enquiry email: `script.js`, search for `EDIT:`.
+- Colours: the top of `styles.css`.

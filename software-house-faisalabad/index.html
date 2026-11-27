@@ -17,11 +17,6 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/icon-96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="/styles.css?v=202611261">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   {"@type": "ListItem", "position": 1, "name": "SOLVIQX", "item": "https://solviqx.com/"},
@@ -34,99 +29,70 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Person", "name": "Muhammad Momin Tariq", "jobTitle": "Founder & CEO", "worksFor": {"@type": "Organization", "name": "SOLVIQX", "url": "https://solviqx.com/"}, "url": "https://momin.solviqx.com/", "sameAs": ["https://www.linkedin.com/in/muhammad-momin-tariq-4b1b95369"]}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600&family=IBM+Plex+Sans:wght@700&display=swap" rel="stylesheet">
+<!-- look: styles.css. behaviour: script.js (both shared by every page) -->
+<link rel="stylesheet" href="/styles.css?v=202611280300">
+<script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')})</script>
 </head>
 <body>
-
-<header class="site-nav">
-  <nav class="nav" aria-label="Main">
-    <a href="/" class="wordmark-link" aria-label="SOLVIQX home"><img src="/assets/wordmark.webp" alt="SOLVIQX" width="484" height="72"></a>
-    <div class="nav-links">
-      <a href="/#software">Services</a>
-      <a href="/#process">Workflow</a>
-      <a href="/#work">Work</a>
-      <a href="/#faq">FAQ</a>
-      <a href="/#contact" class="nav-contact">Contact</a>
-    </div>
-  </nav>
+<!-- TOP BAR (the same in all five pages): logo, page names, project button, phone menu button -->
+<header>
+  <a class="home" href="/" aria-label="SOLVIQX home"><svg viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg></a>
+  <nav id="menu" aria-label="Main"><a href="/#about">What we do</a>
+        <a href="/#workflow">Approach</a>
+        <a href="/#services">Capabilities</a>
+        <a href="/#faqs">Answers</a>
+        <a href="/#contact">Contact</a></nav>
+  <a class="btn" href="/#contact">Start a project</a>
+  <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
 </header>
 
+<!-- PAGE CONTENT -->
 <main>
-
-<section id="top" class="page hero dark">
-  <div class="wrap hero-center">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">SOLVIQX</a> › <a href="/software-house-pakistan/">Software house in Pakistan</a> › <span aria-current="page">Faisalabad</span></nav>
-    <p class="kicker">SOLVIQX · Faisalabad, Punjab</p>
-    <h1>Software house in Faisalabad</h1>
-    <p class="hero-sub">SOLVIQX is a software house based in Faisalabad, Punjab. We build SaaS products, AI systems, and web and mobile apps for startups, B2B companies and growing businesses, in Faisalabad, across Punjab and abroad.</p>
-    <div class="hero-ctas">
-      <a href="/#contact" class="btn btn-primary">Talk to Us</a>
-      <a href="/#work" class="btn btn-ghost">See our work</a>
-    </div>
-  </div>
-</section>
-
-<section class="page sheet dark">
-  <div class="wrap stack">
-    <div class="eyebrow">Services</div>
-    <h2 class="h2">What we build for Faisalabad businesses</h2>
-    <div class="tiles">
-      <article class="tile"><h3>Custom SaaS Products</h3><p>Subscription products with accounts, billing and admin dashboards, built to grow.</p></article>
-      <article class="tile"><h3>LLM &amp; AI Systems</h3><p>Software built on large language models that reads your data and does real work.</p></article>
-      <article class="tile"><h3>AI &amp; Workflow Automation</h3><p>Repetitive work handed to AI and automated processes.</p></article>
-      <article class="tile"><h3>Web Apps &amp; Dashboards</h3><p>Custom web applications, with dashboards to run the business.</p></article>
-      <article class="tile"><h3>Websites</h3><p>Fast, professional websites that work on every screen.</p></article>
-      <article class="tile"><h3>Mobile Apps</h3><p>Android and iOS apps for your customers or your team.</p></article>
-      <article class="tile"><h3>Cloud &amp; Deployment</h3><p>Hosting and deployment set up so your product stays fast and online.</p></article>
-      <article class="tile"><h3>Business Systems &amp; Desktop Software</h3><p>Orders, inventory and cash records in one place, on the web or desktop.</p></article>
-    </div>
-  </div>
-</section>
-
-<section class="page sheet light plain">
-  <div class="wrap work">
-    <div class="eyebrow">Local work</div>
-    <h2 class="h2">Arab Foods, Faisalabad</h2>
-    <p class="lead">Arab Foods is a fast food restaurant in Faisalabad, serving since 2019. Its accounts and billing were on paper and its brand had no fixed look. We built an order processing system and a cash inflow and outflow management system on the restaurant's own web portal, created a complete brand identity, and manage their accounts across different platforms.</p>
-    <p><a class="btn btn-primary" href="/#work">Read the case study</a></p>
-  </div>
-</section>
-
-<section class="page sheet light plain">
-  <div class="wrap split faq-wrap">
-    <div class="split-text" style="flex:1 1 340px">
-      <div class="eyebrow">FAQ</div>
-      <h2 class="h2">Software house in Faisalabad: common questions</h2>
-    </div>
-    <div class="faq">
-      <details name="faq" open>
-        <summary>Is SOLVIQX based in Faisalabad?</summary>
-        <p>Yes. SOLVIQX is a software house based in Faisalabad, Punjab.</p>
-      </details>
-      <details name="faq">
-        <summary>Do you work with businesses across Punjab?</summary>
-        <p>Yes. Alongside Faisalabad, we work with businesses across Punjab and the rest of Pakistan, mostly remotely. See our <a href="/software-house-pakistan/">software house in Pakistan</a> page.</p>
-      </details>
-      <details name="faq">
-        <summary>What kind of Faisalabad businesses do you work with?</summary>
-        <p>Startups, B2B companies and growing businesses across different industries. If you are building a product, or need a system your business can depend on, we can help.</p>
-      </details>
-      <p class="author-bio">Written by <a href="https://momin.solviqx.com/">Muhammad Momin Tariq</a>, Founder &amp; CEO of SOLVIQX.</p>
-    </div>
-  </div>
-</section>
-
-<section class="page sheet dark">
-  <div class="wrap stack" style="min-height:0">
-    <h2 class="h2">Have a project in mind?</h2>
-    <p class="lead">Tell us what you want to build or fix. We'll come back with practical next steps.</p>
-    <p class="hero-ctas"><a href="/#contact" class="btn btn-primary">Talk to Us</a> <a href="mailto:team@solviqx.com" class="btn btn-ghost">team@solviqx.com</a></p>
-  </div>
-</section>
-
+<section class="p-top head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">FAISALABAD</text></svg><h1>Software house in Faisalabad</h1><p class="lead">SOLVIQX is a software house based in Faisalabad, Punjab. We build SaaS products, AI systems, and web and mobile apps for startups, B2B companies and growing businesses, in Faisalabad, across Punjab and abroad.</p><nav class="crumbs" aria-label="Breadcrumb"><a href="/">SOLVIQX</a> › <a href="/software-house-pakistan/">Software house in Pakistan</a> › <span aria-current="page">Faisalabad</span></nav><div class="cta"><a class="btn em" href="/#contact">Start a project <span aria-hidden="true">→</span></a><a class="btn white" href="/#services"><span>Our capabilities</span></a></div></section>
+<section class="c-block"><div class="wrap"><h2>What we build for Faisalabad businesses</h2><div class="c-grid"><a class="c-card rise" style="--i:0" href="/#service-0"><h3>iOS &amp; Android apps</h3><p>Apps for iPhone, Android and foldables, from design to the store.</p></a>
+      <a class="c-card rise" style="--i:1" href="/#service-1"><h3>Mac &amp; Windows apps</h3><p>Point of sale, stock and accounts on Mac and Windows.</p></a>
+      <a class="c-card rise" style="--i:2" href="/#service-2"><h3>Websites</h3><p>Fast, distinctive sites that turn visitors into enquiries.</p></a>
+      <a class="c-card rise" style="--i:0" href="/#service-3"><h3>Web apps &amp; SaaS</h3><p>Platforms, dashboards, ledgers and management systems.</p></a>
+      <a class="c-card rise" style="--i:1" href="/#service-4"><h3>AI solutions</h3><p>Automation that reads, records and reports for your team.</p></a>
+      <a class="c-card rise" style="--i:2" href="/#service-5"><h3>Branding &amp; design</h3><p>Logo, identity, packaging and video that stay consistent.</p></a>
+      <a class="c-card rise" style="--i:0" href="/#service-6"><h3>Digital marketing</h3><p>Google, Meta, email and social campaigns with clear reports.</p></a></div></div></section>
+<section class="c-block"><div class="wrap c-faq"><h2>Software house in Faisalabad: common questions</h2>
+      <details class="c-q" name="faq" open><summary>Is SOLVIQX based in Faisalabad?</summary><p>Yes. SOLVIQX is a software house based in Faisalabad, Punjab.</p></details>
+      <details class="c-q" name="faq"><summary>Do you work with businesses across Punjab?</summary><p>Yes. Alongside Faisalabad, we work with businesses across Punjab and the rest of Pakistan, mostly remotely. See our <a href="/software-house-pakistan/">software house in Pakistan</a> page.</p></details>
+      <details class="c-q" name="faq"><summary>What kind of Faisalabad businesses do you work with?</summary><p>Startups, B2B companies and growing businesses across different industries. If you are building a product, or need a system your business can depend on, we can help.</p></details><p class="c-by">Written by <a href="https://momin.solviqx.com/">Muhammad Momin Tariq</a>, Founder &amp; CEO of SOLVIQX.</p></div></section>
+<section class="what" data-dark><div class="wrap"><h2>Have a project in mind?</h2><a class="go" href="/#contact">Talk to us <span aria-hidden="true">→</span></a></div></section>
 </main>
-
-<footer class="footer">
-  <div class="wrap footer-bottom"><span>© 2026 solviqx.com. All rights reserved.</span><span>Pakistan · <a href="https://planner.solviqx.com/" rel="noopener">Planner, free student planner</a></span></div>
+<!-- FOOTER (the same in all five pages) -->
+<footer data-dark>
+  <div class="wrap">
+    <!-- footer columns: slogan, Explore links, We build links, contact and social -->
+    <div class="fgrid">
+      <div><p>Software, AI and brands, <em>built by one team.</em></p></div>
+      <div><h4>Explore</h4><a href="/#about">What we do</a>
+        <a href="/#workflow">Approach</a>
+        <a href="/#services">Capabilities</a>
+        <a href="/#faqs">Answers</a>
+        <a href="/#contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a></div>
+      <div><h4>We build</h4><ul class="build">
+          <li><a href="/#service-0">iOS &amp; Android apps</a></li>
+          <li><a href="/#service-1">Mac &amp; Windows apps</a></li>
+          <li><a href="/#service-2">Websites</a></li>
+          <li><a href="/#service-3">Web apps &amp; SaaS</a></li>
+          <li><a href="/#service-4">AI solutions</a></li>
+          <li><a href="/#service-5">Branding &amp; design</a></li>
+          <li><a href="/#service-6">Digital marketing</a></li></ul>
+          </div>
+      <div><h4>Reach us</h4><a href="mailto:team@solviqx.com">team@solviqx.com</a><div class="social"><a href="https://www.linkedin.com/company/solviqx/" target="_blank" rel="noopener noreferrer" aria-label="SOLVIQX on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.2h3.1V19H5zM6.55 4.4a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10.4 9.2h3v1.35c.5-.85 1.6-1.6 3.1-1.6 3.1 0 3.6 2 3.6 4.6V19H17v-4.9c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v5h-3.1z"/></svg></a>
+        <a href="https://www.instagram.com/solviqx/" target="_blank" rel="noopener noreferrer" aria-label="SOLVIQX on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="16.7" cy="7.3" r="1.25"/></svg></a></div></div>
+    </div>
+    <!-- large name that brightens under the mouse, then the copyright line -->
+    <div class="giant" aria-hidden="true"><div class="sink"><svg class="low" viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg><svg class="high" viewBox="0 0 800 119"><use href="/assets/wordmark.svg#wm"/></svg></div></div>
+    <div class="fend"><span>© <span id="year">2026</span> solviqx.com. All rights reserved.</span></div>
+  </div>
 </footer>
+<script src="/script.js?v=202611280300"></script>
 </body>
 </html>
