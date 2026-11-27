@@ -206,7 +206,9 @@
     // size the plates around their text, then bend the arc only as far as keeps every plate whole
     const deal = () => {
       seenW = innerWidth; seenH = innerHeight; area.style.minHeight = '';
-      const W = area.clientWidth, H = area.clientHeight, tight = H < 330, compact = tight || small.matches;
+      // plates keep their full size however long the description is: its extra lines are not counted against them
+      const lead = $('.hero .lead'), extra = lead.offsetHeight - parseFloat(getComputedStyle(lead).lineHeight);
+      const W = area.clientWidth, H = area.clientHeight, tight = H + extra < 330, compact = tight || small.matches;
       const w = small.matches ? 172 : Math.round(Math.min(Math.max(W * .14, tight ? 202 : 178), 214));
       area.classList.toggle('tight', tight);
       area.style.setProperty('--t', (compact ? 13 : 15) + 'px'); area.style.setProperty('--d', (compact ? 11.5 : 12.5) + 'px'); area.style.setProperty('--w', w + 'px');

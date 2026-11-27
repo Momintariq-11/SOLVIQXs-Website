@@ -256,10 +256,10 @@ Questions:
 
 ## How a project runs
 
-1. Understand: We map your workflow, your users and the real problem before writing a line of code.
-2. Plan: Must-haves, the right technology, a timeline and a clear quote.
-3. Build: Design and development in stages, with demos you can try and give feedback on.
-4. Launch & support: Deployment, training for your team, fixes and improvements as you grow.
+1. Discover: We learn how your business works today, who will use the product and which problem is worth solving first.
+2. Define: You get a clear scope before work begins: must-have features, the right technology, a timeline and a quote.
+3. Develop: We design and build in stages and show working demos, so you can try them and shape the product.
+4. Deliver & grow: We launch it, train your team and stay on to fix, improve and add features as your business grows.
 
 ## Ownership
 

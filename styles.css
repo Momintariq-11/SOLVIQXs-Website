@@ -83,7 +83,7 @@ header:not(.up) nav:not(:focus-within){opacity:0;translate:0 -8px;pointer-events
 .hero{position:relative;min-height:600px;min-height:max(600px,100vh);min-height:max(600px,100svh);display:flex;flex-direction:column;text-align:center;overflow:hidden;background:var(--off);border-radius:0 0 44px 44px}
 .htext{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:clamp(108px,14vh,148px) 24px 0}
 .hero h1{margin:0 auto 18px}
-.hero .lead{max-width:660px;margin:0 auto;text-wrap:balance}
+.hero .lead{max-width:880px;margin:0 auto;text-wrap:balance}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
 .a3{--R:1400px;--w:200px;--h:230px;position:relative;flex:1;min-height:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .a3 .half{position:absolute;left:50%;top:calc(var(--top,34px) + var(--h)/2 + var(--R));width:calc((var(--R) + var(--h)*.18)*2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--em)}
@@ -355,6 +355,10 @@ section{position:relative}
 /* == FOUNDER NOTE == */
 .founder{background:#fff;padding:70px 0 100px;text-align:center}
 .founder blockquote{text-wrap:balance;position:relative;z-index:1;max-width:760px;margin:calc(var(--mh,12vw)*-.34) auto 0;font-size:clamp(20px,2.2vw,31px);line-height:1.65;font-weight:600;letter-spacing:-.02em}
+/* quotation marks around the note */
+.founder blockquote:before,.founder blockquote:after{font-family:'Instrument Serif',serif;font-weight:400;font-size:2em;line-height:0;vertical-align:-.28em;color:var(--em)}
+.founder blockquote:before{content:"\201C";margin-right:.08em}
+.founder blockquote:after{content:"\201D";margin-left:.08em}
 .founder .w{opacity:.13;transition:opacity .25s,color .35s}
 .founder .w.lit{opacity:1}
 .founder .w.hl.lit{color:var(--em-ink)}
