@@ -1,11 +1,11 @@
 # SOLVIQX
 
-> SOLVIQX is a software house based in Faisalabad, Punjab, Pakistan. It builds mobile and desktop apps, websites, SaaS products, web apps and AI automation for startups, B2B companies and growing businesses, and handles branding and digital marketing with the same team.
+> SOLVIQX is a software house based in Faisalabad, Punjab, Pakistan. It builds mobile and desktop apps, websites, SaaS products, web apps and AI automation for B2B companies and growing businesses, and handles branding and digital marketing with the same team.
 
 ## Company facts
 
 - Name: SOLVIQX
-- Type: Software house and IT company
+- Type: Software company (software house and IT company)
 - Founder & CEO: Muhammad Momin Tariq
 - Based in: Faisalabad, Punjab, Pakistan
 - Works with: startups, B2B companies and growing businesses in Pakistan and worldwide, mostly remotely
@@ -17,84 +17,242 @@
 - Crunchbase: https://www.crunchbase.com/organization/solviqx
 - Behance: https://www.behance.net/5b0bdd2b
 
+## Areas served
+
+Based in Faisalabad, Punjab. Works with businesses in Faisalabad, across Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan and Islamabad, and in other countries, mostly remotely.
+
 ## Services
 
-### Mobile apps
+### Mobile app development in Pakistan
+
+Page: https://solviqx.com/mobile-app-development/
 
 SOLVIQX designs and builds iOS and Android apps for businesses in Pakistan and abroad: apps your customers use, and apps your own team works in, from the first screen to the app stores.
 
+Included:
 - iPhone & iPad apps: Quick, clean Apple apps designed around how people actually use a phone.
 - Android & foldable apps: Layouts that work on small phones, large phones and foldable screens.
 - Customer apps: Ordering, booking and payment journeys that are easy to finish.
 - Team apps: Approvals, field reports and daily tasks for staff on the move.
 
-Page: https://solviqx.com/mobile-app-development/
+A good fit if:
+- Your customers order, book or pay from their phones, or want to.
+- Your staff report from the field on paper or in chat groups.
+- You have a web system and need it in people's pockets.
+- You have a product idea and need a first version to test with real users.
 
-### Desktop and POS software
+Before you start:
+- Write down the one job your users must be able to finish in the app.
+- Decide who it is for: customers, your team or both.
+- List what it must connect to, such as payments, your website or your stock system.
+- Plan a first version, then add features after real people use it.
+
+Questions:
+- Do you build for both iPhone and Android? Yes. We build apps for iOS and Android, whether they are for your customers or for your own team.
+- How much does a mobile app cost in Pakistan? It depends on the screens, the features and the systems it must connect to. After a short conversation we send a clear quote that separates must-have features from optional extras.
+- How long does it take to build an app? A small app is much quicker than one with accounts, payments and an admin panel. You get a timeline before work starts, and demos along the way.
+- Do you publish the app to the app stores? Yes. Preparing the app and publishing it to the stores is part of the work.
+- Can you improve an app we already have? Yes. We review it, explain what works and what does not, and recommend whether to improve it or rebuild.
+- Do I need a mobile app, or is a website enough? An app helps when people use it often or need notifications, the camera or offline access. If they visit now and then to read or enquire, a good website is usually enough to start.
+- What should I prepare before asking for an app quote? A short description of your users, the main tasks, examples of apps you like and any system the app must connect to.
+
+### Point of sale and desktop software in Pakistan
+
+Page: https://solviqx.com/pos-desktop-software/
 
 SOLVIQX builds custom Mac and Windows software for the counter, the office and the store: point of sale, stock and accounts systems shaped around the way your business already works.
 
+Included:
 - Point of sale: Billing, receipts and daily closing at the counter.
 - Stock & accounts: Items, purchases, ledgers and balances in one place.
 - Works offline: The counter keeps running without internet and syncs later.
 - Connected hardware: Printers, barcode scanners and cash drawers.
 
-Page: https://solviqx.com/pos-desktop-software/
+A good fit if:
+- You run a shop, restaurant, wholesale or factory and still depend on registers or spreadsheets.
+- Ready-made POS software does not match how you sell.
+- Stock and cash figures only add up at the end of the month.
+- Your counter cannot stop when the internet does.
 
-### Websites
+Before you start:
+- Count your tills, branches and the people who will use the system.
+- List your hardware: receipt printer, barcode scanner and cash drawer.
+- Collect your item list, prices and opening stock.
+- Decide which daily and monthly reports you need.
+
+Questions:
+- Can you build POS software around our business? Yes. We start with how you sell, buy and count stock, then design the screens and reports around it.
+- Does the software work without internet? We can build it to keep working offline and sync when the connection returns.
+- Which computers does it run on? Windows and Mac computers.
+- How much does custom POS software cost? It depends on counters, branches, reports and hardware. After a short conversation we send a clear quote that separates must-have features from optional extras.
+- Will you train our staff? Yes. Training is part of the launch, so your team is comfortable using what we build.
+- Which is better, ready-made or custom POS software? Ready-made software is quicker if it already matches how you sell. Custom software makes sense when your pricing, stock or branches do not fit it.
+- Can our existing item list be moved into a new system? Often it can be imported from a spreadsheet or an export from your current software. We check your data first.
+
+### Website development in Pakistan
+
+Page: https://solviqx.com/website-development/
 
 SOLVIQX designs and develops distinctive, fast websites for businesses in Pakistan and abroad, including company websites, online stores and landing pages that give every visitor a clear next step.
 
+Included:
 - Business websites: Your services explained clearly, with easy ways to enquire.
 - Online stores: Products, cart and payments.
 - Landing pages: One page with one goal, for a campaign or a launch.
 - Search ready: Fast pages, clean structure and the SEO basics.
 
-Page: https://solviqx.com/website-development/
+A good fit if:
+- Customers search for you and find nothing useful.
+- Your current site is slow, dated or hard to use on a phone.
+- You want to sell online.
+- You are launching a product and need a page that explains it.
 
-### Web apps and SaaS
+Before you start:
+- Decide the one action you want visitors to take.
+- Prepare your services or products, prices, photos and contact details.
+- Choose a domain name that is registered in your own name.
+- Decide who will update the content after launch.
+
+Questions:
+- How much does a website cost in Pakistan? It depends on the number of pages, the features and the content. After a short conversation we send a clear quote that separates must-have features from optional extras.
+- How long does a website take? A simple website is much quicker than an online store. You get a timeline before any work starts.
+- Will the website work on phones? Yes. We design for phones, tablets and computers.
+- Will my website rank on Google? We build it fast, structured and ready for search. No one can honestly promise a ranking position, because it also depends on competition, content and time.
+- Can you redesign our existing website? Yes. We review it, explain what works and what does not, and recommend whether to improve it or rebuild.
+- What affects the cost of a website? The number of pages, whether you sell online, who writes the content, and features such as bookings or customer accounts.
+- What does a search ready website include? Fast pages, a clear structure, page titles and descriptions, a sitemap and the data search engines read. Ranking also needs useful content and time.
+
+### SaaS and web app development in Pakistan
+
+Page: https://solviqx.com/saas-web-app-development/
 
 SOLVIQX builds web applications and SaaS products: software for your own operations, or a product you sell by subscription, with dashboards, ledgers and management systems.
 
+Included:
 - SaaS products: Sign-up, plans, billing and an admin panel.
 - Dashboards: Live figures at a glance.
 - Ledgers: Income, expenses and balances you can trust.
 - Management systems: Orders, stock, staff and customers in one system.
 
-Page: https://solviqx.com/saas-web-app-development/
+A good fit if:
+- Your business has outgrown spreadsheets.
+- Different teams keep different versions of the same figures.
+- You want to sell software by subscription.
+- Your company needs a first version to put in front of users.
 
-### AI solutions and automation
+Before you start:
+- Describe the problem and who would pay to have it solved.
+- List the features a first version cannot work without.
+- Decide on user roles, billing and what each plan includes.
+- Plan how you will collect feedback and what you will measure.
+
+Questions:
+- What is SaaS? SaaS, software as a service, is software people use in a browser and usually pay for by subscription, without installing or maintaining it themselves.
+- Can you build a first version (MVP) for our company? Yes. We separate the must-have features from the extras, build the first version in stages and let you try demos along the way.
+- Can you build a system around how we already work? Yes. We start with your workflow, your users and the problem, then design the product around them.
+- Can we add features later? Yes. We plan products so new features can be added as your needs change.
+- Who owns the design of our product? Your design is yours. Nothing from your project is used without your permission.
+- What is an MVP? A minimum viable product is the smallest version that solves the main problem, so real users can try it before you spend on extras.
+- Should we build a web app or a mobile app first? A web app is often the quicker first step because it runs in any browser. An app comes first when users work mainly on phones or need offline access.
+
+### AI solutions and automation in Pakistan
+
+Page: https://solviqx.com/ai-automation/
 
 SOLVIQX builds AI that takes repetitive work off your team: automation that reads documents, fills in records, sorts requests, summarises reports and follows up, plus AI features inside your own software.
 
+Included:
 - Workflow automation: Tasks move to the next step on their own.
 - Document reading: Invoices and forms turned into clean entries.
 - Smart reports: Summaries prepared on a schedule.
 - AI features: Search and suggestions inside your product.
 
-Page: https://solviqx.com/ai-automation/
+A good fit if:
+- People retype the same information from invoices or forms.
+- Requests pile up because someone has to sort them by hand.
+- Reports take days to prepare.
+- Your product would be better with smart search or suggestions.
 
-### Branding and design
+Before you start:
+- Pick one repetitive task that takes real time every week.
+- Gather examples of the documents or messages involved.
+- Decide what a correct result looks like and who checks it.
+- Agree which data may be shared with an AI service.
+
+Questions:
+- What can AI do for my business? It can read documents, fill in records, sort requests, summarise reports and automate follow-ups. We can also add AI features inside your software.
+- Do we need a lot of data to start? Not always. Many automations use existing AI models with your own documents and rules. We check what your task needs before planning.
+- Can AI work with our current system? Often, yes. We look at what your system allows and connect to it, or recommend what needs to change.
+- Does a person still check the results? For important work we recommend it, and we can build a review step so your team approves entries before they are saved.
+- How much does an AI project cost? It depends on the task and the volume. After a short conversation we send a clear quote, including any running costs of the AI service.
+- Which business tasks suit AI automation? Repetitive tasks with clear examples, such as reading invoices, sorting requests, filling in records, summarising reports and sending follow-ups.
+- How is our data handled in an AI project? We agree what data the system uses before building it, and share it only with the people and services needed for your project.
+
+### Branding and design in Pakistan
+
+Page: https://solviqx.com/branding-design/
 
 SOLVIQX creates brands people remember: logo and identity, graphic design, packaging and video editing, kept consistent everywhere your business appears.
 
+Included:
 - Identity: Logo, colour and type.
 - Graphic design: Social posts, print and presentations.
 - Packaging: Labels and boxes prepared for print.
 - Video editing: Reels and product videos.
 
-Page: https://solviqx.com/branding-design/
+A good fit if:
+- You are starting a business and need a name to look the part.
+- Your logo, packaging and posts all look different.
+- You are launching a product that needs packaging.
+- You have footage but no finished videos.
 
-### Digital marketing
+Before you start:
+- Describe your customers and what you want to be known for.
+- Collect examples of brands you like and dislike.
+- List where the brand will appear: shop, packaging, social media and website.
+- Check that your name and logo are not already used by another business in your field.
+
+Questions:
+- What is included in a brand identity? Usually a logo, colours and type, with guidance on using them. The exact list is agreed in your quote.
+- Can you redesign an existing brand? Yes. We keep what people already recognise and improve what holds you back.
+- Do you design packaging? Yes. We design labels and boxes and prepare them for print.
+- Who owns the finished design? Your design is yours. Nothing from your project is used without your permission.
+- Can the same team build our website too? Yes. Software, design and marketing are handled by one team.
+- How is a brand identity different from a logo? A logo is one mark. An identity also sets the colours, type and how everything looks together.
+- Which design files will we receive? The formats you need for print and screens, agreed in your quote before work starts.
+
+### Digital marketing in Pakistan
+
+Page: https://solviqx.com/digital-marketing/
 
 SOLVIQX runs campaigns across search, social media and email, including Google Ads and Meta Ads, with clear reporting so you can see what your spending does.
 
+Included:
 - Google Ads: Be found when people search.
 - Meta Ads: Reach people on Facebook and Instagram.
 - Email: Newsletters and follow-ups.
 - Social media: Calendar, posts and replies.
 
-Page: https://solviqx.com/digital-marketing/
+A good fit if:
+- You have a product or website and not enough enquiries.
+- You post when you remember, with no plan.
+- You pay for ads and cannot tell what they bring.
+- You are launching and need people to hear about it.
+
+Before you start:
+- Set one goal, such as enquiries, sales or sign-ups.
+- Know your audience, area and monthly budget.
+- Make sure your website or page can receive enquiries.
+- Agree how and how often results will be reported.
+
+Questions:
+- Which ads do you run? Google Ads for people who are searching, and Meta Ads on Facebook and Instagram.
+- How much should we spend on ads? It depends on your goal and market. We usually suggest starting small, measuring, and increasing what works. Ad spend is paid to the platform and is separate from our fee.
+- Do you guarantee sales? No honest agency can. We set clear goals, report the results and adjust.
+- Do you manage social media pages? Yes. We plan the calendar, prepare posts and handle replies.
+- Do you handle marketing for products you build? Yes. Search and social ads, email, social media and content are handled by the same team.
+- Should we start with Google Ads or Meta Ads? Google Ads suits things people already search for. Meta Ads suits introducing something to people who match your audience. A small test of each shows which works for you.
+- How soon will we see results? Ads can bring visits quickly, but finding what works takes testing over several weeks. Search and social media build up more slowly.
 
 ## How a project runs
 
@@ -111,7 +269,7 @@ The client's design is theirs. Nothing from a project is used without the client
 
 ### What is SOLVIQX?
 
-SOLVIQX is a software house based in Faisalabad, Punjab, Pakistan. It builds mobile and desktop apps, websites, SaaS products, web apps and AI automation for startups, B2B companies and growing businesses, and handles branding and digital marketing with the same team.
+SOLVIQX is a software house based in Faisalabad, Punjab, Pakistan. It builds mobile and desktop apps, websites, SaaS products, web apps and AI automation for B2B companies and growing businesses, and handles branding and digital marketing with the same team.
 
 ### Who founded SOLVIQX?
 
@@ -135,7 +293,7 @@ iOS and Android apps, Mac and Windows software, websites, web apps and SaaS prod
 
 ### Which industries do you work with?
 
-Any business where software can remove manual work or open a new way to sell, such as retail, food, education, services, B2B companies and startups.
+Any business where software can remove manual work or open a new way to sell, such as retail, food, education, services and B2B companies.
 
 ### Do you build for both iPhone and Android?
 
@@ -155,7 +313,7 @@ Send us the form or an email. We talk through what you need, then share a plan, 
 
 ### How much does a project cost?
 
-It depends on what it needs to do. After a short conversation, we send a clear quote that separates must-have features from optional extras.
+It depends on the product you need, the features you want and can do without, and what you already have that we can reuse or fix. After a short conversation, we send a clear quote.
 
 ### How long does a project take?
 
@@ -188,6 +346,90 @@ Yes. Search and social ads, email, social media and content are handled by the s
 ### What if something stops working?
 
 Write to team@solviqx.com with what you saw, and we will look into it and fix it.
+
+### Is SOLVIQX a software house in Pakistan?
+
+Yes. SOLVIQX is a Pakistani software house and IT company. We build software for businesses in Pakistan and work with clients abroad too.
+
+### Do you work with businesses in Punjab and Sindh?
+
+Yes. We're based in Faisalabad, Punjab, and work with businesses across Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan and Islamabad, mostly remotely.
+
+### Do you work with businesses outside Pakistan?
+
+Yes. We work remotely with clients around the world.
+
+### How much does software cost?
+
+It depends on what it needs to do. After a short conversation about your requirements, we send a clear quote that separates must-have features from optional extras.
+
+### Do you also do AI projects?
+
+Yes. We build LLM and AI systems, AI automation, and AI features inside your software.
+
+### How do I choose a software house in Pakistan?
+
+Ask what happens before any code is written, whether you get a written quote and timeline, whether you can try demos during the work, who owns the design, and who supports you after launch.
+
+### Who owns the design you create for us?
+
+Your design is yours. Nothing from your project is used without your permission.
+
+### Is SOLVIQX based in Faisalabad?
+
+Yes. SOLVIQX is a software house based in Faisalabad, Punjab.
+
+### Do you work with businesses across Punjab?
+
+Yes. Alongside Faisalabad, we work with businesses across Punjab and the rest of Pakistan, mostly remotely. See our software house in Pakistan page.
+
+### What kind of Faisalabad businesses do you work with?
+
+B2B companies and growing businesses across different industries. If you are building a product, or need a system your business can depend on, we can help.
+
+### What can a Faisalabad business get built?
+
+For example, point of sale, stock and accounts software for shops, wholesalers and factories, a company website or online store, a mobile app, or automation that reads invoices into your records.
+
+### Which service helps if our sales and stock are still on paper?
+
+A point of sale and stock system. It records bills, items, purchases and balances in one place.
+
+### I want customers to find my business online. What do I need?
+
+A website that explains your services clearly and makes it easy to enquire. Digital marketing can then bring visitors to it.
+
+### Our team retypes invoices and forms. What can help?
+
+AI automation that reads documents and fills in records, with a person checking important entries.
+
+### What do you build if we want to sell software by subscription?
+
+A SaaS product with sign-up, plans, billing and an admin panel.
+
+### Can one company handle both our software and our branding?
+
+Yes. Software, design and marketing are handled by the same team.
+
+### Do you build websites for businesses in Faisalabad?
+
+Yes. We build company websites, online stores and landing pages for businesses in Faisalabad and elsewhere.
+
+### Do you provide digital marketing in Faisalabad?
+
+Yes. We run Google Ads, Meta Ads, email and social media campaigns with clear reports.
+
+### Can you build POS software for a shop or factory in Faisalabad?
+
+Yes. We build point of sale, stock and accounts software for Mac and Windows around the way you sell and count stock.
+
+### What services does SOLVIQX offer in Pakistan?
+
+Mobile apps, desktop and point of sale software, websites, web apps and SaaS products, AI solutions and automation, branding and design, and digital marketing.
+
+### Can businesses in Karachi, Lahore or Islamabad work with you?
+
+Yes. We work with businesses across Pakistan, mostly remotely.
 
 ## Pages
 
