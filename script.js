@@ -293,6 +293,9 @@
     };
     onLayout.push(stackCards);
     onScroll.push((h) => {
+      // a card with the next one on top of it is not drawn: less work, so fast scrolling does not leave half-drawn cards
+      const tops = tiles.map((t) => t.getBoundingClientRect().top);
+      tiles.forEach((t, i) => t.classList.toggle('buried', tops[i + 1] - tops[i] < 40));
       const q = quote.getBoundingClientRect(), p = clamp((h * .86 - q.top) / (q.height * .6 + h * .2));
       words.forEach((w, i) => w.classList.toggle('lit', i < p * words.length));
       const s = steps.getBoundingClientRect(), sp = clamp((h * .85 - s.top) / Math.max(s.height * .85, h * .35));
@@ -354,6 +357,8 @@
     // white lettering only when both the logo and the middle of the bar sit over something dark
     const dark = [header.getBoundingClientRect().left + 80, innerWidth / 2].every((x) => { const el = document.elementsFromPoint(x, 54).find((e) => !header.contains(e)), tone = el && el.closest('[data-dark],[data-light]'); return !!(tone && tone.hasAttribute('data-dark')); });
     header.classList.toggle('on-dark', dark);
+    // the footer waits behind the page: drawn only near the end, so it can never show through higher up
+    footer.style.opacity = footer.classList.contains('static') || main.getBoundingClientRect().bottom < h * 1.5 ? '' : '0';
     onScroll.forEach((f) => f(h));
     let on = ''; ['about', 'workflow', 'services', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
     links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));

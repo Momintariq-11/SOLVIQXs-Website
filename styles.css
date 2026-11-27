@@ -542,7 +542,9 @@ header nav a.on,header nav a.sel,header.on-dark nav a.on,header.on-dark nav a.se
 header nav a{padding:13px 18px;border-radius:11px;font-size:13px}
 header nav a.on{background:var(--em-soft)}
 }
-.svc .fit{transform:perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .25s ease-out}
+.svc .fit{transition:transform .25s ease-out}
+.svc:hover .fit{transform:perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+.svc.buried>*{opacity:0}
 .faq{transition-property:translate,opacity,transform,background,box-shadow;transition-duration:.35s}
 @media (hover:hover){
 .faq:hover{translate:0 -4px}
