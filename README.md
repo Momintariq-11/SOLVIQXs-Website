@@ -16,10 +16,10 @@ The header and footer are repeated in each HTML file: change them in all five. A
 
 Run locally: `python3 -m http.server 8000`, then open http://localhost:8000.
 
-The contact form opens the visitor's email app, addressed to team@solviqx.com.
+The contact form is delivered by email through Web3Forms (free plan). Its key is `FORM_KEY` in `script.js`.
 
 ## Changing text
 
 - Headlines, cards, steps, founder note: `index.html` (each part is labelled).
-- Questions, front page plates, form choices, enquiry email: `script.js`, search for `EDIT:`.
+- Questions, front page plates, form key: `script.js`, search for `EDIT:`.
 - Colours: the top of `styles.css`.

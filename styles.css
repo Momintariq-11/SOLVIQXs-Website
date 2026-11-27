@@ -31,7 +31,6 @@ h1 em,h2 em{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:
 .btn.white,.btn.dark{--fill:var(--em)}
 .btn.white:hover,.btn.dark:hover,.btn.white:focus-visible,.btn.dark:focus-visible{color:var(--char)}
 .cta .btn,.send .btn{min-height:56px;padding:0 32px;border-radius:99px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
-.send .btn:hover #count{background:var(--char);color:#fff}
 .js .rise{opacity:0;transform:translateY(30px);transition:opacity .7s ease calc(var(--i,0)*80ms),transform .9s var(--e) calc(var(--i,0)*80ms)}
 .js .rise.in{opacity:1;transform:none}
 /* == TOP BAR and its gliding highlight == */
@@ -392,23 +391,11 @@ section{position:relative}
 .talk .lead{color:rgba(255,255,255,.72)}
 .talk .lead a{font-weight:700;color:#fff}
 form{display:grid;gap:12px;padding:30px;border-radius:34px;background:#fff;color:var(--char);box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:6px}
-.ask{font-size:13.5px;font-weight:700;color:var(--mut);padding:6px 4px 0}
-.chip{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:13px;font-size:13.5px;font-weight:700;color:var(--mut);background:#F1F3F4;transition:color .3s,translate .25s var(--e),box-shadow .3s}
-.chip:hover{translate:0 -2px;box-shadow:0 10px 18px -12px rgba(14,19,24,.45)}
-.chip i{position:absolute;z-index:-1;left:var(--rx,50%);top:var(--ry,50%);width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--char);transform:scale(0);transition:transform .55s var(--e)}
-.chip[aria-pressed="true"]{color:#fff}
-.chip[aria-pressed="true"] i{transform:scale(19)}
-.chip.pop{animation:chip .55s cubic-bezier(.3,1.7,.5,1)}
-@keyframes chip{0%{transform:scale(.88)}60%{transform:scale(1.08)}100%{transform:none}}
-.flyer{position:fixed;z-index:60;pointer-events:none;margin:-8px 0 0 -14px;padding:8px 14px;border-radius:11px;background:var(--em);color:var(--char);font-size:13px;font-weight:800;line-height:1.2;white-space:nowrap}
 .send .btn{width:100%;min-height:56px}
-#count{display:none;min-width:24px;height:24px;padding:0 7px;border-radius:12px;place-items:center;background:var(--em);color:var(--char);font-size:12px}
-#count.on{display:grid}
 form label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 form input,form textarea{width:100%;border:1px solid transparent;background:#F2F4F5;border-radius:16px;padding:15px 20px;outline:none;transition:border-color .25s,background .25s}
 form input:focus,form textarea:focus{border-color:var(--em);background:#fff}
-form textarea{min-height:110px;resize:vertical}
+form textarea{min-height:170px;resize:vertical}
 .note{font-size:13px;color:var(--mut);text-align:center}
 /* == FOOTER == */
 footer{position:fixed;z-index:0;left:0;right:0;bottom:0;background:var(--char);color:#fff;padding:74px 0 26px;overflow:hidden}

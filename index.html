@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600&family=IBM+Plex+Sans:wght@700&display=swap" rel="stylesheet">
 <!-- look: styles.css. behaviour: script.js (both shared by every page) -->
-<link rel="stylesheet" href="/styles.css?v=202611280300">
+<link rel="stylesheet" href="/styles.css?v=202611280500">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(){document.documentElement.classList.remove('js')})</script>
 </head>
 <body>
@@ -159,7 +159,7 @@
   </div>
 </section>
 
-<!-- 7. CONTACT: the form; the "What do you need?" choices are in script.js -->
+<!-- 7. CONTACT: the form (sending is handled in script.js) -->
 <section class="contact" id="contact">
   <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">CONTACT</text></svg></div>
   <div class="wrap"><div class="talk" data-dark>
@@ -168,11 +168,10 @@
       <label><span>Your name</span><input name="name" placeholder="Your name" autocomplete="name" required></label>
       <label><span>Email</span><input name="email" type="email" placeholder="Email" autocomplete="email" required></label>
       <label><span>Phone</span><input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel"></label>
-      <p class="ask">What do you need?</p>
-      <div class="chips" id="need" role="group" aria-label="What do you need?"></div>
-      <label><span>Project details</span><textarea name="message" placeholder="What should it do, and who will use it?"></textarea></label>
-      <div class="send"><button type="submit" class="btn dark">Send my project <b id="count"></b> →</button></div>
-      <p class="note">Your email app opens with the message ready to send.</p>
+      <label><span>What do you need?</span><textarea name="message" placeholder="What do you need? For example: a website, an app or an AI solution. What should it do, and who will use it?"></textarea></label>
+      <div class="send"><button type="submit" class="btn dark">Send my project →</button></div>
+      <input type="checkbox" name="botcheck" tabindex="-1" hidden><!-- spam trap: people never tick it -->
+      <p class="note" role="status">Your message comes straight to our team.</p>
     </form>
   </div></div>
 </section>
@@ -209,6 +208,6 @@
   </div>
 </footer>
 
-<script src="/script.js?v=202611280300"></script>
+<script src="/script.js?v=202611280500"></script>
 </body>
 </html>

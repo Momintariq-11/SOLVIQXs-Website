@@ -3,8 +3,7 @@
    WHERE TO CHANGE THINGS (search for "EDIT:")
      front page plates ......... offer and PLATE: names, colours, one line each
      questions and answers ..... FAQ (also copy changes into index.html, for search engines)
-     "What do you need?" ....... the list after need.innerHTML
-     email the form opens ...... mailto
+     form delivery key ......... FORM_KEY
      sample pictures on cards .. ART and the app screens above it
 */
 (() => {
@@ -265,33 +264,24 @@
     tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('button', tabs).forEach((x) => x.setAttribute('aria-selected', x === b)); $$('.panel', panels).forEach((p, i) => p.classList.toggle('on', i === +b.dataset.i)); });
     panels.addEventListener('click', (e) => { const b = e.target.closest('.faq button'); if (!b) return; const f = b.parentElement, open = !f.classList.contains('open'); $$('.faq', f.parentElement).forEach((x) => { const on = open && x === f; x.classList.toggle('open', on); $('button', x).setAttribute('aria-expanded', on); }); });
 
-    /* ---------- project form: opens the visitor's email app with everything filled in ---------- */
-    const need = $('#need'), count = $('#count'), send = $('.send .btn');
-    // EDIT: the choices in the contact form
-    need.innerHTML = [['Mobile app', 'phone'], ['Desktop app', 'laptop'], ['Website', 'globe'], ['Web app / SaaS', 'layers'], ['AI solution', 'spark'], ['Branding', 'pen'], ['Marketing', 'horn']]
-      .map(([t, k]) => `<button type="button" class="chip" aria-pressed="false"><i></i><span>${t}</span></button>`).join('');
-    need.addEventListener('click', (e) => {
-      const c = e.target.closest('.chip'); if (!c) return;
-      const on = c.getAttribute('aria-pressed') !== 'true', r = c.getBoundingClientRect();
-      // colour spreads from where the finger or pointer landed (keyboard: from the middle)
-      c.style.setProperty('--rx', (e.clientX ? e.clientX - r.left : r.width / 2) + 'px'); c.style.setProperty('--ry', (e.clientY ? e.clientY - r.top : r.height / 2) + 'px');
-      c.setAttribute('aria-pressed', on); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
-      const n = $$('[aria-pressed="true"]', need).length, show = () => { count.textContent = n || ''; count.classList.toggle('on', n > 0); };
-      if (!on || calm) return show();
-      // the chosen service's name flies down into the send button
-      const from = $('span', c).getBoundingClientRect(), to = send.getBoundingClientRect(), f = document.createElement('span');
-      f.className = 'flyer'; f.textContent = c.textContent.trim(); f.setAttribute('aria-hidden', 'true');
-      f.style.left = from.left + 'px'; f.style.top = from.top + 'px'; document.body.appendChild(f);
-      const dx = to.left + to.width / 2 - from.left - from.width / 2, dy = to.top + to.height / 2 - from.top - from.height / 2;
-      f.animate([{ transform: 'none' }, { transform: `translate(${dx * .45}px,${dy * .25 - 46}px) scale(1.12) rotate(5deg)`, offset: .45 }, { transform: `translate(${dx}px,${dy}px) scale(.45)`, opacity: .2 }], { duration: 750, easing: 'cubic-bezier(.5,0,.4,1)' })
-        .finished.then(() => { f.remove(); show(); send.animate([{ scale: 1 }, { scale: 1.045 }, { scale: 1 }], { duration: 320 }); });
-    });
-
-    $('#form').addEventListener('submit', (e) => {
-      e.preventDefault(); const f = e.target, picked = $$('[aria-pressed="true"]', need).map((c) => c.textContent.trim()).join(', ');
-      const body = `Name: ${f.elements.name.value}\nEmail: ${f.elements.email.value}\nPhone: ${f.elements.phone.value || 'Not given'}\nNeeds: ${picked || 'Not specified'}\n\n${f.elements.message.value}`;
-      // EDIT: where project enquiries are sent
-      const a = document.createElement('a'); a.href = `mailto:team@solviqx.com?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(body)}`; document.body.appendChild(a); a.click(); a.remove();
+    /* ---------- project form: sent in the background and emailed to us ---------- */
+    const send = $('.send .btn');
+    // EDIT: free key from web3forms.com. Messages are emailed to the address the key was created with
+    const FORM_KEY = '13fa3b0f-1d36-4cce-a437-7165917fd231';
+    $('#form').addEventListener('submit', async (e) => {
+      e.preventDefault(); const f = e.target, note = $('.note', f);
+      const data = { ...Object.fromEntries(new FormData(f)), subject: 'Project inquiry', access_key: FORM_KEY };
+      send.disabled = true; note.textContent = 'Sending…';
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        if (!(await res.json()).success) throw new Error('not accepted');
+        f.reset();
+        note.textContent = 'Sent. We will reply to you by email.';
+      } catch (err) {
+        // what was typed stays in the form
+        note.innerHTML = 'Not sent. Please try again, or email <a href="mailto:team@solviqx.com"><b>team@solviqx.com</b></a>';
+      }
+      send.disabled = false;
     });
 
     /* ---------- founder quote: [bracketed] phrases are highlighted; words darken with the scroll ---------- */
