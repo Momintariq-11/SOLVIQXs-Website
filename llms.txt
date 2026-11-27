@@ -9,13 +9,13 @@
 - Founder & CEO: Muhammad Momin Tariq
 - Based in: Faisalabad, Punjab, Pakistan
 - Works with: startups, B2B companies and growing businesses in Pakistan and worldwide, mostly remotely
-- Website: https://solviqx.com/
+- [Website](https://solviqx.com/)
 - Email: team@solviqx.com
-- LinkedIn: https://www.linkedin.com/company/solviqx/
-- Instagram: https://www.instagram.com/solviqx/
-- GitHub: https://github.com/solviqx
-- Crunchbase: https://www.crunchbase.com/organization/solviqx
-- Behance: https://www.behance.net/5b0bdd2b
+- [LinkedIn](https://www.linkedin.com/company/solviqx/)
+- [Instagram](https://www.instagram.com/solviqx/)
+- [GitHub](https://github.com/solviqx)
+- [Crunchbase](https://www.crunchbase.com/organization/solviqx)
+- [Behance](https://www.behance.net/5b0bdd2b)
 
 ## Areas served
 
@@ -25,7 +25,7 @@ Based in Faisalabad, Punjab. Works with businesses in Faisalabad, across Punjab,
 
 ### Mobile app development in Pakistan
 
-Page: https://solviqx.com/mobile-app-development/
+Page: [Mobile App Development in Pakistan — SOLVIQX](https://solviqx.com/mobile-app-development/)
 
 SOLVIQX designs and builds iOS and Android apps for businesses in Pakistan and abroad: apps your customers use, and apps your own team works in, from the first screen to the app stores.
 
@@ -58,7 +58,7 @@ Questions:
 
 ### Point of sale and desktop software in Pakistan
 
-Page: https://solviqx.com/pos-desktop-software/
+Page: [POS & Desktop Software in Pakistan — SOLVIQX](https://solviqx.com/pos-desktop-software/)
 
 SOLVIQX builds custom Mac and Windows software for the counter, the office and the store: point of sale, stock and accounts systems shaped around the way your business already works.
 
@@ -91,7 +91,7 @@ Questions:
 
 ### Website development in Pakistan
 
-Page: https://solviqx.com/website-development/
+Page: [Website Development in Pakistan — SOLVIQX](https://solviqx.com/website-development/)
 
 SOLVIQX designs and develops distinctive, fast websites for businesses in Pakistan and abroad, including company websites, online stores and landing pages that give every visitor a clear next step.
 
@@ -124,7 +124,7 @@ Questions:
 
 ### SaaS and web app development in Pakistan
 
-Page: https://solviqx.com/saas-web-app-development/
+Page: [SaaS & Web App Development in Pakistan — SOLVIQX](https://solviqx.com/saas-web-app-development/)
 
 SOLVIQX builds web applications and SaaS products: software for your own operations, or a product you sell by subscription, with dashboards, ledgers and management systems.
 
@@ -157,7 +157,7 @@ Questions:
 
 ### AI solutions and automation in Pakistan
 
-Page: https://solviqx.com/ai-automation/
+Page: [AI Automation & AI Development in Pakistan — SOLVIQX](https://solviqx.com/ai-automation/)
 
 SOLVIQX builds AI that takes repetitive work off your team: automation that reads documents, fills in records, sorts requests, summarises reports and follows up, plus AI features inside your own software.
 
@@ -190,7 +190,7 @@ Questions:
 
 ### Branding and design in Pakistan
 
-Page: https://solviqx.com/branding-design/
+Page: [Branding & Graphic Design in Pakistan — SOLVIQX](https://solviqx.com/branding-design/)
 
 SOLVIQX creates brands people remember: logo and identity, graphic design, packaging and video editing, kept consistent everywhere your business appears.
 
@@ -223,7 +223,7 @@ Questions:
 
 ### Digital marketing in Pakistan
 
-Page: https://solviqx.com/digital-marketing/
+Page: [Digital Marketing Services in Pakistan — SOLVIQX](https://solviqx.com/digital-marketing/)
 
 SOLVIQX runs campaigns across search, social media and email, including Google Ads and Meta Ads, with clear reporting so you can see what your spending does.
 
@@ -433,16 +433,16 @@ Yes. We work with businesses across Pakistan, mostly remotely.
 
 ## Pages
 
-- https://solviqx.com/
-- https://solviqx.com/about/
-- https://solviqx.com/services/
-- https://solviqx.com/mobile-app-development/
-- https://solviqx.com/pos-desktop-software/
-- https://solviqx.com/website-development/
-- https://solviqx.com/saas-web-app-development/
-- https://solviqx.com/ai-automation/
-- https://solviqx.com/branding-design/
-- https://solviqx.com/digital-marketing/
-- https://solviqx.com/software-house-pakistan/
-- https://solviqx.com/software-house-faisalabad/
-- https://solviqx.com/privacy
+- [SOLVIQX — Software Company in Pakistan | Apps, SaaS & AI](https://solviqx.com/): SOLVIQX is a software house in Pakistan building mobile and desktop apps, websites, SaaS, web apps and AI automation, with branding and marketing in-house.
+- [About SOLVIQX — Software House in Faisalabad, Pakistan](https://solviqx.com/about/): SOLVIQX is a software house in Faisalabad, Pakistan, founded by Muhammad Momin Tariq. What we build, how we work and how to reach us.
+- [Services & Capabilities — SOLVIQX Software House](https://solviqx.com/services/): SOLVIQX services: mobile apps, POS and desktop software, websites, SaaS, AI automation, branding and digital marketing.
+- [Mobile App Development in Pakistan — SOLVIQX](https://solviqx.com/mobile-app-development/): SOLVIQX builds iOS and Android apps for customers and teams in Pakistan and abroad, from design to the app stores.
+- [POS & Desktop Software in Pakistan — SOLVIQX](https://solviqx.com/pos-desktop-software/): Custom point of sale, stock and accounts software for Mac and Windows, built by SOLVIQX for businesses in Pakistan.
+- [Website Development in Pakistan — SOLVIQX](https://solviqx.com/website-development/): SOLVIQX designs fast business websites, online stores and landing pages for companies in Pakistan and abroad.
+- [SaaS & Web App Development in Pakistan — SOLVIQX](https://solviqx.com/saas-web-app-development/): SOLVIQX builds SaaS products, dashboards, ledgers and management systems for companies and growing businesses.
+- [AI Automation & AI Development in Pakistan — SOLVIQX](https://solviqx.com/ai-automation/): SOLVIQX builds AI automation, document reading, smart reports and AI features for businesses in Pakistan and abroad.
+- [Branding & Graphic Design in Pakistan — SOLVIQX](https://solviqx.com/branding-design/): Logo, identity, graphic design, packaging and video editing from SOLVIQX, consistent everywhere you show up.
+- [Digital Marketing Services in Pakistan — SOLVIQX](https://solviqx.com/digital-marketing/): Google Ads, Meta Ads, email and social media management from SOLVIQX, with clear reporting.
+- [Software House in Pakistan — SOLVIQX Software Company](https://solviqx.com/software-house-pakistan/): SOLVIQX is a software house and software company in Pakistan building websites, apps, SaaS, AI automation and business systems.
+- [Software House in Faisalabad, Punjab — SOLVIQX](https://solviqx.com/software-house-faisalabad/): SOLVIQX is a software house in Faisalabad, Punjab, building websites, apps, SaaS, AI automation and business systems for local businesses.
+- [Privacy Policy — SOLVIQX](https://solviqx.com/privacy): How SOLVIQX handles your information, who owns the work we create for you, and our terms.
