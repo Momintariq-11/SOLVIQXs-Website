@@ -330,8 +330,8 @@
     quote.innerHTML = quote.textContent.trim().split(/\s+/).map((w) => { if (w.startsWith('[')) hl = true; const cls = hl ? 'w hl' : 'w'; if (w.includes(']')) hl = false; return `<span class="${cls}">${w.replace(/[\[\]]/g, '')}</span>`; }).join(' ');
     const words = $$('.w', quote);
 
-    const statement = $('#statement'); let bright = false;
-    statement.innerHTML = statement.textContent.trim().split(/\s+/).map((w, i) => { if (w.startsWith('[')) bright = true; const c = bright ? 'hl' : ''; if (w.includes(']')) bright = false; return `<span class="${c}" style="--i:${i}">${w.replace(/[\[\]]/g, '')}</span>`; }).join(' ');
+    const statement = $('#statement'); let mood = '';
+    statement.innerHTML = statement.textContent.trim().split(/[ \t\n]+/).map((w, i) => { if (w.startsWith('[')) mood = 'hl'; if (w.startsWith('{')) mood = 'soft'; const html = `${w.startsWith('[') ? '<br>' : ''}<span class="${mood}" style="--i:${i}">${w.replace(/[\[\]{}]/g, '')}</span>${w.endsWith('}') ? '<br>' : ''}`; if (/[\]}]$/.test(w)) mood = ''; return html; }).join(' ');
 
 
     // approach steps, founder note and capability cards respond to scrolling
@@ -454,9 +454,7 @@
   // phone menu button
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', header.classList.toggle('open')));
   links.forEach((a) => a.addEventListener('click', () => { header.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
-  // large footer name follows the mouse; copyright year
-  const giant = $('.giant');
-  giant.addEventListener('pointermove', (e) => { const r = giant.getBoundingClientRect(); giant.style.setProperty('--x', e.clientX - r.left + 'px'); giant.style.setProperty('--y', e.clientY - r.top + 'px'); });
+  // copyright year
   $('#year').textContent = new Date().getFullYear();
   // keep the address clean: scroll to the section, then drop the #name
   const clean = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
