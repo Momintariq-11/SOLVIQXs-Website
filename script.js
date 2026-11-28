@@ -75,6 +75,29 @@
   const release = (ms) => { clearTimeout(unlock); unlock = setTimeout(() => { chosen = null; if (!navBox.matches(':hover')) menu.rest(); }, ms); };
   navBox.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { chosen = a; release(900); } });
 
+  /* ---------- computers: each wheel or trackpad push glides to its place; phones keep their own scrolling ---------- */
+  if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    let goal = 0, at = 0, run = 0, then = 0;
+    const stop = () => { cancelAnimationFrame(run); run = 0; };
+    const step = (now) => {
+      at += (goal - at) * (1 - Math.exp(-Math.max(0, Math.min(now - then, 64)) / 110)); then = now;
+      const done = Math.abs(goal - at) < .5; if (done) at = goal;
+      scrollTo({ top: at, behavior: 'instant' }); run = done ? 0 : requestAnimationFrame(step);
+    };
+    // a box that scrolls by itself (the message field, a contents list) keeps the wheel while it has room
+    const inner = (el, dy) => { for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY) && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1)) return true; return false; };
+    addEventListener('wheel', (e) => {
+      // zooming and sideways swipes stay with the browser
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.documentElement.classList.contains('intro-on') || inner(e.target, e.deltaY)) return;
+      e.preventDefault();
+      if (!run) { at = goal = scrollY; then = performance.now(); }
+      goal = Math.max(0, Math.min(goal + e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1), document.documentElement.scrollHeight - innerHeight));
+      if (!run) run = requestAnimationFrame(step);
+    }, { passive: false });
+    // a click or a key takes over at once
+    ['mousedown', 'keydown', 'touchstart'].forEach((n) => addEventListener(n, stop, { passive: true }));
+  }
+
   // pieces come in as they reach the screen and leave again at the top or bottom, every time, in both directions
   const reveal = (els, target) => {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -94,7 +117,7 @@
   const viewH = () => { if (!touch || innerWidth !== low.w) low = { w: innerWidth, h: innerHeight }; else if (innerHeight > low.h - 250) low.h = Math.min(low.h, innerHeight); return low.h; };  // bigger drops are the keyboard
 
   // each page type adds its own work to these
-  const onLayout = [], onScroll = [], onResize = [];
+  const onLayout = [], onScroll = [];
 
   /* ================= home page ================= */
   if ($('.hero')) {
@@ -260,7 +283,13 @@
 
     /* ---------- FAQs by topic ---------- */
     const tabs = $('#tabs'), panels = $('#panels');
-    tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('button', tabs).forEach((x) => x.setAttribute('aria-selected', x === b)); $$('.panel', panels).forEach((p, i) => p.classList.toggle('on', i === +b.dataset.i)); });
+    // the black box is a second, white-on-black copy of the topic names, shown only over the chosen one:
+    // as it slides, every word stays readable, inside the box and outside it
+    const ink = document.createElement('div'); ink.className = 'ink'; ink.setAttribute('aria-hidden', 'true');
+    ink.innerHTML = $$('button', tabs).map((b) => `<span>${b.textContent}</span>`).join(''); tabs.appendChild(ink);
+    const mark = () => { const b = $('[aria-selected="true"]', tabs); ink.style.clipPath = `inset(${b.offsetTop}px ${tabs.clientWidth - b.offsetLeft - b.offsetWidth}px ${tabs.clientHeight - b.offsetTop - b.offsetHeight}px ${b.offsetLeft}px round 14px)`; };
+    mark(); onLayout.push(mark);
+    tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; $$('button', tabs).forEach((x) => x.setAttribute('aria-selected', x === b)); $$('.panel', panels).forEach((p, i) => p.classList.toggle('on', i === +b.dataset.i)); ink.classList.add('glides'); mark(); });
     panels.addEventListener('click', (e) => { const b = e.target.closest('.faq button'); if (!b) return; const f = b.parentElement, open = !f.classList.contains('open'); $$('.faq', f.parentElement).forEach((x) => { const on = open && x === f; x.classList.toggle('open', on); $('button', x).setAttribute('aria-expanded', on); }); });
 
     /* ---------- project form: sent in the background and emailed to us ---------- */
@@ -292,8 +321,6 @@
     const statement = $('#statement'); let bright = false;
     statement.innerHTML = statement.textContent.trim().split(/\s+/).map((w, i) => { if (w.startsWith('[')) bright = true; const c = bright ? 'hl' : ''; if (w.includes(']')) bright = false; return `<span class="${c}" style="--i:${i}">${w.replace(/[\[\]]/g, '')}</span>`; }).join(' ');
 
-    const topics = glide(tabs, () => $('#tabs [aria-selected="true"]'));
-    document.fonts.ready.then(topics.again); onResize.push(topics.again); topics.rest();
 
     // approach steps, founder note and capability cards respond to scrolling
     const tiles = $$('.svc'), steps = $('#steps'), lis = $$('li', steps);
@@ -378,7 +405,7 @@
   const layout = () => {
     onLayout.forEach((f) => f());
   };
-  let lastY = scrollY, settle;
+  let lastY = scrollY;
   const foot = $('footer');
   // top bar: appears as glass once scrolled, white over dark parts, marks the current page
   const scroll = () => {
@@ -386,10 +413,6 @@
     header.classList.toggle('up', scrollY > (touch ? 6 : 40)); // on phones the bar frosts at once, before words pass under the name
     const speed = Math.min(Math.abs(scrollY - lastY) / 70, 1);
     if (speed > .2) { header.classList.remove('open'); $('.burger').setAttribute('aria-expanded', 'false'); }
-    if (!calm && speed) {
-      header.style.setProperty('--sy', (1 + speed * .14).toFixed(3)); header.style.setProperty('--sx', (1 + speed * .01).toFixed(3));
-      clearTimeout(settle); settle = setTimeout(() => { header.style.removeProperty('--sy'); header.style.removeProperty('--sx'); }, 110);
-    }
     lastY = scrollY;
     document.documentElement.classList.toggle('end', foot.getBoundingClientRect().top < h * .5);
     onScroll.forEach((f) => f(h));
@@ -404,7 +427,7 @@
   addEventListener('resize', () => {
     // measuring everything again each time a browser bar moved made phones lag
     const size = innerWidth + 'x' + viewH();
-    if (size !== sized) { sized = size; fitMega(); layout(); menu.again(); onResize.forEach((f) => f()); }
+    if (size !== sized) { sized = size; fitMega(); layout(); menu.again(); }
     scroll();
   });
   document.fonts.ready.then(() => { fitMega(); layout(); scroll(); menu.again(); });
@@ -413,7 +436,7 @@
   addEventListener('touchstart', () => { aim = null; }, { passive: true });
   addEventListener('wheel', () => { aim = null; }, { passive: true });
   addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || a.hash.length < 2) return; aim = $(a.hash); clearTimeout(forget); forget = setTimeout(() => { aim = null; }, 2000); });
-  document.fonts.addEventListener('loadingdone', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); aim?.scrollIntoView(); });
+  document.fonts.addEventListener('loadingdone', () => { fitMega(); layout(); scroll(); menu.again(); aim?.scrollIntoView(); });
   layout(); scroll();
 
   // phone menu button
