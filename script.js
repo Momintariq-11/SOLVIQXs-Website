@@ -88,6 +88,11 @@
   reveal($$('.rise'), (el) => el);
   reveal($$('#statement'), (el) => el.closest('.what'));
 
+  // phone browser bars come and go while scrolling: sizes use the smallest height seen, so nothing jumps
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let low = { w: 0, h: 0 };
+  const viewH = () => { if (!touch || innerWidth !== low.w) low = { w: innerWidth, h: innerHeight }; else if (innerHeight > low.h - 250) low.h = Math.min(low.h, innerHeight); return low.h; };  // bigger drops are the keyboard
+
   // each page type adds its own work to these
   const onLayout = [], onScroll = [], onResize = [];
 
@@ -157,7 +162,6 @@
     const SX = (a, b) => `<svg viewBox="0 0 398 241" aria-hidden="true"><path fill="${a}" d="M122.3 10H270.7L270.3 11.7L221.3 57.7H139L122.7 73.3L204.7 157.7L154.7 205L127.3 230.7L11.7 230.3L23.3 218L59 185H111.7L139.7 158.3L55 74.7V73Z"/><path fill="${b}" d="M308.3 10H385.7V11.3L308 83L269.3 118.7L234 80.7ZM142.7 74H211L358 228.7L359 229.3L358 230.7H293.3L143 75.7Z"/></svg>`;
 
     /* boards */
-    const nodes = (x, y, i, t, s) => `<div class="node" style="left:${x}px;top:${y}px"><i>${icon(I[i])}</i><div><b>${t}</b><small>${s}</small></div></div>`;
     // EDIT: the sample picture on each capability card, matched by data-art="..." in index.html
     const ART = {
       saas: () => `<div class="glass-app"><div class="ga-side gl">${SX('#fff', '#13C98A')}${['Overview','Ledger','Orders','Inventory','Customers','Reports'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</div>
@@ -170,9 +174,11 @@
         <div class="nav"><b>Leafhaus</b><div><a>Shop</a><a>Plant care</a><a>Workshops</a><a>Visit us</a></div><span>Basket · 2</span></div>
         <div class="site-hero"><div><h4>Bring the<br><i>outside</i> in.</h4><p>Healthy house plants, potted by hand and delivered with a care guide that actually helps.</p><div class="go"><span>Shop plants</span><span>Take the quiz</span></div></div><div class="arch">${plant('#F8F8F8', 0)}<div class="tag">Monstera<small>Rs 2,400</small></div></div></div>
         <div class="shelf">${[['Snake plant','Rs 1,450',1],['Fiddle fig','Rs 3,200',2],['Palm','Rs 1,900',1],['Pothos','Rs 850',2]].map(([n, p, k]) => `<div><span class="pic">${plant('#0E1318', k)}</span><span><b>${n}</b><small>${p}</small></span></div>`).join('')}</div></div>`,
-      ai: () => `<div class="ai"><svg viewBox="0 0 900 580"><path d="M250 150C330 150 330 270 372 280"/><path d="M250 430C330 430 330 320 372 305"/><path d="M528 262C590 250 560 100 650 96"/><path d="M542 290H650"/><path d="M528 322C590 340 560 484 650 484"/></svg>
-        <div class="core"><div><b>AI</b><span>reads &amp; decides</span></div></div>
-        ${nodes(20,108,'doc','Invoice arrives','PDF or photo')}${nodes(20,388,'send','Customer order','Form or email')}${nodes(644,54,'book','Ledger updated','Entry recorded')}${nodes(644,248,'box','Stock adjusted','Counts stay right')}${nodes(644,442,'bell','Report sent','Summary each week')}</div>`,
+      ai: () => `<div class="ai"><svg viewBox="0 0 640 560"><path d="M154 88C154 124 320 110 320 146"/><path d="M486 88C486 124 320 110 320 146"/><path d="M320 408C320 444 100 422 100 458"/><path d="M320 408V458"/><path d="M320 408C320 444 540 422 540 458"/></svg>
+        ${[[0, 'doc', 'Invoice arrives', 'PDF or photo'], [332, 'send', 'Customer order', 'Form or email']].map(([x, i, t, s]) => `<div class="from" style="left:${x}px"><i>${icon(I[i])}</i><div><b>${t}</b><small>${s}</small></div></div>`).join('')}
+        <div class="reader"><div class="who"><div class="core">AI</div><div><b>Reads the invoice</b><small>Checks it, then files it</small></div></div>
+        ${[['Supplier', 'Green Pots Co.'], ['Amount', 'Rs 21,500'], ['Due date', '30 November']].map(([a, b], n) => `<div class="field" style="--d:${.4 + n * .7}s"><span>${a}</span><strong>${b}</strong><i class="tick"></i></div>`).join('')}</div>
+        ${['Ledger updated', 'Stock adjusted', 'Report sent'].map((t, n) => `<div class="to" style="left:${n * 220}px;--d:${2.6 + n * .5}s"><i class="tick"></i><b>${t}</b></div>`).join('')}</div>`,
       brand: () => `<div class="brand"><div class="mark">${SX('#fff', '#13C98A')}</div><div class="sw"><i style="background:#0E1318"></i><i style="background:#13C98A"></i><i style="background:#087A55"></i><i style="background:#BDEEDA"></i><i style="background:#F8F8F8"></i></div><div class="type"><b>Aa</b><span>A clear type system for every screen and print</span></div></div>`,
       marketing: () => `<div class="mkt">
         <div class="box ad" style="left:10px;top:16px;width:470px"><div class="lab"><i></i>Google Ads · Search</div><div class="q">${'<span>⌕</span>'}plant shop near me</div><div style="margin-top:13px"><small><b style="color:#0E1318">Sponsored</b> · leafhaus.example</small><b class="l">Healthy house plants, delivered</b><small style="font-size:12.5px;color:#56616A">Hand-potted plants with a free care guide. Order today.</small></div></div>
@@ -292,10 +298,6 @@
     // approach steps, founder note and capability cards respond to scrolling
     const tiles = $$('.svc'), steps = $('#steps'), lis = $$('li', steps);
     // capability cards: sized to the screen and stacked on each other while scrolling
-    // phone browser bars come and go while scrolling: cards use the smallest height seen, so they never jump
-    const touch = matchMedia('(pointer: coarse)').matches;
-    let low = { w: 0, h: 0 };
-    const viewH = () => { if (!touch || innerWidth !== low.w) low = { w: innerWidth, h: innerHeight }; else if (innerHeight > low.h - 250) low.h = Math.min(low.h, innerHeight); return low.h; };  // bigger drops are the keyboard
     const stackCards = () => {
       const H = viewH();
       tiles.forEach((t) => { t.style.marginTop = t.style.marginBottom = ''; });
@@ -318,6 +320,9 @@
       });
     };
     onLayout.push(stackCards);
+    // the moving drawings only run while their card is on screen
+    const seen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)));
+    tiles.forEach((t) => seen.observe(t));
     onScroll.push((h) => {
       const q = quote.getBoundingClientRect(), p = clamp((h * .7 - q.top) / (q.height + h * .2)); // starts once the note is well up the screen, ends when its last line reaches the middle
       // as the note leaves by the top, its words fade again from the first one
@@ -325,7 +330,9 @@
       words.forEach((w, i) => w.classList.toggle('lit', i < p * words.length && i >= (1 - stay) * words.length));
       const s = steps.getBoundingClientRect(), sp = clamp((h * .96 - s.top) / Math.max(s.height * .85, h * .35));
       // each step also leaves again once it has moved up towards the top
-      lis.forEach((li, i) => li.classList.toggle('on', sp > i / 4 + .06 && li.getBoundingClientRect().bottom > h * .28));
+      // in one column (phones) each step enters as its own top comes up the screen, so the movement is seen
+      const column = lis[1].offsetTop > lis[0].offsetTop;
+      lis.forEach((li, i) => { const r = li.getBoundingClientRect(); li.classList.toggle('on', (column ? r.top < h * .8 : sp > i / 4 + .06) && r.bottom > h * .28); });
     });
     // on a computer, the service pictures lean gently toward the pointer
     if (!calm && matchMedia('(hover: hover)').matches) $$('.svc').map((el) => [el, $('.fit', el), 5]).forEach(([zone, el, deg]) => {
@@ -371,7 +378,7 @@
   // top bar: appears as glass once scrolled, white over dark parts, marks the current page
   const scroll = () => {
     const h = innerHeight;
-    header.classList.toggle('up', scrollY > 40);
+    header.classList.toggle('up', scrollY > (touch ? 6 : 40)); // on phones the bar frosts at once, before words pass under the name
     const speed = Math.min(Math.abs(scrollY - lastY) / 70, 1);
     if (speed > .2) { header.classList.remove('open'); $('.burger').setAttribute('aria-expanded', 'false'); }
     if (!calm && speed) {
@@ -387,7 +394,13 @@
   // at most once per screen refresh, however many scroll events arrive
   let waiting = false;
   addEventListener('scroll', () => { if (waiting) return; waiting = true; requestAnimationFrame(() => { waiting = false; scroll(); }); }, { passive: true });
-  addEventListener('resize', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); });
+  let sized = innerWidth + 'x' + viewH();
+  addEventListener('resize', () => {
+    // measuring everything again each time a browser bar moved made phones lag
+    const size = innerWidth + 'x' + viewH();
+    if (size !== sized) { sized = size; fitMega(); layout(); menu.again(); onResize.forEach((f) => f()); }
+    scroll();
+  });
   document.fonts.ready.then(() => { fitMega(); layout(); scroll(); menu.again(); });
   document.fonts.addEventListener('loadingdone', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); });
   layout(); scroll();

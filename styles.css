@@ -258,21 +258,31 @@ header:not(.up) nav:not(:focus-within){opacity:0;translate:0 -8px;pointer-events
 .shelf svg{height:50px}
 .shelf b{display:block}
 .shelf small{color:#7A858C}
-.ai{position:relative;width:900px;height:580px;font-size:13px}
+.ai{position:relative;width:640px;height:560px}
 .ai>svg{position:absolute;inset:0;width:100%;height:100%}
 .ai>svg path{fill:none;stroke:var(--char);stroke-opacity:.55;stroke-width:2.5;stroke-dasharray:7 9;animation:dash 1.4s linear infinite}
+.svc:not(.live) .fit *,.svc:not(.live) .fit *:before{animation-play-state:paused}
 @keyframes dash{to{stroke-dashoffset:-32}}
-.node{position:absolute;width:236px;padding:16px;border-radius:22px;background:#fff;box-shadow:var(--soft);display:flex;gap:12px;align-items:center}
-.node i{width:44px;height:44px;border-radius:14px;background:var(--char);display:grid;place-items:center;flex:none}
-.node i svg{width:22px;height:22px;fill:none;stroke:var(--em);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.node b{display:block;line-height:1.25}
-.node small{color:#7A858C}
-.core{position:absolute;left:358px;top:198px;width:184px;height:184px;border-radius:50%;background:var(--char);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 30px 50px -20px rgba(14,19,24,.6)}
-.core:before,.core:after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px solid rgba(14,19,24,.35);animation:ping 2.8s ease-out infinite}
-.core:after{animation-delay:1.4s}
+.ai .from,.ai .reader,.ai .to{position:absolute;background:#fff;color:var(--char);box-shadow:var(--soft)}
+.ai b{display:block;font-size:22px;line-height:1.25}
+.ai small{display:block;font-size:18px;line-height:1.35;color:#66727A}
+.ai .from{top:0;width:308px;height:88px;padding:0 18px;border-radius:24px;display:flex;align-items:center;gap:14px;white-space:nowrap}
+.ai .from>i{width:52px;height:52px;border-radius:16px;background:var(--char);display:grid;place-items:center;flex:none}
+.ai .from svg{width:27px;height:27px;fill:none;stroke:var(--em);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ai .reader{left:40px;top:146px;width:560px;height:262px;padding:18px 20px;border-radius:30px}
+.ai .who{display:flex;align-items:center;gap:18px;margin:0 6px 14px}
+.ai .core{position:relative;width:62px;height:62px;border-radius:50%;background:var(--char);color:var(--em);display:grid;place-items:center;flex:none;font-size:24px;font-weight:800}
+.ai .core:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--em);animation:ping 2.4s ease-out infinite}
+.ai .field{display:flex;align-items:center;gap:14px;height:48px;margin-top:6px;padding:0 12px 0 16px;border-radius:15px;background:#F1F5F4;font-size:19px;animation:reading 6s var(--d) infinite}
+.ai .field span{flex:1;color:#66727A}
+.ai .field strong{font-size:21px}
+.ai .tick{width:30px;height:30px;border-radius:50%;background:var(--em);display:grid;place-items:center;flex:none;animation:tick 6s var(--d) both infinite}
+.ai .tick:after{content:"";width:7px;height:13px;margin-top:-3px;border:solid var(--char);border-width:0 3px 3px 0;rotate:45deg}
+.ai .to{top:458px;width:200px;height:102px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.ai .to b{font-size:19px}
+@keyframes reading{0%,16%,100%{background:#F1F5F4}4%,10%{background:#C6F1DE}}
+@keyframes tick{0%,100%{scale:.5;opacity:.3}6%{scale:1.2;opacity:1}10%,92%{scale:1;opacity:1}}
 @keyframes ping{from{transform:scale(.86);opacity:1}to{transform:scale(1.3);opacity:0}}
-.core b{font-size:40px;color:var(--em);display:block;line-height:1}
-.core span{font-weight:700}
 .brand{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;width:640px;height:480px;font-size:14px}
 .brand .mark{grid-row:1/3;border-radius:32px;background:var(--char);display:grid;place-items:center;box-shadow:var(--soft)}
 .brand .mark svg{width:54%}
@@ -331,7 +341,6 @@ section{position:relative}
 .t-deep{background:var(--em-ink);color:#fff}
 .svc.t-deep p,.svc.t-deep .points span{color:#fff}
 .t-deep .ai>svg path{stroke:#fff;stroke-opacity:.65}
-.t-deep .core:before,.t-deep .core:after{border-color:rgba(255,255,255,.5)}
 .t-dark{background:var(--char);color:#fff}
 .t-dark p{color:rgba(255,255,255,.72)}
 .t-em{background:var(--em)}
@@ -666,9 +675,19 @@ form textarea{min-height:80px}
 @media (max-width:900px){
 .founder blockquote{margin-top:calc(var(--mh,12vw)*-.04)}
 }
-/* steps only rise on narrow screens: sliding in from the sides cut their words off */
+/* the same four entrances on narrow screens, over shorter distances */
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){
-.js .steps li:nth-child(n):not(.on) .box{translate:0 40px;scale:1;rotate:0deg}
+.js .steps li:not(.on) .box{translate:-110px 0}
+.js .steps li:nth-child(2):not(.on) .box{translate:110px 0}
+.js .steps li:nth-child(3):not(.on) .box{translate:0 100px}
+.js .steps li:nth-child(4):not(.on) .box{translate:0 0;scale:.5;rotate:-10deg}
+}
+/* narrow screens: questions change and open at once, so words never trail behind their box */
+@media (max-width:900px){
+.panel.on{animation:none}
+.tabs .slide{transition:opacity .25s}
+.tabs button,.faq,.ans{transition:none}
+.tabs button,.faq button{-webkit-tap-highlight-color:transparent}
 }
 /* the three question topics stay on one line */
 @media (max-width:560px){
