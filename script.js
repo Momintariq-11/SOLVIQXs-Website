@@ -75,8 +75,18 @@
   const release = (ms) => { clearTimeout(unlock); unlock = setTimeout(() => { chosen = null; if (!navBox.matches(':hover')) menu.rest(); }, ms); };
   navBox.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { chosen = a; release(900); } });
 
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); else if (e.boundingClientRect.top > 0) e.target.classList.remove('in'); }), { threshold: .1 });
-  $$('.rise, .what').forEach((el) => io.observe(el));
+  // pieces come in as they reach the screen and leave again at the top or bottom, every time, in both directions
+  const reveal = (els, target) => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const above = e.boundingClientRect.top < (e.rootBounds ? e.rootBounds.top : 0), el = target(e.target);
+      // leaving by the top starts while half of it can still be seen; arriving from below starts at once
+      const on = e.isIntersecting && e.intersectionRatio >= (above ? .55 : .1);
+      el.classList.toggle('in', on); el.classList.toggle('above', above && !on);
+    }), { threshold: [0, .1, .55], rootMargin: '-9% 0px 0px 0px' });
+    els.forEach((el) => io.observe(el));
+  };
+  reveal($$('.rise'), (el) => el);
+  reveal($$('#statement'), (el) => el.closest('.what'));
 
   // each page type adds its own work to these
   const onLayout = [], onScroll = [], onResize = [];
@@ -227,7 +237,7 @@
       wheel.innerHTML = Array.from({ length: n }, (_, i) => plate(i)).join(''); plates = $$('span', wheel); place();
     };
     deal(); document.fonts.ready.then(deal); document.fonts.addEventListener('loadingdone', deal);
-    addEventListener('resize', () => { if (innerWidth !== seenW || Math.abs(innerHeight - seenH) > 90) deal(); });
+    addEventListener('resize', () => { if (innerWidth !== seenW || (pointer.matches && Math.abs(innerHeight - seenH) > 90)) deal(); });
     // it holds under a mouse pointer on a computer, and under a resting finger on a phone
     const tick = (now) => {
       const dt = Math.min((now - then) / 1000, .05); then = now;
@@ -282,21 +292,26 @@
     // approach steps, founder note and capability cards respond to scrolling
     const tiles = $$('.svc'), steps = $('#steps'), lis = $$('li', steps);
     // capability cards: sized to the screen and stacked on each other while scrolling
+    // phone browser bars come and go while scrolling: cards use the smallest height seen, so they never jump
+    const touch = matchMedia('(pointer: coarse)').matches;
+    let low = { w: 0, h: 0 };
+    const viewH = () => { if (!touch || innerWidth !== low.w) low = { w: innerWidth, h: innerHeight }; else if (innerHeight > low.h - 250) low.h = Math.min(low.h, innerHeight); return low.h; };  // bigger drops are the keyboard
     const stackCards = () => {
+      const H = viewH();
       tiles.forEach((t) => { t.style.marginTop = t.style.marginBottom = ''; });
-      const side = innerHeight <= 500 && innerWidth > innerHeight, narrow = innerWidth <= 900 && !side, first = narrow || side ? 78 : 100, step = side ? 6 : narrow ? (innerHeight > 760 && innerWidth > 480 ? 15 : 11) : innerHeight < 720 ? 13 : 19;
-      const space = innerHeight - first - step * (tiles.length - 1) - 10;
+      const side = H <= 500 && innerWidth > H, narrow = innerWidth <= 900 && !side, first = narrow || side ? 78 : 100, step = side ? 6 : narrow ? (H > 760 && innerWidth > 480 ? 15 : 11) : H < 720 ? 13 : 19;
+      const space = H - first - step * (tiles.length - 1) - 10;
       tiles.forEach((t) => { t.style.minHeight = ''; });
       tiles.forEach((t) => {
         const art = $('.fit', t), cs = getComputedStyle(t); let other = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) * 2;
         if (narrow) other += t.firstElementChild.offsetHeight + parseFloat(cs.rowGap);
-        size(art, Math.max(side ? 90 : innerHeight < 760 ? 100 : 150, space - other));
+        size(art, Math.max(side ? 90 : H < 760 ? 100 : 150, space - other));
       });
-      const tallest = Math.max(...tiles.map((t) => t.offsetHeight)), gap = Math.min(step, Math.floor((innerHeight - first - 10 - tallest) / (tiles.length - 1)));
+      const tallest = Math.max(...tiles.map((t) => t.offsetHeight)), gap = Math.min(step, Math.floor((H - first - 10 - tallest) / (tiles.length - 1)));
       // only on a screen too small even for narrow edges do the cards share one position, so nothing is cut off
       const stacked = gap >= 6, height = stacked ? Math.max(tallest, Math.min(space, 540)) : tallest;
-      tiles.forEach((t, i) => { t.style.minHeight = height + 'px'; t.style.top = (stacked ? first + i * gap : Math.min(first, innerHeight - height - 10)) + 'px'; });
-      const lowest = parseFloat(tiles[tiles.length - 1].style.top), hold = Math.round(innerHeight * .14);
+      tiles.forEach((t, i) => { t.style.minHeight = height + 'px'; t.style.top = (stacked ? first + i * gap : Math.min(first, H - height - 10)) + 'px'; });
+      const lowest = parseFloat(tiles[tiles.length - 1].style.top), hold = Math.round(H * .14);
       tiles.forEach((t, i) => {
         const extra = lowest - parseFloat(t.style.top) + hold;
         t.style.marginBottom = extra + 'px'; if (tiles[i + 1]) tiles[i + 1].style.marginTop = -extra + 'px';
@@ -304,10 +319,13 @@
     };
     onLayout.push(stackCards);
     onScroll.push((h) => {
-      const q = quote.getBoundingClientRect(), p = clamp((h * .86 - q.top) / (q.height * .6 + h * .2));
-      words.forEach((w, i) => w.classList.toggle('lit', i < p * words.length));
+      const q = quote.getBoundingClientRect(), p = clamp((h * .7 - q.top) / (q.height + h * .2)); // starts once the note is well up the screen, ends when its last line reaches the middle
+      // as the note leaves by the top, its words fade again from the first one
+      const stay = clamp((q.bottom - h * .12) / (h * .2));
+      words.forEach((w, i) => w.classList.toggle('lit', i < p * words.length && i >= (1 - stay) * words.length));
       const s = steps.getBoundingClientRect(), sp = clamp((h * .96 - s.top) / Math.max(s.height * .85, h * .35));
-      lis.forEach((li, i) => li.classList.toggle('on', sp > i / 4 + .06));
+      // each step also leaves again once it has moved up towards the top
+      lis.forEach((li, i) => li.classList.toggle('on', sp > i / 4 + .06 && li.getBoundingClientRect().bottom > h * .28));
     });
     // on a computer, the service pictures lean gently toward the pointer
     if (!calm && matchMedia('(hover: hover)').matches) $$('.svc').map((el) => [el, $('.fit', el), 5]).forEach(([zone, el, deg]) => {

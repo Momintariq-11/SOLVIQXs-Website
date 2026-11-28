@@ -6,7 +6,7 @@
 
 - Name: SOLVIQX
 - Type: Software company (software house and IT company)
-- Founder & CEO: Muhammad Momin Tariq
+- Founder: Muhammad Momin Tariq
 - Based in: Faisalabad, Punjab, Pakistan
 - Works with: startups, B2B companies and growing businesses in Pakistan and worldwide, mostly remotely
 - [Website](https://solviqx.com/)
@@ -273,7 +273,7 @@ SOLVIQX is a software house based in Faisalabad, Punjab, Pakistan. It builds mob
 
 ### Who founded SOLVIQX?
 
-Muhammad Momin Tariq is the Founder & CEO of SOLVIQX.
+Muhammad Momin Tariq is the Founder of SOLVIQX.
 
 ### Where is SOLVIQX based?
 
