@@ -348,8 +348,12 @@
     const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services', '#work': '#services' };
     const forward = () => { const to = OLD[location.hash]; if (to) { history.replaceState(null, '', to); document.querySelector(to).scrollIntoView(); } };
     addEventListener('hashchange', forward); forward();
-    // arriving from another page with #section in the address: land on it once everything has its size
+    // arriving from another page with #section in the address: land on it once everything has its size,
+    // unless the visitor has already started moving (slow lettering used to pull them back)
+    let moved = false;
+    ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach((n) => addEventListener(n, () => { moved = true; }, { passive: true, once: true }));
     if (location.hash) document.fonts.ready.then(() => requestAnimationFrame(() => {
+      if (moved) return;
       const card = location.hash.match(/^#service-([0-6])$/);
       if (card) goCraft(+card[1], 'instant'); else document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     }));
@@ -375,6 +379,7 @@
     onLayout.forEach((f) => f());
   };
   let lastY = scrollY, settle;
+  const foot = $('footer');
   // top bar: appears as glass once scrolled, white over dark parts, marks the current page
   const scroll = () => {
     const h = innerHeight;
@@ -386,6 +391,7 @@
       clearTimeout(settle); settle = setTimeout(() => { header.style.removeProperty('--sy'); header.style.removeProperty('--sx'); }, 110);
     }
     lastY = scrollY;
+    document.documentElement.classList.toggle('end', foot.getBoundingClientRect().top < h * .5);
     onScroll.forEach((f) => f(h));
     let on = ''; ['about', 'workflow', 'services', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
     links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
@@ -402,7 +408,12 @@
     scroll();
   });
   document.fonts.ready.then(() => { fitMega(); layout(); scroll(); menu.again(); });
-  document.fonts.addEventListener('loadingdone', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); });
+  // a tapped link to a section: if lettering arrives while the page is still on its way, it changes heights, so aim again
+  let aim = null, forget;
+  addEventListener('touchstart', () => { aim = null; }, { passive: true });
+  addEventListener('wheel', () => { aim = null; }, { passive: true });
+  addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || a.hash.length < 2) return; aim = $(a.hash); clearTimeout(forget); forget = setTimeout(() => { aim = null; }, 2000); });
+  document.fonts.addEventListener('loadingdone', () => { fitMega(); layout(); scroll(); menu.again(); onResize.forEach((f) => f()); aim?.scrollIntoView(); });
   layout(); scroll();
 
   // phone menu button

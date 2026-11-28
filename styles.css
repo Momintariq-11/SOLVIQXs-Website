@@ -689,6 +689,12 @@ form textarea{min-height:80px}
 .tabs button,.faq,.ans{transition:none}
 .tabs button,.faq button{-webkit-tap-highlight-color:transparent}
 }
+/* phones: the top bar keeps its own drawing layer, so it does not vanish or lose its logo while browser bars move */
+@media (max-width:900px){
+header{will-change:transform}
+}
+/* near the end of a page, anything seen past the footer when it is pulled further is dark too */
+html.end{background:var(--char)}
 /* the three question topics stay on one line */
 @media (max-width:560px){
 .tabs{flex-wrap:nowrap;gap:4px}
