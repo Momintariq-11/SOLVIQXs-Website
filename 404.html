@@ -762,14 +762,32 @@ html{background:var(--char)}
 @media (min-width:600px){.say em{white-space:nowrap}}
 /* == PARTNERSHIP PAGE: the days count up to three months == */
 .count{max-width:880px;margin:0 auto;padding:58px 40px 46px;border-radius:36px;background:var(--char);color:#fff;text-align:center}
-.count .days{display:block;font:800 clamp(88px,15vw,176px)/1 Orbitron,sans-serif;color:var(--em);font-variant-numeric:tabular-nums}
-.count .days+sup{font-size:.34em}
+.count .days{display:block;letter-spacing:-.02em;font:300 clamp(88px,13vw,150px)/1 Sora,'Plus Jakarta Sans',system-ui,sans-serif;color:#F8F8F8;font-variant-numeric:tabular-nums}
+.count .days::after{content:'+';font-size:.6em;vertical-align:.12em}
 .count b{display:block;margin-top:10px;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.015em}
 .count p{margin:10px auto 0;max-width:460px;color:rgba(255,255,255,.7);font-size:15px}
 .count .bar{height:8px;max-width:520px;margin:34px auto 0;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}
 .count .bar i{display:block;width:calc(var(--p,1)*100%);height:100%;border-radius:8px;background:var(--em)}
 .count .months{display:flex;justify-content:space-between;max-width:520px;margin:12px auto 0;font:600 10px Orbitron,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 @media (max-width:600px){.count{padding:40px 20px 32px;border-radius:28px}}
+/* == MEASURE: one inset card below Work holding the heading and five facts == */
+.measured{container-type:inline-size;width:calc(100% - 32px);max-width:1180px;margin:96px auto 84px;padding:66px 0 22px;border-radius:44px;background:linear-gradient(165deg,#18202A 0%,#0E1318 45%,#0B0F13 100%);box-shadow:0 46px 80px -46px rgba(14,19,24,.65);color:#fff;overflow:hidden}
+.measured .mega{fill:rgba(255,255,255,.065)}
+@supports (width:1cqw){.measured{--mh:12cqw}.measured .mega{height:12cqw}.measured .mega text{font-size:17cqw}}
+.measured h2 em{color:var(--em)}
+.measured .lead{max-width:560px;color:rgba(255,255,255,.62)}
+.tallies{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:56px 24px 0;border-top:1px solid rgba(255,255,255,.1)}
+.tally{position:relative;display:flex;flex-direction:column;align-items:center;margin:14px 0 0;padding:30px 12px 30px;border-radius:22px;color:#fff;text-align:center;transition:background .4s}
+.tally+.tally::before{content:'';position:absolute;left:0;top:20px;bottom:20px;width:1px;background:rgba(255,255,255,.09)}
+.tally strong{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font:300 clamp(48px,4.9vw,66px)/1.1 Sora,'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;color:#F8F8F8}
+.tally strong i{font-style:normal}
+.tally strong span{font-size:.7em;letter-spacing:0}
+.tally small{margin-left:7px;font-size:clamp(14px,1.35vw,17px);font-weight:300;letter-spacing:0;color:var(--em)}
+.tally b{margin-top:22px;font-size:14.5px;font-weight:600;letter-spacing:-.005em}
+.tally>span{max-width:190px;margin-top:8px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.56)}
+a.tally:hover,a.tally:focus-visible{background:rgba(255,255,255,.045)}
+@media (max-width:1080px){.tallies{grid-template-columns:minmax(0,1fr);max-width:620px;width:calc(100% - 36px);margin:40px auto 0}.tally{display:grid;grid-template-columns:minmax(118px,34%) minmax(0,1fr);column-gap:16px;align-items:center;margin:0;padding:22px 4px;border-radius:0;text-align:left}.tally+.tally::before{top:0;right:0;bottom:auto;width:auto;height:1px}.tally strong{grid-row:1/span 2;justify-content:flex-start;font-size:40px}.tally small{margin-left:5px;font-size:13.5px}.tally b{align-self:end;margin:0;font-size:15px}.tally>span{align-self:start;max-width:none;margin-top:5px}}
+@media (max-width:760px){.measured{width:calc(100% - 16px);margin:56px auto 48px;padding:42px 0 8px;border-radius:30px}.tallies{margin-top:30px}}
 </style>
 </head>
 <body>
@@ -939,18 +957,17 @@ html{background:var(--char)}
   let low = { w: 0, h: 0 };
   const viewH = () => { if (!touch || innerWidth !== low.w) low = { w: innerWidth, h: innerHeight }; else if (innerHeight > low.h - 250) low.h = Math.min(low.h, innerHeight); return low.h; };  // bigger drops are the keyboard
 
-  /* ---------- partnership page: the days count up to three months each time the card comes on screen ---------- */
-  const days = $('[data-count]');
-  if (days && !calm) {
-    const card = days.closest('.count'), end = +days.dataset.count; let run = 0;
-    const show = (p) => { days.textContent = Math.round(end * p); card.style.setProperty('--p', p.toFixed(3)); };
+  /* ---------- large numbers count up each time their card comes on screen ---------- */
+  if (!calm) $$('[data-count]').forEach((num) => {
+    const card = num.closest('.count, .tally'), end = +num.dataset.count; let run = 0;
+    const show = (p) => { num.textContent = Math.round(end * p); card.style.setProperty('--p', p.toFixed(3)); };
     show(0);
     new IntersectionObserver(([e]) => {
       cancelAnimationFrame(run); if (!e.isIntersecting) return show(0);
       let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 2400, 1); show(1 - Math.pow(1 - p, 2)); if (p < 1) run = requestAnimationFrame(tick); };
       run = requestAnimationFrame(tick);
     }, { threshold: .35 }).observe(card);
-  }
+  });
 
   // each page type adds its own work to these
   const onLayout = [], onScroll = [];
@@ -1261,7 +1278,7 @@ html{background:var(--char)}
     lastY = scrollY;
     document.documentElement.classList.toggle('end', foot.getBoundingClientRect().top < h * .5);
     onScroll.forEach((f) => f(h));
-    let on = ''; ['about', 'workflow', 'services', 'work', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
+    let on = ''; ['about', 'workflow', 'services', 'work', 'measure', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
     links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
     if (chosen) release(200); else if (!navBox.matches(':hover')) menu.rest();
   };

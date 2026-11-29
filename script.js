@@ -116,18 +116,17 @@
   let low = { w: 0, h: 0 };
   const viewH = () => { if (!touch || innerWidth !== low.w) low = { w: innerWidth, h: innerHeight }; else if (innerHeight > low.h - 250) low.h = Math.min(low.h, innerHeight); return low.h; };  // bigger drops are the keyboard
 
-  /* ---------- partnership page: the days count up to three months each time the card comes on screen ---------- */
-  const days = $('[data-count]');
-  if (days && !calm) {
-    const card = days.closest('.count'), end = +days.dataset.count; let run = 0;
-    const show = (p) => { days.textContent = Math.round(end * p); card.style.setProperty('--p', p.toFixed(3)); };
+  /* ---------- large numbers count up each time their card comes on screen ---------- */
+  if (!calm) $$('[data-count]').forEach((num) => {
+    const card = num.closest('.count, .tally'), end = +num.dataset.count; let run = 0;
+    const show = (p) => { num.textContent = Math.round(end * p); card.style.setProperty('--p', p.toFixed(3)); };
     show(0);
     new IntersectionObserver(([e]) => {
       cancelAnimationFrame(run); if (!e.isIntersecting) return show(0);
       let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 2400, 1); show(1 - Math.pow(1 - p, 2)); if (p < 1) run = requestAnimationFrame(tick); };
       run = requestAnimationFrame(tick);
     }, { threshold: .35 }).observe(card);
-  }
+  });
 
   // each page type adds its own work to these
   const onLayout = [], onScroll = [];
@@ -438,7 +437,7 @@
     lastY = scrollY;
     document.documentElement.classList.toggle('end', foot.getBoundingClientRect().top < h * .5);
     onScroll.forEach((f) => f(h));
-    let on = ''; ['about', 'workflow', 'services', 'work', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
+    let on = ''; ['about', 'workflow', 'services', 'work', 'measure', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
     links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
     if (chosen) release(200); else if (!navBox.matches(':hover')) menu.rest();
   };
