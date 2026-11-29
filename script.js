@@ -116,16 +116,31 @@
   let low = { w: 0, h: 0 };
   const viewH = () => { if (!touch || innerWidth !== low.w) low = { w: innerWidth, h: innerHeight }; else if (innerHeight > low.h - 250) low.h = Math.min(low.h, innerHeight); return low.h; };  // bigger drops are the keyboard
 
-  /* ---------- large numbers count up each time their card comes on screen ---------- */
-  if (!calm) $$('[data-count]').forEach((num) => {
-    const card = num.closest('.count, .tally'), end = +num.dataset.count; let run = 0;
-    const show = (p) => { num.textContent = Math.round(end * p); card.style.setProperty('--p', p.toFixed(3)); };
+  /* ---------- large numbers: the card rises and all its numbers start and finish together.
+     Scrolling back up into it from below finds it finished; it plays again only after it has dropped off the bottom ---------- */
+  if (!calm) $$('.measured, .count').forEach((card) => {
+    const nums = [...card.querySelectorAll('[data-count]')], row = card.querySelector('.tallies') || card; let run = 0, done = false;
+    const show = (p) => { nums.forEach((n) => { n.textContent = Math.floor(n.dataset.count * p); }); card.style.setProperty('--p', p.toFixed(3)); };
+    let below = false;  // true once the card has been under the screen, so the next sight of it is from above
+    const finished = () => { cancelAnimationFrame(run); done = true; below = false; card.classList.add('quiet', 'on'); show(1); };
     show(0);
     new IntersectionObserver(([e]) => {
-      cancelAnimationFrame(run); if (!e.isIntersecting) return show(0);
-      let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 2400, 1); show(1 - Math.pow(1 - p, 2)); if (p < 1) run = requestAnimationFrame(tick); };
+      if (e.intersectionRatio < .08 || card.classList.contains('on')) return;
+      if (!below && e.boundingClientRect.top < 0) return finished();  // first sight is while scrolling back up
+      card.classList.add('on');
+    }, { threshold: [0, .08] }).observe(card);
+    new IntersectionObserver(([e]) => {
+      // half of the numbers, or half a very short screen filled with them
+      if (done || !e.isIntersecting || (e.intersectionRatio < .5 && e.intersectionRect.height < innerHeight * .5)) return;
+      done = true;
+      let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 1200, 1); show(p); if (p < 1) run = requestAnimationFrame(tick); };
       run = requestAnimationFrame(tick);
-    }, { threshold: .35 }).observe(card);
+    }, { threshold: [0, .1, .2, .3, .4, .5] }).observe(row);
+    // the view is stretched far upwards, so "not seen" can only mean the card is below the screen, however the visitor got there
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (e.boundingClientRect.bottom <= 0) finished(); return; }  // jumped straight past it
+      cancelAnimationFrame(run); done = false; below = true; card.classList.remove('on', 'quiet'); show(0);
+    }, { rootMargin: '100000px 0px 0px 0px' }).observe(card);
   });
 
   // each page type adds its own work to these
