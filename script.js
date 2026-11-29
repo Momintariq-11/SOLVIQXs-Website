@@ -116,6 +116,19 @@
   let low = { w: 0, h: 0 };
   const viewH = () => { if (!touch || innerWidth !== low.w) low = { w: innerWidth, h: innerHeight }; else if (innerHeight > low.h - 250) low.h = Math.min(low.h, innerHeight); return low.h; };  // bigger drops are the keyboard
 
+  /* ---------- partnership page: the days count up to three months each time the card comes on screen ---------- */
+  const days = $('[data-count]');
+  if (days && !calm) {
+    const card = days.closest('.count'), end = +days.dataset.count; let run = 0;
+    const show = (p) => { days.textContent = Math.round(end * p); card.style.setProperty('--p', p.toFixed(3)); };
+    show(0);
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(run); if (!e.isIntersecting) return show(0);
+      let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 2400, 1); show(1 - Math.pow(1 - p, 2)); if (p < 1) run = requestAnimationFrame(tick); };
+      run = requestAnimationFrame(tick);
+    }, { threshold: .35 }).observe(card);
+  }
+
   // each page type adds its own work to these
   const onLayout = [], onScroll = [];
 
@@ -325,14 +338,11 @@
       clearTimeout(timer); send.disabled = false;
     });
 
-    /* ---------- founder quote: [bracketed] phrases are highlighted; words darken with the scroll ---------- */
-    const quote = $('#quote'); let hl = false;
-    quote.innerHTML = quote.textContent.trim().split(/\s+/).map((w) => { if (w.startsWith('[')) hl = true; const cls = hl ? 'w hl' : 'w'; if (w.includes(']')) hl = false; return `<span class="${cls}">${w.replace(/[\[\]]/g, '')}</span>`; }).join(' ');
-    const words = $$('.w', quote);
-
-    const statement = $('#statement'); let mood = '';
-    statement.innerHTML = statement.textContent.trim().split(/[ \t\n]+/).map((w, i) => { if (w.startsWith('[')) mood = 'hl'; if (w.startsWith('{')) mood = 'soft'; const html = `${w.startsWith('[') ? '<br>' : ''}<span class="${mood}" style="--i:${i}">${w.replace(/[\[\]{}]/g, '')}</span>${w.endsWith('}') ? '<br>' : ''}`; if (/[\]}]$/.test(w)) mood = ''; return html; }).join(' ');
-
+    /* ---------- founder quote and statement: one span per word, so each can darken or move by itself ---------- */
+    // a word keeps the class of the piece it came from (class "hl" or "soft" in index.html)
+    const perWord = (el, base) => { let i = 0; el.innerHTML = [...el.childNodes].map((n) => n.nodeName === 'BR' ? '<br>' : n.textContent.split(/[ \t\n]+/).filter(Boolean).map((w) => `<span class="${base}${n.className || ''}" style="--i:${i++}">${w}</span>`).join(' ')).join(' '); return $$('span', el); };
+    const quote = $('#quote'), words = perWord(quote, 'w ');
+    const statement = $('#statement'); perWord(statement, '');
 
     // approach steps, founder note and capability cards respond to scrolling
     const tiles = $$('.svc'), steps = $('#steps'), lis = $$('li', steps);
@@ -428,7 +438,7 @@
     lastY = scrollY;
     document.documentElement.classList.toggle('end', foot.getBoundingClientRect().top < h * .5);
     onScroll.forEach((f) => f(h));
-    let on = ''; ['about', 'workflow', 'services', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
+    let on = ''; ['about', 'workflow', 'services', 'work', 'founder', 'faqs', 'contact'].forEach((id) => { if (document.getElementById(id)?.getBoundingClientRect().top < h * .45) on = id; });
     links.forEach((a) => a.classList.toggle('on', a.hash === '#' + on));
     if (chosen) release(200); else if (!navBox.matches(':hover')) menu.rest();
   };

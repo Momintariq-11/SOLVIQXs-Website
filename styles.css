@@ -717,3 +717,38 @@ html{background:var(--char)}
 @media (max-width:360px){
 #statement{font-size:18px}
 }
+/* plain paragraphs on the work pages */
+.c-text{max-width:680px;margin:0 auto;text-align:center;font-size:17px;line-height:1.75;color:var(--mut);padding:0 6px}
+/* == WORK: a real project on the home page, and the review card shared with its own page == */
+.work{padding:100px 0 40px}
+.work .c-grid{margin-top:56px}
+.say{max-width:880px;margin:40px auto 0;padding:52px 44px;border-radius:36px;background:var(--char);color:#fff;text-align:center}
+.say blockquote{font-size:clamp(20px,2.3vw,30px);font-weight:600;line-height:1.6;letter-spacing:-.015em;text-wrap:balance}
+.say em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.28em;letter-spacing:0;color:var(--em)}
+.say figcaption{margin-top:26px;font-size:14px;color:rgba(255,255,255,.65)}
+.say figcaption b{display:block;font-size:16px;color:#fff}
+.work .more{margin-top:34px;text-align:center}
+@media (max-width:900px){
+.work{padding:70px 0 20px}
+.work .c-grid{margin-top:36px}
+.say{padding:34px 22px;border-radius:28px}
+}
+/* problem first, then what we did, inside each work card */
+.work .c-card .lab{display:block;margin-bottom:6px;font:600 9.5px Orbitron,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#7C868D}
+.work .c-card h3{margin-bottom:16px}
+.work .c-card .fix{margin-top:16px;padding-top:15px;border-top:1px solid rgba(14,19,24,.1);color:var(--char);font-weight:600}
+.work .c-card .fix .lab{color:var(--em-ink)}
+.c-grid.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1150px){.c-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.c-grid.four{grid-template-columns:1fr}}
+@media (min-width:600px){.say em{white-space:nowrap}}
+/* == PARTNERSHIP PAGE: the days count up to three months == */
+.count{max-width:880px;margin:0 auto;padding:58px 40px 46px;border-radius:36px;background:var(--char);color:#fff;text-align:center}
+.count .days{display:block;font:800 clamp(88px,15vw,176px)/1 Orbitron,sans-serif;color:var(--em);font-variant-numeric:tabular-nums}
+.count .days+sup{font-size:.34em}
+.count b{display:block;margin-top:10px;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.015em}
+.count p{margin:10px auto 0;max-width:460px;color:rgba(255,255,255,.7);font-size:15px}
+.count .bar{height:8px;max-width:520px;margin:34px auto 0;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden}
+.count .bar i{display:block;width:calc(var(--p,1)*100%);height:100%;border-radius:8px;background:var(--em)}
+.count .months{display:flex;justify-content:space-between;max-width:520px;margin:12px auto 0;font:600 10px Orbitron,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+@media (max-width:600px){.count{padding:40px 20px 32px;border-radius:28px}}

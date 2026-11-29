@@ -30,3 +30,7 @@ The home page opens with a short welcome (once per visit): markup in `index.html
 - Questions: `index.html`, part 6 and the search data at the top.
 - Front page plates, form key: `script.js`, search for `EDIT:`.
 - Colours: the top of `styles.css`.
+
+## After editing styles.css, script.js or the logo
+
+Run `python3 tools/inline.py`. It copies them into every page, so a page still looks right if a phone fails to fetch other files.
