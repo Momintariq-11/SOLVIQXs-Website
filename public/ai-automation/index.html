@@ -2432,6 +2432,18 @@ transition: transform .25s ease-out;
 .svc:hover .fit {
 transform: perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
 }
+.points a {
+display: block;
+border-radius: 8px;
+}
+.points a b:after {
+content: " →";
+opacity: .55;
+}
+.points a:hover b {
+text-decoration: underline;
+text-underline-offset: 3px;
+}
 .flow {
 padding: 120px 0 130px;
 background: var(--off);
@@ -3016,6 +3028,13 @@ margin-bottom: 2px;
 font-size: 20px;
 color: var(--char);
 }
+.note.retry .btn {
+margin: 12px 0 8px;
+}
+.note.retry small {
+display: block;
+font-size: 12px;
+}
 @media (max-width:900px) {
 .contact {
 padding: 34px 0 70px;
@@ -3507,6 +3526,68 @@ line-height: 1.75;
 color: var(--mut);
 padding: 0 6px;
 }
+.c-detail {
+margin-top: 14px;
+padding: 30px 32px;
+border-radius: 24px;
+background: #fff;
+border: 1px solid rgba(14,19,24,.08);
+}
+.c-detail:target {
+border-color: var(--em);
+box-shadow: 0 0 0 4px var(--em-soft),var(--soft);
+}
+.c-detail h3 {
+font-size: 22px;
+margin-bottom: 8px;
+}
+.c-detail p {
+color: var(--mut);
+}
+.c-detail .btn {
+margin-top: 18px;
+min-height: 44px;
+padding: 0 20px;
+font-size: 13px;
+}
+.c-detail summary {
+list-style: none;
+cursor: pointer;
+}
+.c-detail summary::-webkit-details-marker {
+display: none;
+}
+.c-detail summary:after {
+content: "+";
+font-size: 18px;
+line-height: 1;
+}
+.c-detail .more[open] summary:after {
+content: "\2212";
+}
+.c-detail .more p {
+margin-top: 14px;
+line-height: 1.75;
+animation: fade .5s var(--e);
+}
+.c-list li:has(a) {
+padding: 0;
+}
+.c-list a {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+padding: 19px 28px;
+border-radius: 24px;
+transition: color .25s;
+}
+.c-list a:after {
+content: "→";
+color: var(--em-ink);
+}
+.c-list a:hover {
+color: var(--em-ink);
+}
 .work {
 padding: 100px 0 40px;
 }
@@ -3952,10 +4033,32 @@ top: auto!important;
 <!-- PAGE CONTENT -->
 <main>
 <section class="p-top head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">AI</text></svg><h1>AI solutions and automation in Pakistan</h1><p class="lead">SOLVIQX builds AI that takes repetitive work off your team: automation that reads documents, fills in records, sorts requests, summarises reports and follows up, plus AI features inside your own software.</p><nav class="crumbs" aria-label="Breadcrumb"><a href="/">SOLVIQX</a> › <a href="/services/">Services</a> › <span aria-current="page">AI solutions and automation</span></nav><div class="cta"><a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a><a class="btn white" href="/#services"><span>All capabilities</span></a></div></section>
-<section class="c-block"><div class="wrap"><h2>What is included</h2><div class="c-grid"><div class="c-card rise" style="--i:0"><h3>Workflow automation</h3><p>Tasks move to the next step on their own.</p></div>
-      <div class="c-card rise" style="--i:1"><h3>Document reading</h3><p>Invoices and forms turned into clean entries.</p></div>
-      <div class="c-card rise" style="--i:2"><h3>Smart reports</h3><p>Summaries prepared on a schedule.</p></div>
-      <div class="c-card rise" style="--i:3"><h3>AI features</h3><p>Search and suggestions inside your product.</p></div></div></div></section>
+<section class="c-block"><div class="wrap"><h2>What is included</h2><div class="c-grid"><a class="c-card rise" style="--i:0" href="#workflow-automation"><h3>Workflow automation</h3><p>Tasks move to the next step on their own.</p></a>
+      <a class="c-card rise" style="--i:1" href="#document-reading"><h3>Document reading</h3><p>Invoices and forms turned into clean entries.</p></a>
+      <a class="c-card rise" style="--i:2" href="#smart-reports"><h3>Smart reports</h3><p>Summaries prepared on a schedule.</p></a>
+      <a class="c-card rise" style="--i:3" href="#ai-features"><h3>AI features</h3><p>Search and suggestions inside your product.</p></a></div></div></section>
+<section class="c-block"><div class="wrap c-faq"><h2>In detail</h2>
+  <div class="c-detail" id="workflow-automation"><h3>Workflow automation</h3><p>Each task moves to its next step without anyone chasing it.</p>
+    <details class="more"><summary class="btn white">In detail</summary>
+    <p>Many tasks are simple but easy to forget: passing a request on, sending a reminder or updating a record. Automation handles those steps when the right event happens.</p>
+    <p>We map the process first and decide where a person must still approve. Anything unusual should be flagged for someone to look at.</p>
+    <a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a></details></div>
+  <div class="c-detail" id="document-reading"><h3>Document reading</h3><p>Invoices and forms become clean entries for your team to check.</p>
+    <details class="more"><summary class="btn white">In detail</summary>
+    <p>Invoices, forms and receipts often arrive as photos or PDFs. We can set up AI to pick out the details and place them in your records.</p>
+    <p>Reading is not perfect, especially with poor scans or handwriting. We test with your own examples and keep a check step for the figures that matter.</p>
+    <a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a></details></div>
+  <div class="c-detail" id="smart-reports"><h3>Smart reports</h3><p>Clear summaries, delivered on the schedule you choose.</p>
+    <details class="more"><summary class="btn white">In detail</summary>
+    <p>Instead of collecting figures by hand, you can receive a short summary prepared from your records, daily, weekly or whenever you choose.</p>
+    <p>We decide together what the report should highlight and where its figures come from, so you can check a number whenever it surprises you.</p>
+    <a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a></details></div>
+  <div class="c-detail" id="ai-features"><h3>AI features</h3><p>Smart search and suggestions inside your own product.</p>
+    <details class="more"><summary class="btn white">In detail</summary>
+    <p>AI can help people use your product: search that understands everyday wording, helpful suggestions or short summaries of long content.</p>
+    <p>We begin with a real need and try it on a small scale. We also agree what data may be shared with an AI service and what must stay private.</p>
+    <a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a></details></div>
+</div></section>
 <section class="c-block"><div class="wrap c-faq"><h2>This is for you if</h2><ul class="c-list">
       <li>People retype the same information from invoices or forms.</li>
       <li>Requests pile up because someone has to sort them by hand.</li>
@@ -4319,18 +4422,24 @@ top: auto!important;
     $('#form').addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, note = $('.note', f);
       const data = { ...Object.fromEntries(new FormData(f)), subject: 'Project inquiry', access_key: FORM_KEY };
-      send.disabled = true; note.classList.remove('retry'); note.textContent = 'Sending…';
+      send.disabled = true; note.className = 'note'; note.textContent = 'Sending…';
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
-      let reply;  // stays empty when there is no connection, it drops, or nothing comes back in time
+      let reply, status;  // reply stays empty when there is no connection, it drops, it is blocked, or nothing comes back in time
       try {
         const res = await fetch('https://api.web3forms.com/submit', { signal: stop.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        status = res.status;
         reply = await res.json().catch((err) => { if (err instanceof SyntaxError) return {}; throw err; });
       } catch (err) { /* handled below */ }
-      if (!reply) {
-        note.classList.add('retry');
+      if (!reply?.success && !navigator.onLine) {
+        note.className = 'note retry';
         note.innerHTML = '<b>Let’s try that <em>again.</em></b> Your connection seems unsteady. Please try again in a moment.';
-      } else if (!reply.success) {
-        note.innerHTML = 'Not sent. Please try again, or email <a href="mailto:team@solviqx.com"><b>team@solviqx.com</b></a>';
+      } else if (!reply?.success) {
+        const code = reply ? `F3-${status}` : stop.signal.aborted ? 'F2' : 'F1';
+        const letter = [Array.from(data.message || '').slice(0, 1500).join(''), '', `Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone}`].join('\n');
+        note.className = 'note retry';
+        note.innerHTML = '<b>We couldn’t send it <em>from here.</em></b> <a class="btn em">Email us instead <span aria-hidden="true">→</span></a><small></small>';
+        $('a', note).href = `mailto:team@solviqx.com?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(letter)}`;
+        $('small', note).textContent = `Your message is already filled in. Code ${code}`;
       } else {
         const sent = $('.sent', f), name = data.name.trim();
         $('.who', sent).textContent = `Thank you${name ? `, ${name}` : ''}.`;

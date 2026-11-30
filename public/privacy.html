@@ -2417,6 +2417,18 @@ transition: transform .25s ease-out;
 .svc:hover .fit {
 transform: perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
 }
+.points a {
+display: block;
+border-radius: 8px;
+}
+.points a b:after {
+content: " →";
+opacity: .55;
+}
+.points a:hover b {
+text-decoration: underline;
+text-underline-offset: 3px;
+}
 .flow {
 padding: 120px 0 130px;
 background: var(--off);
@@ -3001,6 +3013,13 @@ margin-bottom: 2px;
 font-size: 20px;
 color: var(--char);
 }
+.note.retry .btn {
+margin: 12px 0 8px;
+}
+.note.retry small {
+display: block;
+font-size: 12px;
+}
 @media (max-width:900px) {
 .contact {
 padding: 34px 0 70px;
@@ -3491,6 +3510,68 @@ font-size: 17px;
 line-height: 1.75;
 color: var(--mut);
 padding: 0 6px;
+}
+.c-detail {
+margin-top: 14px;
+padding: 30px 32px;
+border-radius: 24px;
+background: #fff;
+border: 1px solid rgba(14,19,24,.08);
+}
+.c-detail:target {
+border-color: var(--em);
+box-shadow: 0 0 0 4px var(--em-soft),var(--soft);
+}
+.c-detail h3 {
+font-size: 22px;
+margin-bottom: 8px;
+}
+.c-detail p {
+color: var(--mut);
+}
+.c-detail .btn {
+margin-top: 18px;
+min-height: 44px;
+padding: 0 20px;
+font-size: 13px;
+}
+.c-detail summary {
+list-style: none;
+cursor: pointer;
+}
+.c-detail summary::-webkit-details-marker {
+display: none;
+}
+.c-detail summary:after {
+content: "+";
+font-size: 18px;
+line-height: 1;
+}
+.c-detail .more[open] summary:after {
+content: "\2212";
+}
+.c-detail .more p {
+margin-top: 14px;
+line-height: 1.75;
+animation: fade .5s var(--e);
+}
+.c-list li:has(a) {
+padding: 0;
+}
+.c-list a {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+padding: 19px 28px;
+border-radius: 24px;
+transition: color .25s;
+}
+.c-list a:after {
+content: "→";
+color: var(--em-ink);
+}
+.c-list a:hover {
+color: var(--em-ink);
 }
 .work {
 padding: 100px 0 40px;
@@ -4331,18 +4412,24 @@ top: auto!important;
     $('#form').addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, note = $('.note', f);
       const data = { ...Object.fromEntries(new FormData(f)), subject: 'Project inquiry', access_key: FORM_KEY };
-      send.disabled = true; note.classList.remove('retry'); note.textContent = 'Sending…';
+      send.disabled = true; note.className = 'note'; note.textContent = 'Sending…';
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
-      let reply;  // stays empty when there is no connection, it drops, or nothing comes back in time
+      let reply, status;  // reply stays empty when there is no connection, it drops, it is blocked, or nothing comes back in time
       try {
         const res = await fetch('https://api.web3forms.com/submit', { signal: stop.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        status = res.status;
         reply = await res.json().catch((err) => { if (err instanceof SyntaxError) return {}; throw err; });
       } catch (err) { /* handled below */ }
-      if (!reply) {
-        note.classList.add('retry');
+      if (!reply?.success && !navigator.onLine) {
+        note.className = 'note retry';
         note.innerHTML = '<b>Let’s try that <em>again.</em></b> Your connection seems unsteady. Please try again in a moment.';
-      } else if (!reply.success) {
-        note.innerHTML = 'Not sent. Please try again, or email <a href="mailto:team@solviqx.com"><b>team@solviqx.com</b></a>';
+      } else if (!reply?.success) {
+        const code = reply ? `F3-${status}` : stop.signal.aborted ? 'F2' : 'F1';
+        const letter = [Array.from(data.message || '').slice(0, 1500).join(''), '', `Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone}`].join('\n');
+        note.className = 'note retry';
+        note.innerHTML = '<b>We couldn’t send it <em>from here.</em></b> <a class="btn em">Email us instead <span aria-hidden="true">→</span></a><small></small>';
+        $('a', note).href = `mailto:team@solviqx.com?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(letter)}`;
+        $('small', note).textContent = `Your message is already filled in. Code ${code}`;
       } else {
         const sent = $('.sent', f), name = data.name.trim();
         $('.who', sent).textContent = `Thank you${name ? `, ${name}` : ''}.`;

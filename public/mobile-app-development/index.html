@@ -2432,6 +2432,18 @@ transition: transform .25s ease-out;
 .svc:hover .fit {
 transform: perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
 }
+.points a {
+display: block;
+border-radius: 8px;
+}
+.points a b:after {
+content: " →";
+opacity: .55;
+}
+.points a:hover b {
+text-decoration: underline;
+text-underline-offset: 3px;
+}
 .flow {
 padding: 120px 0 130px;
 background: var(--off);
@@ -3016,6 +3028,13 @@ margin-bottom: 2px;
 font-size: 20px;
 color: var(--char);
 }
+.note.retry .btn {
+margin: 12px 0 8px;
+}
+.note.retry small {
+display: block;
+font-size: 12px;
+}
 @media (max-width:900px) {
 .contact {
 padding: 34px 0 70px;
@@ -3507,6 +3526,68 @@ line-height: 1.75;
 color: var(--mut);
 padding: 0 6px;
 }
+.c-detail {
+margin-top: 14px;
+padding: 30px 32px;
+border-radius: 24px;
+background: #fff;
+border: 1px solid rgba(14,19,24,.08);
+}
+.c-detail:target {
+border-color: var(--em);
+box-shadow: 0 0 0 4px var(--em-soft),var(--soft);
+}
+.c-detail h3 {
+font-size: 22px;
+margin-bottom: 8px;
+}
+.c-detail p {
+color: var(--mut);
+}
+.c-detail .btn {
+margin-top: 18px;
+min-height: 44px;
+padding: 0 20px;
+font-size: 13px;
+}
+.c-detail summary {
+list-style: none;
+cursor: pointer;
+}
+.c-detail summary::-webkit-details-marker {
+display: none;
+}
+.c-detail summary:after {
+content: "+";
+font-size: 18px;
+line-height: 1;
+}
+.c-detail .more[open] summary:after {
+content: "\2212";
+}
+.c-detail .more p {
+margin-top: 14px;
+line-height: 1.75;
+animation: fade .5s var(--e);
+}
+.c-list li:has(a) {
+padding: 0;
+}
+.c-list a {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+padding: 19px 28px;
+border-radius: 24px;
+transition: color .25s;
+}
+.c-list a:after {
+content: "→";
+color: var(--em-ink);
+}
+.c-list a:hover {
+color: var(--em-ink);
+}
 .work {
 padding: 100px 0 40px;
 }
@@ -3952,10 +4033,32 @@ top: auto!important;
 <!-- PAGE CONTENT -->
 <main>
 <section class="p-top head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">MOBILE</text></svg><h1>Mobile app development in Pakistan</h1><p class="lead">SOLVIQX designs and builds iOS and Android apps for businesses in Pakistan and abroad: apps your customers use, and apps your own team works in, from the first screen to the app stores.</p><nav class="crumbs" aria-label="Breadcrumb"><a href="/">SOLVIQX</a> › <a href="/services/">Services</a> › <span aria-current="page">Mobile apps</span></nav><div class="cta"><a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a><a class="btn white" href="/#services"><span>All capabilities</span></a></div></section>
-<section class="c-block"><div class="wrap"><h2>What is included</h2><div class="c-grid"><div class="c-card rise" style="--i:0"><h3>iPhone &amp; iPad apps</h3><p>Quick, clean Apple apps designed around how people actually use a phone.</p></div>
-      <div class="c-card rise" style="--i:1"><h3>Android &amp; foldable apps</h3><p>Layouts that work on small phones, large phones and foldable screens.</p></div>
-      <div class="c-card rise" style="--i:2"><h3>Customer apps</h3><p>Ordering, booking and payment journeys that are easy to finish.</p></div>
-      <div class="c-card rise" style="--i:3"><h3>Team apps</h3><p>Approvals, field reports and daily tasks for staff on the move.</p></div></div></div></section>
+<section class="c-block"><div class="wrap"><h2>What is included</h2><div class="c-grid"><a class="c-card rise" style="--i:0" href="#iphone-ipad"><h3>iPhone &amp; iPad apps</h3><p>Quick, clean Apple apps designed around how people actually use a phone.</p></a>
+      <a class="c-card rise" style="--i:1" href="#android-foldables"><h3>Android &amp; foldable apps</h3><p>Layouts that work on small phones, large phones and foldable screens.</p></a>
+      <a class="c-card rise" style="--i:2" href="#customer-apps"><h3>Customer apps</h3><p>Ordering, booking and payment journeys that are easy to finish.</p></a>
+      <a class="c-card rise" style="--i:3" href="#team-apps"><h3>Team apps</h3><p>Approvals, field reports and daily tasks for staff on the move.</p></a></div></div></section>
+<section class="c-block"><div class="wrap c-faq"><h2>In detail</h2>
+  <div class="c-detail" id="iphone-ipad"><h3>iPhone &amp; iPad</h3><p>Apps designed for Apple screens and prepared for the App Store.</p>
+    <details class="more"><summary class="btn white">In detail</summary>
+    <p>We plan each screen around what a person is trying to do, then shape it to feel natural on Apple devices, with comfortable controls on iPhone and sensible use of the larger space on iPad.</p>
+    <p>Before release we prepare the app and its store page for Apple’s review. Apple makes the final decision, so we leave time for any changes it asks for.</p>
+    <a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a></details></div>
+  <div class="c-detail" id="android-foldables"><h3>Android &amp; foldables</h3><p>Layouts that fit every phone and foldable, prepared for Google Play.</p>
+    <details class="more"><summary class="btn white">In detail</summary>
+    <p>Android runs on many screen shapes. We design layouts that stay readable on compact phones, use the extra room on large ones and adjust properly when a foldable opens.</p>
+    <p>Tell us which phones your users carry. That helps us choose what to test first and how far back to support older Android versions.</p>
+    <a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a></details></div>
+  <div class="c-detail" id="customer-apps"><h3>Customer apps</h3><p>Customers order, book and pay in a few clear steps.</p>
+    <details class="more"><summary class="btn white">In detail</summary>
+    <p>A customer app should make one job easy, such as placing an order or booking a visit. We keep the path short and show clearly what has been chosen, what it costs and what happens next.</p>
+    <p>We can connect it to payments, your website and your stock records. Which payment services are available depends on your business and country, so we check that early.</p>
+    <a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a></details></div>
+  <div class="c-detail" id="team-apps"><h3>Team apps</h3><p>Staff handle approvals, tasks and field reports from their phones, without paper trails.</p>
+    <details class="more"><summary class="btn white">In detail</summary>
+    <p>A team app puts daily work in your staff’s hands: requests to approve, tasks to finish, visits to record and photos to attach, without messages getting lost in chat groups.</p>
+    <p>We start with how your team works today and who is allowed to see or approve each thing. Then we build around those roles, so each person sees what concerns them.</p>
+    <a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a></details></div>
+</div></section>
 <section class="c-block"><div class="wrap c-faq"><h2>This is for you if</h2><ul class="c-list">
       <li>Your customers order, book or pay from their phones, or want to.</li>
       <li>Your staff report from the field on paper or in chat groups.</li>
@@ -4319,18 +4422,24 @@ top: auto!important;
     $('#form').addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, note = $('.note', f);
       const data = { ...Object.fromEntries(new FormData(f)), subject: 'Project inquiry', access_key: FORM_KEY };
-      send.disabled = true; note.classList.remove('retry'); note.textContent = 'Sending…';
+      send.disabled = true; note.className = 'note'; note.textContent = 'Sending…';
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
-      let reply;  // stays empty when there is no connection, it drops, or nothing comes back in time
+      let reply, status;  // reply stays empty when there is no connection, it drops, it is blocked, or nothing comes back in time
       try {
         const res = await fetch('https://api.web3forms.com/submit', { signal: stop.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        status = res.status;
         reply = await res.json().catch((err) => { if (err instanceof SyntaxError) return {}; throw err; });
       } catch (err) { /* handled below */ }
-      if (!reply) {
-        note.classList.add('retry');
+      if (!reply?.success && !navigator.onLine) {
+        note.className = 'note retry';
         note.innerHTML = '<b>Let’s try that <em>again.</em></b> Your connection seems unsteady. Please try again in a moment.';
-      } else if (!reply.success) {
-        note.innerHTML = 'Not sent. Please try again, or email <a href="mailto:team@solviqx.com"><b>team@solviqx.com</b></a>';
+      } else if (!reply?.success) {
+        const code = reply ? `F3-${status}` : stop.signal.aborted ? 'F2' : 'F1';
+        const letter = [Array.from(data.message || '').slice(0, 1500).join(''), '', `Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone}`].join('\n');
+        note.className = 'note retry';
+        note.innerHTML = '<b>We couldn’t send it <em>from here.</em></b> <a class="btn em">Email us instead <span aria-hidden="true">→</span></a><small></small>';
+        $('a', note).href = `mailto:team@solviqx.com?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(letter)}`;
+        $('small', note).textContent = `Your message is already filled in. Code ${code}`;
       } else {
         const sent = $('.sent', f), name = data.name.trim();
         $('.who', sent).textContent = `Thank you${name ? `, ${name}` : ''}.`;

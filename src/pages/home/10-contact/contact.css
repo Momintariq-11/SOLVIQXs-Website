@@ -222,6 +222,15 @@ form.done > :not(.sent,.flyer,.trail) {
   color: var(--char);
 }
 
+.note.retry .btn {
+  margin: 12px 0 8px;
+}
+
+.note.retry small {
+  display: block;
+  font-size: 12px;
+}
+
 /* tablets and phones */
 @media (max-width:900px) {
   .contact {

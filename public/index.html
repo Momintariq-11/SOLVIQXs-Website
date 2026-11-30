@@ -2438,6 +2438,18 @@ transition: transform .25s ease-out;
 .svc:hover .fit {
 transform: perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
 }
+.points a {
+display: block;
+border-radius: 8px;
+}
+.points a b:after {
+content: " →";
+opacity: .55;
+}
+.points a:hover b {
+text-decoration: underline;
+text-underline-offset: 3px;
+}
 .flow {
 padding: 120px 0 130px;
 background: var(--off);
@@ -3022,6 +3034,13 @@ margin-bottom: 2px;
 font-size: 20px;
 color: var(--char);
 }
+.note.retry .btn {
+margin: 12px 0 8px;
+}
+.note.retry small {
+display: block;
+font-size: 12px;
+}
 @media (max-width:900px) {
 .contact {
 padding: 34px 0 70px;
@@ -3512,6 +3531,68 @@ font-size: 17px;
 line-height: 1.75;
 color: var(--mut);
 padding: 0 6px;
+}
+.c-detail {
+margin-top: 14px;
+padding: 30px 32px;
+border-radius: 24px;
+background: #fff;
+border: 1px solid rgba(14,19,24,.08);
+}
+.c-detail:target {
+border-color: var(--em);
+box-shadow: 0 0 0 4px var(--em-soft),var(--soft);
+}
+.c-detail h3 {
+font-size: 22px;
+margin-bottom: 8px;
+}
+.c-detail p {
+color: var(--mut);
+}
+.c-detail .btn {
+margin-top: 18px;
+min-height: 44px;
+padding: 0 20px;
+font-size: 13px;
+}
+.c-detail summary {
+list-style: none;
+cursor: pointer;
+}
+.c-detail summary::-webkit-details-marker {
+display: none;
+}
+.c-detail summary:after {
+content: "+";
+font-size: 18px;
+line-height: 1;
+}
+.c-detail .more[open] summary:after {
+content: "\2212";
+}
+.c-detail .more p {
+margin-top: 14px;
+line-height: 1.75;
+animation: fade .5s var(--e);
+}
+.c-list li:has(a) {
+padding: 0;
+}
+.c-list a {
+display: flex;
+justify-content: space-between;
+gap: 16px;
+padding: 19px 28px;
+border-radius: 24px;
+transition: color .25s;
+}
+.c-list a:after {
+content: "→";
+color: var(--em-ink);
+}
+.c-list a:hover {
+color: var(--em-ink);
 }
 .work {
 padding: 100px 0 40px;
@@ -4006,46 +4087,46 @@ top: auto!important;
   <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">CAPABILITIES</text></svg><h2 class="rise">Everything it takes to <em>build and grow.</em></h2><p class="lead rise" style="--i:1">Seven services, one team, from the first idea to launch and growth.</p></div>
   <div class="stack">
     <article class="svc t-soft"><div><h3><a href="/mobile-app-development/">iOS &amp; Android apps</a></h3><p>Apps your customers and your team use every day, designed, built and published to the App Store and Google Play.</p><ul class="points">
-          <li><b>iPhone &amp; iPad</b><span>Fast, natural apps for Apple devices.</span></li>
-          <li><b>Android &amp; foldables</b><span>Layouts that adapt to every screen.</span></li>
-          <li><b>Customer apps</b><span>Ordering, booking and payments made easy.</span></li>
-          <li><b>Team apps</b><span>Approvals, tasks and field reports on the go.</span></li></ul>
+          <li><a href="/mobile-app-development/#iphone-ipad"><b>iPhone &amp; iPad</b><span>Fast, natural apps for Apple devices.</span></a></li>
+          <li><a href="/mobile-app-development/#android-foldables"><b>Android &amp; foldables</b><span>Layouts that adapt to every screen.</span></a></li>
+          <li><a href="/mobile-app-development/#customer-apps"><b>Customer apps</b><span>Ordering, booking and payments made easy.</span></a></li>
+          <li><a href="/mobile-app-development/#team-apps"><b>Team apps</b><span>Approvals, tasks and field reports on the go.</span></a></li></ul>
           </div><div class="fit" data-w="800" data-h="750" data-art="mobile" role="img" aria-label="Apps on iPhone 18 Pro Max, Galaxy S26 Ultra and iPhone Duo"></div></article>
     <article class="svc t-dark"><div><h3><a href="/pos-desktop-software/">Desktop applications</a></h3><p>Dependable Mac and Windows software that runs your counter, office and store the way you already work.</p><ul class="points">
-          <li><b>Point of sale</b><span>Quick billing, receipts and daily closing.</span></li>
-          <li><b>Stock &amp; accounts</b><span>Items, purchases, ledgers and balances.</span></li>
-          <li><b>Works offline</b><span>Keeps selling without internet, syncs later.</span></li>
-          <li><b>Connected hardware</b><span>Printers, scanners and cash drawers.</span></li></ul>
+          <li><a href="/pos-desktop-software/#point-of-sale"><b>Point of sale</b><span>Quick billing, receipts and daily closing.</span></a></li>
+          <li><a href="/pos-desktop-software/#stock-accounts"><b>Stock &amp; accounts</b><span>Items, purchases, ledgers and balances.</span></a></li>
+          <li><a href="/pos-desktop-software/#works-offline"><b>Works offline</b><span>Keeps selling without internet, syncs later.</span></a></li>
+          <li><a href="/pos-desktop-software/#connected-hardware"><b>Connected hardware</b><span>Printers, scanners and cash drawers.</span></a></li></ul>
           </div><div class="fit" data-w="900" data-h="600" data-art="desktop" role="img" aria-label="Sample desktop software on a Mac and a Windows laptop"></div></article>
     <article class="svc t-em"><div><h3><a href="/website-development/">Websites</a></h3><p>Distinctive, fast websites that explain what you do clearly and give every visitor an easy next step.</p><ul class="points">
-          <li><b>Business websites</b><span>Show your services and win enquiries.</span></li>
-          <li><b>Online stores</b><span>Products, cart, checkout and payments.</span></li>
-          <li><b>Landing pages</b><span>One focused page for a launch or campaign.</span></li>
-          <li><b>Search ready</b><span>Fast, structured pages with SEO basics.</span></li></ul>
+          <li><a href="/website-development/#business-websites"><b>Business websites</b><span>Show your services and win enquiries.</span></a></li>
+          <li><a href="/website-development/#online-stores"><b>Online stores</b><span>Products, cart, checkout and payments.</span></a></li>
+          <li><a href="/website-development/#landing-pages"><b>Landing pages</b><span>One focused page for a launch or campaign.</span></a></li>
+          <li><a href="/website-development/#search-ready"><b>Search ready</b><span>Fast, structured pages with SEO basics.</span></a></li></ul>
           </div><div class="fit" data-w="900" data-h="620" data-art="website" role="img" aria-label="Sample website for a plant shop"></div></article>
     <article class="svc t-white"><div><h3><a href="/saas-web-app-development/">Web apps &amp; SaaS products</a></h3><p>Software in the browser to run your own operations, or a subscription product that you sell to others.</p><ul class="points">
-          <li><b>SaaS products</b><span>Sign-up, plans, billing and an admin panel.</span></li>
-          <li><b>Dashboards</b><span>Live figures you can read at a glance.</span></li>
-          <li><b>Ledgers</b><span>Income, expenses and balances in order.</span></li>
-          <li><b>Management systems</b><span>Orders, stock, staff and customers together.</span></li></ul>
+          <li><a href="/saas-web-app-development/#saas-products"><b>SaaS products</b><span>Sign-up, plans, billing and an admin panel.</span></a></li>
+          <li><a href="/saas-web-app-development/#dashboards"><b>Dashboards</b><span>Live figures you can read at a glance.</span></a></li>
+          <li><a href="/saas-web-app-development/#ledgers"><b>Ledgers</b><span>Income, expenses and balances in order.</span></a></li>
+          <li><a href="/saas-web-app-development/#management-systems"><b>Management systems</b><span>Orders, stock, staff and customers together.</span></a></li></ul>
           </div><div class="fit" data-w="900" data-h="580" data-art="saas" role="img" aria-label="Sample business console with cash flow, ledger and stock"></div></article>
     <article class="svc t-deep"><div><h3><a href="/ai-automation/">AI solutions &amp; automation</a></h3><p>Practical AI that handles repetitive work, reads your documents and frees your team for what matters.</p><ul class="points">
-          <li><b>Workflow automation</b><span>Tasks move to the next step on their own.</span></li>
-          <li><b>Document reading</b><span>Invoices and forms become clean entries.</span></li>
-          <li><b>Smart reports</b><span>Clear summaries delivered on schedule.</span></li>
-          <li><b>AI features</b><span>Smart search and suggestions in your product.</span></li></ul>
+          <li><a href="/ai-automation/#workflow-automation"><b>Workflow automation</b><span>Tasks move to the next step on their own.</span></a></li>
+          <li><a href="/ai-automation/#document-reading"><b>Document reading</b><span>Invoices and forms become clean entries.</span></a></li>
+          <li><a href="/ai-automation/#smart-reports"><b>Smart reports</b><span>Clear summaries delivered on schedule.</span></a></li>
+          <li><a href="/ai-automation/#ai-features"><b>AI features</b><span>Smart search and suggestions in your product.</span></a></li></ul>
           </div><div class="fit" data-w="640" data-h="560" data-art="ai" role="img" aria-label="An automation that reads an invoice and updates records"></div></article>
     <article class="svc t-soft"><div><h3><a href="/branding-design/">Branding &amp; design</a></h3><p>A memorable identity that stays consistent everywhere, from your logo and packaging to every post and video.</p><ul class="points">
-          <li><b>Identity</b><span>Logo, colours and type that fit you.</span></li>
-          <li><b>Graphic design</b><span>Social posts, print and presentations.</span></li>
-          <li><b>Packaging</b><span>Labels and boxes ready for print.</span></li>
-          <li><b>Video editing</b><span>Reels and product videos people watch.</span></li></ul>
+          <li><a href="/branding-design/#identity"><b>Identity</b><span>Logo, colours and type that fit you.</span></a></li>
+          <li><a href="/branding-design/#graphic-design"><b>Graphic design</b><span>Social posts, print and presentations.</span></a></li>
+          <li><a href="/branding-design/#packaging"><b>Packaging</b><span>Labels and boxes ready for print.</span></a></li>
+          <li><a href="/branding-design/#video-editing"><b>Video editing</b><span>Reels and product videos people watch.</span></a></li></ul>
           </div><div class="fit" data-w="640" data-h="480" data-art="brand" role="img" aria-label="A brand board with logo, colours and type"></div></article>
     <article class="svc t-dark"><div><h3><a href="/digital-marketing/">Digital marketing</a></h3><p>Campaigns across search, social and email that bring the right people to you, with reporting you can understand.</p><ul class="points">
-          <li><b>Google Ads</b><span>Be found when people are searching.</span></li>
-          <li><b>Meta Ads</b><span>Reach people on Facebook and Instagram.</span></li>
-          <li><b>Email</b><span>Newsletters and follow-ups that bring them back.</span></li>
-          <li><b>Social media</b><span>A planned calendar, posts and replies.</span></li></ul>
+          <li><a href="/digital-marketing/#google-ads"><b>Google Ads</b><span>Be found when people are searching.</span></a></li>
+          <li><a href="/digital-marketing/#meta-ads"><b>Meta Ads</b><span>Reach people on Facebook and Instagram.</span></a></li>
+          <li><a href="/digital-marketing/#email"><b>Email</b><span>Newsletters and follow-ups that bring them back.</span></a></li>
+          <li><a href="/digital-marketing/#social-media"><b>Social media</b><span>A planned calendar, posts and replies.</span></a></li></ul>
           </div><div class="fit" data-w="900" data-h="580" data-art="marketing" role="img" aria-label="Sample Google search ad, Meta feed ad and email campaign"></div></article>
   </div>
 </section>
@@ -4471,18 +4552,24 @@ top: auto!important;
     $('#form').addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, note = $('.note', f);
       const data = { ...Object.fromEntries(new FormData(f)), subject: 'Project inquiry', access_key: FORM_KEY };
-      send.disabled = true; note.classList.remove('retry'); note.textContent = 'Sending…';
+      send.disabled = true; note.className = 'note'; note.textContent = 'Sending…';
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
-      let reply;  // stays empty when there is no connection, it drops, or nothing comes back in time
+      let reply, status;  // reply stays empty when there is no connection, it drops, it is blocked, or nothing comes back in time
       try {
         const res = await fetch('https://api.web3forms.com/submit', { signal: stop.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        status = res.status;
         reply = await res.json().catch((err) => { if (err instanceof SyntaxError) return {}; throw err; });
       } catch (err) { /* handled below */ }
-      if (!reply) {
-        note.classList.add('retry');
+      if (!reply?.success && !navigator.onLine) {
+        note.className = 'note retry';
         note.innerHTML = '<b>Let’s try that <em>again.</em></b> Your connection seems unsteady. Please try again in a moment.';
-      } else if (!reply.success) {
-        note.innerHTML = 'Not sent. Please try again, or email <a href="mailto:team@solviqx.com"><b>team@solviqx.com</b></a>';
+      } else if (!reply?.success) {
+        const code = reply ? `F3-${status}` : stop.signal.aborted ? 'F2' : 'F1';
+        const letter = [Array.from(data.message || '').slice(0, 1500).join(''), '', `Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone}`].join('\n');
+        note.className = 'note retry';
+        note.innerHTML = '<b>We couldn’t send it <em>from here.</em></b> <a class="btn em">Email us instead <span aria-hidden="true">→</span></a><small></small>';
+        $('a', note).href = `mailto:team@solviqx.com?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(letter)}`;
+        $('small', note).textContent = `Your message is already filled in. Code ${code}`;
       } else {
         const sent = $('.sent', f), name = data.name.trim();
         $('.who', sent).textContent = `Thank you${name ? `, ${name}` : ''}.`;

@@ -274,3 +274,20 @@
 .svc:hover .fit {
   transform: perspective(1300px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
 }
+
+/* each item opens its section on the service page: an arrow says so */
+
+.points a {
+  display: block;
+  border-radius: 8px;
+}
+
+.points a b:after {
+  content: " →";
+  opacity: .55;
+}
+
+.points a:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
