@@ -1,2 +1,2 @@
-<!-- Marks the page as having script, before it is drawn; takes the mark back if the script fails -->
-<script>document.documentElement.classList.add('js');addEventListener('error',function(e){if(e.target===window)document.documentElement.classList.remove('js')},true)</script>
+<!-- Marks the page as having script, before it is drawn; takes the mark back if the script fails, or has not arrived after 5 seconds, so nothing stays hidden -->
+<script>document.documentElement.classList.add('js');addEventListener('error',function(e){if(e.target===window)document.documentElement.classList.remove('js')},true);setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},5000)</script>

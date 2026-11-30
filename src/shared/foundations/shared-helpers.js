@@ -2,6 +2,8 @@
      Small tools and shared names used by the files that follow. Loaded first. */
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // tells the head switch that the script arrived; if it came late, the page gets its movements back
+  window.siteReady = true; document.documentElement.classList.add('js');
 
   const clamp = (v) => Math.min(Math.max(v, 0), 1);
   const header = $('header'), navBox = $('header nav'), links = $$('header nav a'), burger = $('.burger');
