@@ -1,0 +1,6 @@
+// Cloudflare reads this when main is pushed. "404-page" shows 404.html for wrong addresses.
+{
+  "name": "solviqxs-website",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": ".", "not_found_handling": "404-page" }
+}
