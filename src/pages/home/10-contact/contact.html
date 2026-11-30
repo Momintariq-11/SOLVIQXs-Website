@@ -2,15 +2,17 @@
 <section class="contact" id="contact">
   <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">CONTACT</text></svg></div>
   <div class="wrap"><div class="talk">
-    <div><div class="eye">Start a project</div><h2>Have a product<br><em>in mind?</em></h2><p class="lead">Tell us what you want to build or fix. We'll come back with practical next steps, or write to <a href="mailto:team@solviqx.com">team@solviqx.com</a></p></div>
+    <div><h2>Have a product<br><em>in mind?</em></h2><p class="lead">Tell us what you want to build or fix. We'll come back with practical next steps, or write to <a href="mailto:team@solviqx.com">team@solviqx.com</a></p></div>
     <form id="form">
       <label><span>Your name</span><input name="name" placeholder="Your name" autocomplete="name" required></label>
       <label><span>Email</span><input name="email" type="email" placeholder="Email" autocomplete="email" required></label>
       <label><span>Phone</span><input name="phone" type="tel" placeholder="Phone (optional)" autocomplete="tel"></label>
       <label><span>What do you need?</span><textarea name="message" placeholder="What do you need? For example: a website, an app or an AI solution. What should it do, and who will use it?"></textarea></label>
-      <div class="send"><button type="submit" class="btn dark">Start the conversation →</button></div>
+      <div class="send"><button type="submit" class="btn dark">Start the conversation <span class="arrow" aria-hidden="true">→</span></button></div>
       <input type="checkbox" name="botcheck" tabindex="-1" hidden><!-- spam trap: people never tick it -->
       <p class="note" role="status">Your message comes straight to our team.</p>
+      <!-- shown in place of the fields once the message is sent; contact.js adds the name -->
+      <div class="sent" tabindex="-1" hidden><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38"/><path d="M26 43l11 11 21-23"/></svg><h3>Message sent</h3><p class="who"></p><p>We’ll reply to your email within 4 hours.</p></div>
     </form>
   </div></div>
 </section>

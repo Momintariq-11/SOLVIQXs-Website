@@ -7,16 +7,27 @@
     $('#form').addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, note = $('.note', f);
       const data = { ...Object.fromEntries(new FormData(f)), subject: 'Project inquiry', access_key: FORM_KEY };
-      send.disabled = true; note.textContent = 'Sending…';
+      send.disabled = true; note.classList.remove('retry'); note.textContent = 'Sending…';
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+      let reply;  // stays empty when there is no connection, it drops, or nothing comes back in time
       try {
         const res = await fetch('https://api.web3forms.com/submit', { signal: stop.signal, method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
-        if (!(await res.json()).success) throw new Error('not accepted');
-        f.reset();
-        note.textContent = 'Sent. We will reply to you by email.';
-      } catch (err) {
-        // what was typed stays in the form
+        reply = await res.json().catch((err) => { if (err instanceof SyntaxError) return {}; throw err; });
+      } catch (err) { /* handled below */ }
+      // unless it was sent, what was typed stays in the form
+      if (!reply) {
+        note.classList.add('retry');
+        note.innerHTML = '<b>Let’s try that <em>again.</em></b> Your connection seems unsteady. Please try again in a moment.';
+      } else if (!reply.success) {
         note.innerHTML = 'Not sent. Please try again, or email <a href="mailto:team@solviqx.com"><b>team@solviqx.com</b></a>';
+      } else {
+        const sent = $('.sent', f), name = data.name.trim();
+        // the typed name is placed as plain text, never as page code
+        $('.who', sent).textContent = `Thank you${name ? `, ${name}` : ''}.`;
+        f.classList.add('done'); sent.hidden = false;
+        if (!calm) flyToTick(f, sent);
+        setTimeout(() => f.reset(), 1600);  // emptied once the fields are out of sight
+        sent.focus({ preventScroll: true }); sent.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
       }
       clearTimeout(timer); send.disabled = false;
     });

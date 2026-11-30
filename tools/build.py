@@ -35,7 +35,7 @@ STYLES = [
     f'{HOME}/08-founder/founder', f'{HOME}/09-questions/questions', f'{HOME}/10-contact/contact',
     'shared/footer/footer', 'pages/privacy/privacy', 'shared/content-pages/content-pages', f'{HOME}/06-work/work',
     'pages/partnership/partnership', f'{HOME}/07-measures/measures', 'shared/scrolling/menu-link-landings',
-    'shared/reduced-motion/reduced-motion',
+    'shared/silver-headings/silver-headings', 'shared/reduced-motion/reduced-motion',
 ]
 
 # Script files, in order. A pair (condition, files) runs those files only on pages that match.
@@ -46,7 +46,7 @@ SCRIPTS = [
     ("$('.hero')", [
         f'{HOME}/05-capabilities/sample-pictures-phones', f'{HOME}/05-capabilities/sample-pictures-computers',
         f'{HOME}/05-capabilities/sample-pictures-boards', f'{HOME}/02-first-screen/service-plates',
-        f'{HOME}/09-questions/questions', f'{HOME}/10-contact/contact',
+        f'{HOME}/09-questions/questions', f'{HOME}/10-contact/sent-animation', f'{HOME}/10-contact/contact',
         f'{HOME}/used-by-several-sections/word-by-word-text', f'{HOME}/08-founder/founder',
         f'{HOME}/03-what-we-do/what-we-do', f'{HOME}/05-capabilities/capability-cards',
         f'{HOME}/04-approach/approach', f'{HOME}/used-by-several-sections/section-links',

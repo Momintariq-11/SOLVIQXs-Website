@@ -77,3 +77,21 @@
   letter-spacing: .14em;
   text-transform: uppercase;
 }
+
+/* the arrow flies out and slides back in when a button is pointed at, tapped or reached with the keyboard */
+
+.btn span[aria-hidden],
+.what .go span {
+  display: inline-block;
+}
+
+.btn:is(:hover,:focus-visible,:active) span[aria-hidden]:not(.arrow),
+.what .go:is(:hover,:focus-visible,:active) span,
+header .btn:is(:hover,:focus-visible,:active):after {
+  animation: arrow-fly .6s var(--e);
+}
+
+@keyframes arrow-fly {
+  45%{translate:18px -10px;opacity:0}
+  46%{translate:-18px 8px;opacity:0}
+}

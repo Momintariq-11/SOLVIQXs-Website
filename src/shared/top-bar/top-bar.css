@@ -113,6 +113,7 @@ header .btn {
 
 header .btn:after {
   content: "→";
+  display: inline-block;
 }
 
 header .btn:hover,header .btn:focus-visible {

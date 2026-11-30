@@ -1,0 +1,34 @@
+/* silver-headings.css
+   The large headings on dark backgrounds, in the silver of the logo: light at the top, deeper at the foot. */
+
+#statement span:not(.hl),
+.what h2:not(#statement),
+.measured h2,
+.talk h2,
+.fgrid p,
+.say blockquote,
+.t-dark h3,
+.t-deep h3 {
+  background: linear-gradient(180deg,#FFF 18%,#D3D9DD 56%,#9FA8AF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* room for letters that hang below the line, so the silver reaches them */
+
+.measured h2,
+.talk h2,
+.t-dark h3,
+.t-deep h3 {
+  padding-bottom: .1em;
+}
+
+/* the highlighted words stay green */
+
+.measured h2 em,
+.talk h2 em,
+.fgrid p em,
+.say blockquote em {
+  -webkit-text-fill-color: var(--em);
+}

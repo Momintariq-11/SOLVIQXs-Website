@@ -55,6 +55,10 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 - [`section-headings.css`](shared/section-headings/section-headings.css): The large faded word and the heading that opens each section
 - [`big-section-words.js`](shared/section-headings/big-section-words.js): The large faded word above each section, sized to run almost edge to edge
 
+### `shared/silver-headings/`
+
+- [`silver-headings.css`](shared/silver-headings/silver-headings.css): The large headings on dark backgrounds, in the silver of the logo: light at the top, deeper at the foot
+
 ### `shared/top-bar/`
 
 - [`top-bar.html`](shared/top-bar/top-bar.html): TOP BAR, on every page: logo, page names, project button and phone menu button
@@ -117,7 +121,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 
 - [`founder.html`](pages/home/08-founder/founder.html): VISION: the founder's note; class "hl" shows in emerald
 - [`founder.css`](pages/home/08-founder/founder.css): Home page "Vision": the founder's note and signature
-- [`founder.js`](pages/home/08-founder/founder.js): The founder's note darkens word by word while it is scrolled through
+- [`founder.js`](pages/home/08-founder/founder.js): The founder's note darkens word by word on the way down, stays dark on the way up, and replays on the next visit from above
 
 ### `pages/home/09-questions/`
 
@@ -130,6 +134,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 - [`contact.html`](pages/home/10-contact/contact.html): CONTACT: the project form (sending is in src/pages/home/10-contact/contact.js)
 - [`contact.css`](pages/home/10-contact/contact.css): Home page contact card and project form
 - [`contact.js`](pages/home/10-contact/contact.js): The project form: sent in the background and emailed to us through Web3Forms
+- [`sent-animation.js`](pages/home/10-contact/sent-animation.js): When a message is sent: the fields fly into the middle, and the button's arrow flies after them and turns into the tick
 
 ### `pages/home/used-by-several-sections/`
 
