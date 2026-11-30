@@ -130,12 +130,12 @@
       card.classList.add('on');
     }, { threshold: [0, .08] }).observe(card);
     new IntersectionObserver(([e]) => {
-      // half of the numbers, or half a very short screen filled with them
-      if (done || !e.isIntersecting || (e.intersectionRatio < .5 && e.intersectionRect.height < innerHeight * .5)) return;
+      // as soon as the first numbers show, so nobody waits looking at zeros
+      if (done || !e.isIntersecting || e.intersectionRatio < .1) return;
       done = true;
-      let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 1200, 1); show(p); if (p < 1) run = requestAnimationFrame(tick); };
+      let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 400, 1); show(p); if (p < 1) run = requestAnimationFrame(tick); };
       run = requestAnimationFrame(tick);
-    }, { threshold: [0, .1, .2, .3, .4, .5] }).observe(row);
+    }, { threshold: [0, .1] }).observe(row);
     // the view is stretched far upwards, so "not seen" can only mean the card is below the screen, however the visitor got there
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { if (e.boundingClientRect.bottom <= 0) finished(); return; }  // jumped straight past it
@@ -408,7 +408,7 @@
       scrollTo({ top: stack.getBoundingClientRect().top + scrollY + tiles.slice(0, i).reduce((sum, t) => sum + t.offsetHeight + gap, 0) - parseFloat(tiles[i].style.top), behavior });
     };
     tiles.forEach((t, i) => t.addEventListener('focusin', (e) => { try { if (e.target.matches(':focus-visible')) goCraft(i); } catch (err) { goCraft(i); } }));
-    const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services', '#work': '#services' };
+    const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services' };
     const forward = () => { const to = OLD[location.hash]; if (to) { history.replaceState(null, '', to); document.querySelector(to).scrollIntoView(); } };
     addEventListener('hashchange', forward); forward();
     // arriving from another page with #section in the address: land on it once everything has its size,

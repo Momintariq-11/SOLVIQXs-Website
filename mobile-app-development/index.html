@@ -607,7 +607,7 @@ header .btn{min-height:40px}
 @media (hover:none) and (max-width:900px){
 .burger{display:grid;flex:none;margin-left:-4px}
 header nav{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);flex-direction:column;gap:0;padding:10px;border-radius:21px;background:#fff;color:var(--char);box-shadow:var(--soft)}
-header.open nav{display:flex}
+header.open nav{display:flex;max-height:calc(100vh - 96px);overflow-y:auto}
 header nav a{color:var(--char)}
 header nav a.on,header nav a.sel{color:var(--char)}
 header nav a{padding:13px 18px;border-radius:11px;font-size:13px}
@@ -706,7 +706,7 @@ html{scroll-behavior:auto}
 #contact{scroll-margin-top:calc(-60px - var(--mh,12vw)*.8)}
 }
 @media (max-height:900px){
-#workflow{scroll-margin-top:calc(var(--mh,12vw)*-.6)}
+#workflow,#work{scroll-margin-top:calc(var(--mh,12vw)*-.6)}
 }
 @media (max-width:900px) and (max-height:1050px){
 #contact{scroll-margin-top:calc(-48px - var(--mh,12vw)*.8)}
@@ -786,7 +786,7 @@ html{background:var(--char)}
 @media (min-width:600px){.say em{white-space:nowrap}}
 /* == PARTNERSHIP PAGE: the days count up to three months == */
 .count{max-width:880px;margin:0 auto;padding:58px 40px 46px;border-radius:44px;background:var(--char);color:#fff;text-align:center}
-.count .days{display:block;letter-spacing:-.02em;font:300 clamp(88px,13vw,150px)/1 Sora,'Plus Jakarta Sans',system-ui,sans-serif;color:#F8F8F8;font-variant-numeric:tabular-nums}
+.count .days{display:block;font:700 clamp(88px,13vw,150px)/1 Manrope,'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.04em;color:#F8F8F8;font-variant-numeric:tabular-nums}
 .count .days::after{content:'+';font-size:.6em;vertical-align:.12em}
 .count b{display:block;margin-top:10px;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.015em}
 .count p{margin:10px auto 0;max-width:460px;color:rgba(255,255,255,.7);font-size:15px}
@@ -796,10 +796,10 @@ html{background:var(--char)}
 @media (max-width:600px){.count{padding:40px 20px 32px;border-radius:32px}}
 /* == MEASURES: a large card below Work; each of the five facts is a card on it ==
    --in is the one gap used around and between the small cards; their corner = the big corner minus that gap */
-.measured{--out:44px;--in:14px;container-type:inline-size;width:calc(100% - 16px);max-width:1320px;margin:96px auto 84px;padding:84px 0 var(--in);border-radius:var(--out);background:linear-gradient(165deg,#18202A 0%,#0E1318 45%,#0B0F13 100%);box-shadow:0 46px 80px -46px rgba(14,19,24,.65);color:#fff;overflow:hidden}
+.measured{--out:44px;--in:14px;container-type:inline-size;width:calc(100% - 16px);max-width:1320px;margin:96px auto 84px;padding:72px 0 var(--in);border-radius:var(--out);background:linear-gradient(165deg,#18202A 0%,#0E1318 45%,#0B0F13 100%);box-shadow:0 46px 80px -46px rgba(14,19,24,.65);color:#fff;overflow:hidden}
 .measured .mega{fill:rgba(255,255,255,.065)}
 @media (prefers-reduced-motion:no-preference){
-.js .measured{opacity:0;transform:translateY(90px);transition:opacity .5s ease,transform .8s var(--e)}
+.js .measured{opacity:0;transform:translateY(90px);transition:opacity .25s ease,transform .45s var(--e)}
 .js .measured.on{opacity:1;transform:none}
 .js .measured.quiet{transition:none}
 }
@@ -808,19 +808,19 @@ html{background:var(--char)}
 .measured h2 em{color:var(--em);white-space:nowrap}
 .measured .wrap{max-width:none;padding:0}
 .measured .lead{max-width:560px;color:rgba(255,255,255,.62)}
-.tallies{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:var(--in);margin:64px var(--in) 0}
-.tally{grid-column:span 6;display:flex;flex-direction:column;align-items:center;min-height:270px;padding:50px 12px 40px;border-radius:calc(var(--out) - var(--in));border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));color:#fff;text-align:center;transition:background-color .4s,border-color .4s}
-.tally strong{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font:300 clamp(52px,5.4vw,78px)/1.1 Sora,'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;color:#F8F8F8}
+.tallies{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--in);margin:44px var(--in) 0}
+.tally{flex:0 0 calc((100% - 2*var(--in))/3);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:212px;padding:26px 14px;border-radius:calc(var(--out) - var(--in));border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));color:#fff;text-align:center;transition:background-color .4s,border-color .4s}
+.tally strong{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font:700 clamp(50px,5.5vw,74px)/1.1 Manrope,'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.04em;color:#F8F8F8}
 .tally strong i{font-style:normal}
 .tally strong span{font-size:.7em;letter-spacing:0}
-.tally small{margin-left:7px;font-size:clamp(14px,1.35vw,18px);font-weight:300;letter-spacing:0;color:var(--em)}
-.tally b{margin-top:30px;font-size:16px;font-weight:600;letter-spacing:-.005em}
-.tally>span{max-width:200px;margin-top:10px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.6)}
+.tally small{margin-left:7px;font:500 clamp(14px,1.35vw,17px) 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:0;color:var(--em)}
+.tally b{margin-top:16px;font-size:16px;font-weight:600;letter-spacing:-.005em}
+.tally>span{max-width:330px;margin-top:8px;font-size:14px;line-height:1.6;color:rgba(255,255,255,.6)}
 a.tally:hover,a.tally:focus-visible{border-color:var(--em);background-color:rgba(19,201,138,.07)}
-@media (max-width:1080px){.tally{grid-column:span 10;min-height:230px;padding:38px 10px 30px}.tally:nth-child(n+4){grid-column:span 15}}
+@media (max-width:900px){.tally{padding:24px 8px}}
 @media (max-width:900px){.measured{--out:32px;--in:10px;width:calc(100% - 12px)}}
 @media (max-width:760px){.measured{margin:56px auto 48px;padding:46px 0 var(--in)}.tallies{margin-top:32px}}
-@media (max-width:600px){.tally,.tally:nth-child(n+4){grid-column:1/-1;display:grid;grid-template-columns:minmax(112px,38%) minmax(0,1fr);column-gap:12px;align-items:center;min-height:0;padding:26px 14px;text-align:left}.tally strong{grid-row:1/span 2;justify-content:center;font-size:44px}.tally small{margin-left:5px;font-size:13.5px}.tally b{align-self:end;margin:0;font-size:15.5px}.tally>span{align-self:start;max-width:none;margin-top:5px}}
+@media (max-width:600px){.tally{flex-basis:100%;display:grid;grid-template-columns:minmax(112px,38%) minmax(0,1fr);column-gap:12px;align-items:center;min-height:0;padding:26px 14px;text-align:left}.tally strong{grid-row:1/span 2;justify-content:center;font-size:44px}.tally small{margin-left:5px;font-size:13.5px}.tally b{align-self:end;margin:0;font-size:15.5px}.tally>span{align-self:start;max-width:none;margin-top:5px}}
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebPage", "@id": "https://solviqx.com/mobile-app-development/#webpage", "url": "https://solviqx.com/mobile-app-development/", "name": "Mobile App Development in Pakistan: SOLVIQX", "description": "SOLVIQX builds iOS and Android apps for customers and teams in Pakistan and abroad, from design to the app stores.", "inLanguage": "en", "dateModified": "2026-11-28", "isPartOf": {"@type": "WebSite", "name": "SOLVIQX", "url": "https://solviqx.com/"}, "about": {"@type": "Organization", "@id": "https://solviqx.com/#organization", "name": "SOLVIQX", "url": "https://solviqx.com/"}}
@@ -834,6 +834,7 @@ a.tally:hover,a.tally:focus-visible{border-color:var(--em);background-color:rgba
   <nav id="menu" aria-label="Main"><a href="/#about">What we do</a>
         <a href="/#workflow">Approach</a>
         <a href="/#services">Capabilities</a>
+        <a href="/#work">Work</a>
         <a href="/#faqs">FAQ</a>
         <a href="/#contact">Contact</a></nav>
   <a class="btn" href="/#contact">Start a project</a>
@@ -1037,12 +1038,12 @@ a.tally:hover,a.tally:focus-visible{border-color:var(--em);background-color:rgba
       card.classList.add('on');
     }, { threshold: [0, .08] }).observe(card);
     new IntersectionObserver(([e]) => {
-      // half of the numbers, or half a very short screen filled with them
-      if (done || !e.isIntersecting || (e.intersectionRatio < .5 && e.intersectionRect.height < innerHeight * .5)) return;
+      // as soon as the first numbers show, so nobody waits looking at zeros
+      if (done || !e.isIntersecting || e.intersectionRatio < .1) return;
       done = true;
-      let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 1200, 1); show(p); if (p < 1) run = requestAnimationFrame(tick); };
+      let first = 0; const tick = (now) => { first = first || now; const p = Math.min((now - first) / 400, 1); show(p); if (p < 1) run = requestAnimationFrame(tick); };
       run = requestAnimationFrame(tick);
-    }, { threshold: [0, .1, .2, .3, .4, .5] }).observe(row);
+    }, { threshold: [0, .1] }).observe(row);
     // the view is stretched far upwards, so "not seen" can only mean the card is below the screen, however the visitor got there
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting) { if (e.boundingClientRect.bottom <= 0) finished(); return; }  // jumped straight past it
@@ -1315,7 +1316,7 @@ a.tally:hover,a.tally:focus-visible{border-color:var(--em);background-color:rgba
       scrollTo({ top: stack.getBoundingClientRect().top + scrollY + tiles.slice(0, i).reduce((sum, t) => sum + t.offsetHeight + gap, 0) - parseFloat(tiles[i].style.top), behavior });
     };
     tiles.forEach((t, i) => t.addEventListener('focusin', (e) => { try { if (e.target.matches(':focus-visible')) goCraft(i); } catch (err) { goCraft(i); } }));
-    const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services', '#work': '#services' };
+    const OLD = { '#faq': '#faqs', '#process': '#workflow', '#software': '#services' };
     const forward = () => { const to = OLD[location.hash]; if (to) { history.replaceState(null, '', to); document.querySelector(to).scrollIntoView(); } };
     addEventListener('hashchange', forward); forward();
     // arriving from another page with #section in the address: land on it once everything has its size,
