@@ -148,7 +148,7 @@
   color: var(--mut);
 }
 
-.c-q a,.c-by a {
+.c-q a,.c-by a,.c-card p a {
   color: var(--em-ink);
   font-weight: 700;
 }

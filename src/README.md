@@ -106,7 +106,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 ### `pages/home/06-work/`
 
 - [`work.html`](pages/home/06-work/work.html): WORK: a real project. The full story is in pages/work/arab-foods/
-- [`work.css`](pages/home/06-work/work.css): "Work": project cards and the client review, on the home page and the project page
+- [`work.css`](pages/home/06-work/work.css): "Work": project cards and the client review (home and project pages); the two-part cards are also used on "How we work"
 
 ### `pages/home/07-measures/`
 
@@ -150,9 +150,17 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 
 - [`branding-design.html`](pages/branding-design/branding-design.html): SERVICE PAGE: branding and design
 
+### `pages/client-satisfaction/`
+
+- [`client-satisfaction.html`](pages/client-satisfaction/client-satisfaction.html): SATISFACTION GOAL: how we work towards happy clients
+
 ### `pages/digital-marketing/`
 
 - [`digital-marketing.html`](pages/digital-marketing/digital-marketing.html): SERVICE PAGE: digital marketing
+
+### `pages/how-we-work/`
+
+- [`how-we-work.html`](pages/how-we-work/how-we-work.html): HOW WE WORK: the four steps, what we do and what you do
 
 ### `pages/mobile-app-development/`
 
@@ -176,6 +184,10 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 - [`privacy.html`](pages/privacy/privacy.html): PRIVACY POLICY, ownership and terms
 - [`privacy.css`](pages/privacy/privacy.css): Privacy page: contents list and document
 - [`privacy.js`](pages/privacy/privacy.js): Privacy page: the contents list follows what is being read
+
+### `pages/response-time/`
+
+- [`response-time.html`](pages/response-time/response-time.html): RESPONSE TIME: the 4 hour first reply
 
 ### `pages/saas-web-app-development/`
 
