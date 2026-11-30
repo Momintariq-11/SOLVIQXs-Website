@@ -1,0 +1,307 @@
+/* sample-pictures-computers.css
+   Sample pictures: Mac and Windows laptops with their software screens. */
+
+.mac {
+  position: relative;
+  width: 720px;
+  height: 440px;
+  font-size: 10.5px;
+}
+
+.mac .lid {
+  position: absolute;
+  left: 46px;
+  top: 0;
+  width: 628px;
+  height: 416px;
+  border-radius: 22px 22px 6px 6px;
+  background: #0b0e11;
+  border: 2px solid #6a7278;
+  padding: 11px 11px 14px;
+}
+
+.mac .scr,.win .scr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--off);
+  border-radius: 8px;
+}
+
+.notch {
+  position: absolute;
+  z-index: 2;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92px;
+  height: 15px;
+  border-radius: 0 0 10px 10px;
+  background: #0b0e11;
+}
+
+.mac .base,.win .base {
+  position: absolute;
+  left: 0;
+}
+
+.mac .base {
+  bottom: 6px;
+  width: 720px;
+  height: 18px;
+  border-radius: 3px 3px 20px 20px;
+  background: #a7afb4;
+  box-shadow: inset 0 2px 0 #e3e7e9,inset 0 -5px 0 #737b81,0 34px 40px -22px rgba(14,19,24,.6);
+}
+
+.mac .base:after,.win .base:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 116px;
+  height: 7px;
+  border-radius: 0 0 12px 12px;
+  background: #7b8389;
+}
+
+.win {
+  position: relative;
+  width: 560px;
+  height: 356px;
+  font-size: 10.5px;
+}
+
+.win .lid {
+  position: absolute;
+  left: 34px;
+  top: 0;
+  width: 492px;
+  height: 334px;
+  border-radius: 13px 13px 3px 3px;
+  background: #14181c;
+  border: 2px solid #c6cdd0;
+  padding: 9px 9px 12px;
+}
+
+.win .scr {
+  border-radius: 3px;
+}
+
+.win .base {
+  bottom: 4px;
+  width: 560px;
+  height: 18px;
+  border-radius: 2px 2px 9px 9px;
+  background: #d9dee0;
+  box-shadow: inset 0 2px 0 #fff,inset 0 -4px 0 #a4acb1,0 30px 36px -20px rgba(14,19,24,.55);
+}
+
+.menubar {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  height: 22px;
+  padding: 0 12px;
+  background: #fff;
+  font-weight: 600;
+}
+
+.menubar .sp {
+  margin-left: auto;
+}
+
+.pos {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pos-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 104px 1fr 150px;
+  gap: 9px;
+  padding: 9px;
+}
+
+.pos aside {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  background: var(--char);
+  color: rgba(255,255,255,.7);
+}
+
+.pos aside>span:not(.lights) {
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.pos aside .on {
+  background: var(--em);
+  color: var(--char);
+}
+
+.lights {
+  display: flex;
+  gap: 5px;
+  margin: 0 0 8px 4px;
+}
+
+.lights i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.3);
+}
+
+.pos-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  min-height: 0;
+}
+
+.pos-grid>div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: 8px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pos-grid svg {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: var(--em-soft);
+}
+
+.pos-grid small {
+  color: #7A858C;
+}
+
+.pos-cart {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pos-cart .total {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px solid #E5E9EB;
+  font-size: 12px;
+}
+
+.pos-cart em {
+  font-style: normal;
+  font-weight: 800;
+  text-align: center;
+  padding: 9px;
+  border-radius: 9px;
+  background: var(--em);
+}
+
+.wapp {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+}
+
+.wbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 11px;
+  background: var(--char);
+  color: #fff;
+}
+
+.wbar span {
+  letter-spacing: .5em;
+}
+
+.wtabs {
+  display: flex;
+  gap: 4px;
+  padding: 7px 9px;
+  background: #EEF1F2;
+  font-weight: 700;
+}
+
+.wtabs span {
+  padding: 4px 11px;
+  border-radius: 5px;
+}
+
+.wtabs .on {
+  background: var(--em);
+}
+
+.wtable {
+  flex: 1;
+  padding: 4px 11px;
+}
+
+.wtable>div {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr .8fr .8fr;
+  padding: 5.5px 0;
+  border-bottom: 1px solid #EDF0F2;
+}
+
+.wtable .th {
+  font-weight: 800;
+  color: #7A858C;
+}
+
+.wstat {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 11px;
+  color: #7A858C;
+  font-size: 9.5px;
+}
+
+.task {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  height: 29px;
+  background: #E4E9EB;
+}
+
+.task i {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: var(--char);
+}
+
+.task i:nth-child(2),.task i:nth-child(4) {
+  background: var(--em);
+}
+
+.task span {
+  position: absolute;
+  right: 10px;
+  font-weight: 600;
+}

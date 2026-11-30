@@ -1,0 +1,116 @@
+/* founder.css
+   Home page "Vision": the founder's note and signature. */
+
+.founder {
+  background: #fff;
+  padding: 70px 0 100px;
+  text-align: center;
+}
+
+.founder blockquote {
+  text-wrap: balance;
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: calc(var(--mh,12vw)*-.34) auto 0;
+  font-size: clamp(20px,2.2vw,31px);
+  line-height: 1.65;
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+/* quotation marks around the note */
+
+.founder blockquote:before,.founder blockquote:after {
+  font-family: 'Instrument Serif',serif;
+  font-weight: 400;
+  font-size: 2em;
+  line-height: 0;
+  vertical-align: -.28em;
+  color: var(--em);
+}
+
+.founder blockquote:before {
+  content: "\201C";
+  margin-right: .08em;
+}
+
+.founder blockquote:after {
+  content: "\201D";
+  margin-left: .08em;
+}
+
+.founder .w {
+  opacity: .13;
+  transition: opacity .25s,color .35s;
+}
+
+.founder .w.lit {
+  opacity: 1;
+}
+
+.founder .w.hl.lit {
+  color: var(--em-ink);
+}
+
+.sign {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sign a {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--char);
+  color: #fff;
+  font-weight: 800;
+  font-size: 34px;
+  box-shadow: var(--soft);
+  transition: transform .35s var(--e);
+}
+
+.sign a:hover {
+  transform: scale(1.07);
+}
+
+.sign b {
+  margin-top: 18px;
+  font-size: 18px;
+}
+
+.sign span {
+  font-size: 14px;
+  color: var(--mut);
+}
+
+.sign .role {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin-top: 8px;
+  font: 600 15px Orbitron,sans-serif;
+  letter-spacing: .05em;
+}
+
+.sign .role svg {
+  width: auto;
+  height: .86em;
+  aspect-ratio: 800/119;
+  --wm-x: currentColor;
+}
+
+/* tablets and phones */
+@media (max-width:900px) {
+  .founder {
+    padding: 60px 0 90px;
+  }
+  .founder blockquote {
+    margin-top: calc(var(--mh,12vw)*-.04);
+  }
+}

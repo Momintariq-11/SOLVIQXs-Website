@@ -1,6 +1,8 @@
-// Cloudflare reads this when main is pushed. "404-page" shows 404.html for wrong addresses.
+// How Cloudflare publishes the site when the main branch is pushed.
+// Only the public/ folder goes online, exactly as it is (it is built by tools/build.py).
+// "404-page" shows public/404.html for addresses that do not exist.
 {
   "name": "solviqxs-website",
   "compatibility_date": "2026-09-01",
-  "assets": { "directory": ".", "not_found_handling": "404-page" }
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
 }

@@ -1,0 +1,3 @@
+# files in this folder that Cloudflare must not publish
+.assetsignore
+.DS_Store

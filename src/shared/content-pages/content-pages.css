@@ -1,0 +1,183 @@
+/* content-pages.css
+   Service, city, services, about and not-found pages: lists, cards and questions. */
+
+.p-top h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 940px;
+  margin: calc(var(--mh,12vw)*-.28) auto 18px;
+  font-size: clamp(32px,4.2vw,56px);
+}
+
+.p-top .cta {
+  padding: 0 18px;
+}
+
+.p-top h1 em {
+  color: var(--em-ink);
+}
+
+.c-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.c-list li,.c-facts,.c-say {
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(14,19,24,.08);
+}
+
+.c-list li {
+  padding: 19px 28px;
+  font-weight: 600;
+}
+
+.c-facts {
+  padding: 6px 28px;
+}
+
+.c-facts div {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 6px 18px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(14,19,24,.08);
+}
+
+.c-facts div:first-child {
+  border-top: 0;
+}
+
+.c-facts dt {
+  font-weight: 700;
+}
+
+.c-facts dd {
+  color: var(--mut);
+}
+
+.c-facts a {
+  color: var(--em-ink);
+  font-weight: 700;
+}
+
+.c-say {
+  padding: 34px 30px;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.crumbs {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.crumbs a:hover {
+  color: var(--em-ink);
+}
+
+.c-block {
+  padding: 0 0 100px;
+}
+
+.c-block h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.c-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.c-card {
+  display: block;
+  padding: 30px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(14,19,24,.08);
+  box-shadow: var(--soft);
+  transition: opacity .7s ease,transform .9s var(--e),translate .3s var(--e);
+  flex: 0 1 262px;
+}
+
+.p-top:only-child {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.c-card:hover {
+  translate: 0 -6px;
+}
+
+.c-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.c-card p {
+  font-size: 14.5px;
+  color: var(--mut);
+}
+
+.c-faq {
+  max-width: 860px;
+}
+
+.c-q {
+  margin-bottom: 12px;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid rgba(14,19,24,.08);
+}
+
+.c-q summary {
+  padding: 21px 28px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.c-q p {
+  padding: 0 28px 24px;
+  color: var(--mut);
+}
+
+.c-q a,.c-by a {
+  color: var(--em-ink);
+  font-weight: 700;
+}
+
+.c-by {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--mut);
+}
+
+/* phones */
+@media (max-width:600px) {
+  .c-card {
+    flex-basis: 100%;
+  }
+  .c-facts div {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* plain paragraphs on the work pages */
+
+.c-text {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--mut);
+  padding: 0 6px;
+}

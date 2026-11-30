@@ -1,0 +1,2 @@
+<!-- Marks the page as having script, before it is drawn; takes the mark back if the script fails -->
+<script>document.documentElement.classList.add('js');addEventListener('error',function(e){if(e.target===window)document.documentElement.classList.remove('js')},true)</script>

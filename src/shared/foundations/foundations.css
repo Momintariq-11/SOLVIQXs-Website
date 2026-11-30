@@ -1,0 +1,138 @@
+/* foundations.css
+   Colours, basic page rules and the shared text styles. Change brand colours at the top. */
+
+:root {
+  --char: #0E1318;
+  --em: #13C98A;
+  --em-ink: #087A55;
+  --em-soft: #E5F8F0;
+  --em-mid: #BDEEDA;
+  --off: #F8F8F8;
+  --silver: #E4E8E9;
+  --mut: #56616A;
+  --e: cubic-bezier(.2,.75,.2,1);
+  --soft: 0 1px 2px rgba(14,19,24,.05),0 14px 28px -14px rgba(14,19,24,.18),0 44px 84px -34px rgba(14,19,24,.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+  scrollbar-width: none;
+  /* whatever shows outside the page is dark from the start */
+  background: var(--char);
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: var(--off);
+  color: var(--char);
+  font: 400 16px/1.65 'Plus Jakarta Sans',system-ui,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,input,textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--em);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  display: flow-root;
+  background: var(--off);
+  border-radius: 0 0 52px 52px;
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+h1,h2,h3 {
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(38px,min(6.2vw,8.8vh),82px);
+}
+
+h2 {
+  font-size: clamp(32px,4.2vw,56px);
+}
+
+h1 em,h2 em {
+  font-family: 'Instrument Serif',serif;
+  font-weight: 400;
+  letter-spacing: -.01em;
+  color: var(--em-ink);
+}
+
+.eye {
+  font: 600 11px Orbitron,sans-serif;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--em-ink);
+}
+
+.lead {
+  font-size: clamp(16px,1.35vw,19px);
+  color: var(--mut);
+}
+
+section {
+  position: relative;
+}
+
+/* tablets and phones */
+@media (max-width:900px) {
+  .wrap {
+    padding: 0 18px;
+  }
+  main {
+    border-radius: 0 0 38px 38px;
+  }
+}
+
+/* phones do not pull past the end of the page */
+
+
+@media (pointer:coarse) {
+  html.end {
+    overscroll-behavior-y: none;
+  }
+}

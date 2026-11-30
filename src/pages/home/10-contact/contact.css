@@ -1,0 +1,145 @@
+/* contact.css
+   Home page contact card and project form. */
+
+.contact {
+  padding: 56px 0 110px;
+}
+
+.contact>.wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--mh,12vw)*-.2);
+}
+
+.talk {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 40px;
+  align-items: center;
+  padding: 12px 12px 12px 56px;
+  border-radius: 44px;
+  background: var(--char);
+  color: #fff;
+  box-shadow: var(--soft);
+}
+
+.talk h2 {
+  margin: 16px 0 18px;
+}
+
+.talk h2 em,.talk .eye {
+  color: var(--em);
+}
+
+.talk .lead {
+  color: rgba(255,255,255,.72);
+}
+
+.talk .lead a {
+  font-weight: 700;
+  color: #fff;
+}
+
+form {
+  display: grid;
+  align-content: center;
+  align-self: stretch;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 32px;
+  background: #fff;
+  color: var(--char);
+  box-shadow: 0 30px 60px -34px rgba(0,0,0,.6);
+}
+
+.send .btn {
+  width: 100%;
+  min-height: 56px;
+}
+
+form label span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+form input,form textarea {
+  width: 100%;
+  border: 1px solid transparent;
+  background: #F2F4F5;
+  border-radius: 14px;
+  padding: 15px 20px;
+  outline: none;
+  transition: border-color .25s,background .25s;
+}
+
+form input:focus,form textarea:focus {
+  border-color: var(--em);
+  background: #fff;
+}
+
+form textarea {
+  min-height: 170px;
+  resize: vertical;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--mut);
+  text-align: center;
+}
+
+/* tablets and phones */
+@media (max-width:900px) {
+  .contact {
+    padding: 34px 0 70px;
+  }
+  .talk {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 26px 10px 10px;
+    border-radius: 32px;
+  }
+  .talk>:not(form) {
+    padding-inline: 8px;
+  }
+  form {
+    padding: 10px;
+    border-radius: 22px;
+  }
+  form input,form textarea {
+    border-radius: 12px;
+  }
+}
+
+@media (max-height:900px) and (min-width:901px) {
+  .talk {
+    padding: 12px 12px 12px 40px;
+  }
+  form {
+    gap: 8px;
+    padding: 18px;
+  }
+  form input,form textarea {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  form textarea {
+    min-height: 80px;
+  }
+  .send .btn {
+    min-height: 46px;
+  }
+}
+
+/* small phones: the form button keeps its words inside the card */
+
+@media (max-width:380px) {
+  .send .btn {
+    padding: 0 12px;
+    font-size: 11px;
+    letter-spacing: .06em;
+  }
+}

@@ -1,0 +1,28 @@
+/* reduced-motion.css
+   For visitors who turn motion off: everything shows at once and stays still. */
+
+/* visitors who turn motion off */
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,*:before,*:after {
+    animation: none!important;
+    transition: none!important;
+  }
+  .js .rise {
+    opacity: 1;
+    transform: none;
+  }
+  .what h2 span {
+    opacity: 1;
+    translate: none;
+  }
+  .founder .w {
+    opacity: 1;
+  }
+  .svc {
+    position: relative;
+    top: auto!important;
+  }
+}

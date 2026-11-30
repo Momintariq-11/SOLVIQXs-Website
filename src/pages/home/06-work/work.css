@@ -1,0 +1,119 @@
+/* work.css
+   "Work": project cards and the client review, on the home page and the project page. */
+
+.work {
+  padding: 100px 0 40px;
+}
+
+.work .c-grid {
+  margin-top: 56px;
+}
+
+.say {
+  max-width: 880px;
+  margin: 40px auto 0;
+  padding: 52px 44px;
+  border-radius: 44px;
+  background: var(--char);
+  color: #fff;
+  text-align: center;
+}
+
+.say blockquote {
+  font-size: clamp(20px,2.3vw,30px);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.say em {
+  font-family: 'Instrument Serif',serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.28em;
+  letter-spacing: 0;
+  color: var(--em);
+}
+
+.say figcaption {
+  margin-top: 26px;
+  font-size: 14px;
+  color: rgba(255,255,255,.65);
+}
+
+.say figcaption b {
+  display: block;
+  font-size: 16px;
+  color: #fff;
+}
+
+.work .more {
+  margin-top: 34px;
+  text-align: center;
+}
+
+/* tablets and phones */
+@media (max-width:900px) {
+  .work {
+    padding: 70px 0 20px;
+  }
+  .work .c-grid {
+    margin-top: 36px;
+  }
+  .say {
+    padding: 34px 22px;
+    border-radius: 32px;
+  }
+}
+
+/* problem first, then what we did, inside each work card */
+
+.work .c-card .lab {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 9.5px Orbitron,sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #7C868D;
+}
+
+.work .c-card h3 {
+  margin-bottom: 16px;
+}
+
+.work .c-card .fix {
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(14,19,24,.1);
+  color: var(--char);
+  font-weight: 600;
+}
+
+.work .c-card .fix .lab {
+  color: var(--em-ink);
+}
+
+.c-grid.four {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+
+@media (max-width:1150px) {
+  .c-grid.four {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* phones */
+@media (max-width:600px) {
+  .c-grid.four {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width:600px) {
+  .say em {
+    white-space: nowrap;
+  }
+}

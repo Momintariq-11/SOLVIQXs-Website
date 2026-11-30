@@ -1,36 +1,62 @@
 # solviqx.com
 
-Static site, no build step. Pushing to `main` publishes it through Cloudflare.
+A static website. You edit the files in `src/`, run one command, and the finished pages appear in `public/`.
+Saving to the `main` branch on GitHub publishes `public/` through Cloudflare.
 
-| File | What it is |
+```bash
+python3 tools/build.py
+```
+
+## Folders
+
+| Folder or file | What it is |
 |---|---|
-| `index.html` | Home page |
-| `privacy.html` | Privacy Policy, ownership and terms |
-| `services/`, `_redirects` | All services on one page; other addresses that lead there |
-| `about/` | About SOLVIQX: company facts and founder |
-| `mobile-app-development/`, `pos-desktop-software/`, `website-development/`, `saas-web-app-development/`, `ai-automation/`, `branding-design/`, `digital-marketing/` | One page per service |
-| `software-house-pakistan/`, `software-house-faisalabad/` | Search landing pages |
-| `llms.txt`, `sitemap.xml` | Company facts for AI tools; page list for search engines (add new pages to both) |
-| `404.html` | Page not found |
-| `styles.css`, `script.js` | Look and behaviour, shared by every page |
-| `assets/wordmark.svg` | The logo in the top bar and footer |
-| `assets/`, `email/` | Icons and share image; images used by email signatures (keep) |
+| `src/pages/<page>/` | One folder per web address, with that page's files |
+| `src/pages/home/` | The home page, one numbered folder per section, in the order they appear |
+| `src/shared/` | Things many pages use: top bar, footer, buttons, headings, scrolling |
+| `public/` | What goes online. Pages here are **built**: do not edit them |
+| `tools/build.py` | Puts the pages together. It also sets the order of the style and script files |
+| `wrangler.jsonc` | Tells Cloudflare to publish `public/` |
 
-The header and footer are repeated in each HTML file: change them in all of them. After editing `styles.css` or `script.js`, change the `?v=` number where the pages load them.
+Every folder and file is described in [src/README.md](src/README.md).
 
-Run locally: `python3 -m http.server 8000`, then open http://localhost:8000.
+## Where to change things
 
-The contact form is delivered by email through Web3Forms (free plan). Its key is `FORM_KEY` in `script.js`.
+| To change | Open this folder |
+|---|---|
+| Top bar, footer | `src/shared/top-bar/`, `src/shared/footer/` |
+| A home page section | `src/pages/home/`, then the section's folder (for example `07-measures/`) |
+| Pictures on the capability cards | `src/pages/home/05-capabilities/` |
+| Another page | `src/pages/<page>/` |
+| Questions on the home page | `src/pages/home/09-questions/` **and** the search data in `src/pages/home/home.html` |
+| Colours | the top of `src/shared/foundations/foundations.css` |
+| Logo | `public/assets/wordmark.svg` and `wordmark-colour.svg` |
 
-The home page opens with a short welcome (once per visit): markup in `index.html`, animation in `script.js`, look in `styles.css`.
+## How screen sizes work
 
-## Changing text
+Each style file holds its own rules for tablets, phones, short and sideways screens, below its main rules.
 
-- Headlines, cards, steps, founder note: `index.html` (each part is labelled).
-- Questions: `index.html`, part 6 and the search data at the top.
-- Front page plates, form key: `script.js`, search for `EDIT:`.
-- Colours: the top of `styles.css`.
+## Adding a page
 
-## After editing styles.css, script.js or the logo
+1. Make `src/pages/<address>/<address>.html`, starting from a similar page, and change its text and search details.
+   It is published at `solviqx.com/<address>/`.
+2. If it needs its own look or behaviour, add `<address>.css` or `.js` beside it and list it in `tools/build.py`.
+3. Add the address to `public/sitemap.xml` and `public/llms.txt`.
+4. Link to it from another page.
+5. Run the build command.
 
-Run `python3 tools/inline.py`. It copies them into every page, so a page still looks right if a phone fails to fetch other files.
+## Other published files
+
+`public/assets/` (icons, share image, logo), `public/email/` (pictures used by email signatures: keep them),
+`public/_redirects` (old addresses), `public/robots.txt`, and the long-named `.txt` file (search engine notification key).
+
+## Preview on your computer
+
+```bash
+python3 -m http.server 8000 --directory public
+```
+
+Then open http://localhost:8000.
+
+The contact form is delivered by email through Web3Forms (free plan). Its key is `FORM_KEY` in
+`src/pages/home/10-contact/contact.js`.

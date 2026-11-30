@@ -1,0 +1,21 @@
+/* reveal-on-scroll.css
+   Pieces fading and rising in as they reach the screen (script: reveal-on-scroll.js). */
+
+.js .rise {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .35s ease calc(var(--i,0)*40ms),transform .45s var(--e) calc(var(--i,0)*40ms);
+}
+
+.js .rise.above {
+  transform: translateY(-18px);
+}
+
+.js .rise.in {
+  opacity: 1;
+  transform: none;
+}
+
+.js .hero .rise:not(.above) {
+  opacity: 1;
+}
