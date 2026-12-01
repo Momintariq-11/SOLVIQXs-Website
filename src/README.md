@@ -29,7 +29,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 
 - [`head-fonts.html`](shared/head/head-fonts.html): LETTERING from Google Fonts, loaded on the side so the page shows without waiting for it
 - [`head-icons.html`](shared/head/head-icons.html): ICONS for browser tabs and phone home screens (the home page lists more sizes in its own file)
-- [`head-script-switch.html`](shared/head/head-script-switch.html): Marks the page as having script, before it is drawn; takes the mark back if the script fails, or has not arrived after 5 seconds, so nothing stays hidden
+- [`head-script-switch.html`](shared/head/head-script-switch.html): Tells browsers not to darken or recolour the site (its dark parts are designed). Marks the page as having script, before it is drawn; takes the mark back if the script fails, or has not arrived after 5 seconds, so nothing stays hidden
 
 ### `shared/number-counting/`
 

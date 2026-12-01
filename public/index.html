@@ -42,10 +42,12 @@
 <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&family=Manrope:wght@700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&family=Manrope:wght@700&display=swap"></noscript>
 <!-- look and behaviour: put here by tools/build.py, which lists every style and script file -->
-<!-- Marks the page as having script, before it is drawn; takes the mark back if the script fails, or has not arrived after 5 seconds, so nothing stays hidden -->
+<!-- Tells browsers not to darken or recolour the site (its dark parts are designed). Marks the page as having script, before it is drawn; takes the mark back if the script fails, or has not arrived after 5 seconds, so nothing stays hidden -->
+<meta name="color-scheme" content="only light">
 <script>document.documentElement.classList.add('js');addEventListener('error',function(e){if(e.target===window)document.documentElement.classList.remove('js')},true);setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove('js')},5000)</script>
 <style id="site-css">
 :root {
+color-scheme: only light;
 --char: #0E1318;
 --em: #13C98A;
 --em-ink: #087A55;

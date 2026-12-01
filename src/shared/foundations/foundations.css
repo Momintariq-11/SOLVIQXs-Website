@@ -2,6 +2,7 @@
    Colours, basic page rules and the shared text styles. Change brand colours at the top. */
 
 :root {
+  color-scheme: only light;
   --char: #0E1318;
   --em: #13C98A;
   --em-ink: #087A55;
