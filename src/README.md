@@ -42,7 +42,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 ### `shared/pull-to-reload/`
 
 - [`pull-to-reload.css`](shared/pull-to-reload/pull-to-reload.css): The SX mark that comes down from the top edge while a touch screen is pulled down (script: pull-to-reload.js)
-- [`pull-to-reload.js`](shared/pull-to-reload/pull-to-reload.js): Touch screens: pulling the page down at the very top brings out the SX mark. Letting go far enough reloads the page; letting go early, or having no connection, sends the mark back up
+- [`pull-to-reload.js`](shared/pull-to-reload/pull-to-reload.js): Touch screens: pulling the page down at the very top brings out the SX mark. Letting go far enough reloads the page; letting go early, or having no connection, sends the mark back up. The mark takes the top bar's place while it is out
 
 ### `shared/reduced-motion/`
 

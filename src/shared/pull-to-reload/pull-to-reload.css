@@ -4,7 +4,7 @@
 .pull {
   position: fixed;
   z-index: 90;
-  top: calc(env(safe-area-inset-top) + 10px);
+  top: calc(env(safe-area-inset-top) + 17px);
   left: 0;
   right: 0;
   display: flex;
@@ -21,7 +21,7 @@
   background: var(--char);
   box-shadow: 0 14px 28px -12px rgba(14,19,24,.7),inset 0 0 0 1px rgba(255,255,255,.14);
   opacity: 0;
-  transform: translateY(-66px) scale(.55);
+  transform: translateY(-84px) scale(.55);
 }
 
 .pull svg {
@@ -45,4 +45,11 @@
 @keyframes pull-no {
   20%,60%{translate:-6px 0}
   40%,80%{translate:6px 0}
+}
+
+/* touch screens: the page itself neither bounces nor starts the browser's own reload at the top; the mark does that job */
+@media (pointer:coarse) {
+  html {
+    overscroll-behavior-y: none;
+  }
 }
