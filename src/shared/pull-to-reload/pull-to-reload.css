@@ -1,0 +1,48 @@
+/* pull-to-reload.css
+   The SX mark that comes down from the top edge while a touch screen is pulled down (script: pull-to-reload.js). */
+
+.pull {
+  position: fixed;
+  z-index: 90;
+  top: calc(env(safe-area-inset-top) + 10px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pull > div {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--char);
+  box-shadow: 0 14px 28px -12px rgba(14,19,24,.7),inset 0 0 0 1px rgba(255,255,255,.14);
+  opacity: 0;
+  transform: translateY(-66px) scale(.55);
+}
+
+.pull svg {
+  width: 28px;
+  height: auto;
+}
+
+/* while the page loads the mark breathes; with no connection it shakes its head */
+.pull.loading svg {
+  animation: pull-breathe .9s ease-in-out infinite;
+}
+
+.pull.denied svg {
+  animation: pull-no .5s;
+}
+
+@keyframes pull-breathe {
+  50%{opacity:.45;scale:.86}
+}
+
+@keyframes pull-no {
+  20%,60%{translate:-6px 0}
+  40%,80%{translate:6px 0}
+}

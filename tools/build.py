@@ -27,7 +27,7 @@ HOME = 'pages/home'
 # Style files, in order. Order matters: when two rules are equally specific, the later file wins.
 STYLES = [
     'shared/foundations/foundations', 'shared/buttons/buttons', f'{HOME}/01-welcome-screen/welcome-screen',
-    'shared/scrolling/reveal-on-scroll', 'shared/top-bar/top-bar', 'shared/section-headings/section-headings',
+    'shared/scrolling/reveal-on-scroll', 'shared/top-bar/top-bar', 'shared/pull-to-reload/pull-to-reload', 'shared/section-headings/section-headings',
     f'{HOME}/02-first-screen/first-screen',
     f'{HOME}/05-capabilities/sample-pictures-phones', f'{HOME}/05-capabilities/sample-pictures-computers',
     f'{HOME}/05-capabilities/sample-pictures-boards',
@@ -41,7 +41,7 @@ STYLES = [
 # Script files, in order. A pair (condition, files) runs those files only on pages that match.
 SCRIPTS = [
     'shared/foundations/shared-helpers', f'{HOME}/01-welcome-screen/welcome-screen',
-    'shared/section-headings/big-section-words', 'shared/top-bar/menu-highlight', 'shared/scrolling/smooth-wheel-scroll',
+    'shared/section-headings/big-section-words', 'shared/top-bar/menu-highlight', 'shared/scrolling/smooth-wheel-scroll', 'shared/pull-to-reload/pull-to-reload',
     'shared/scrolling/reveal-on-scroll', 'shared/number-counting/counting-numbers', 'shared/footer/footer-name',
     ("$('.hero')", [
         f'{HOME}/05-capabilities/sample-pictures-phones', f'{HOME}/05-capabilities/sample-pictures-computers',
@@ -52,7 +52,7 @@ SCRIPTS = [
         f'{HOME}/04-approach/approach', f'{HOME}/used-by-several-sections/section-links',
     ]),
     ("$('.p-doc')", ['pages/privacy/privacy']),
-    'shared/page-wiring/page-wiring',
+    'shared/page-wiring/page-wiring', 'shared/scrolling/remember-place',
 ]
 
 # Pages whose web address is not simply their folder name
