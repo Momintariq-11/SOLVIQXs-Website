@@ -15,8 +15,8 @@
 <!-- LETTERING from Google Fonts, loaded on the side so the page shows without waiting for it -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- lettering loads on the side, so the page shows without waiting for it -->
-<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&display=swap"></noscript>
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif&family=Orbitron:wght@600;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif&family=Orbitron:wght@600;800&display=swap"></noscript>
 <!-- look and behaviour: put here by tools/build.py, which lists every style and script file -->
 <!-- Tells browsers not to darken or recolour the site (its dark parts are designed). Marks the page as having script, before it is drawn; takes the mark back if the script fails, or has not arrived after 5 seconds, so nothing stays hidden -->
 <meta name="color-scheme" content="only light">
@@ -112,6 +112,10 @@ font: 600 11px Orbitron,sans-serif;
 letter-spacing: .3em;
 text-transform: uppercase;
 color: var(--em-ink);
+}
+em,
+i {
+font-style: normal;
 }
 .lead {
 font-size: clamp(16px,1.35vw,19px);
@@ -1643,7 +1647,6 @@ font-weight: 600;
 }
 .site .nav b {
 font: 400 25px 'Instrument Serif',serif;
-font-style: italic;
 }
 .site .nav div {
 display: flex;
@@ -2181,7 +2184,6 @@ line-height: 1.5;
 }
 #statement .hl,#statement .soft {
 font-family: 'Instrument Serif',serif;
-font-style: italic;
 font-weight: 400;
 font-size: 1.38em;
 letter-spacing: 0;
@@ -3639,7 +3641,6 @@ text-wrap: balance;
 }
 .say em {
 font-family: 'Instrument Serif',serif;
-font-style: italic;
 font-weight: 400;
 font-size: 1.28em;
 letter-spacing: 0;
@@ -3708,6 +3709,13 @@ grid-template-columns: repeat(2,minmax(0,1fr));
 @media (max-width:600px) {
 .c-grid.four {
 grid-template-columns: 1fr;
+}
+.say blockquote {
+font-size: 16px;
+line-height: 1.55;
+}
+.say em {
+font-size: 1.1em;
 }
 }
 @media (min-width:600px) {

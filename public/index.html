@@ -39,8 +39,8 @@
 <!-- LETTERING from Google Fonts, loaded on the side so the page shows without waiting for it -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- lettering loads on the side, so the page shows without waiting for it -->
-<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&family=Manrope:wght@700&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Orbitron:wght@600;800&family=Manrope:wght@700&display=swap"></noscript>
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif&family=Orbitron:wght@600;800&family=Manrope:wght@700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif&family=Orbitron:wght@600;800&family=Manrope:wght@700&display=swap"></noscript>
 <!-- look and behaviour: put here by tools/build.py, which lists every style and script file -->
 <!-- Tells browsers not to darken or recolour the site (its dark parts are designed). Marks the page as having script, before it is drawn; takes the mark back if the script fails, or has not arrived after 5 seconds, so nothing stays hidden -->
 <meta name="color-scheme" content="only light">
@@ -136,6 +136,10 @@ font: 600 11px Orbitron,sans-serif;
 letter-spacing: .3em;
 text-transform: uppercase;
 color: var(--em-ink);
+}
+em,
+i {
+font-style: normal;
 }
 .lead {
 font-size: clamp(16px,1.35vw,19px);
@@ -1667,7 +1671,6 @@ font-weight: 600;
 }
 .site .nav b {
 font: 400 25px 'Instrument Serif',serif;
-font-style: italic;
 }
 .site .nav div {
 display: flex;
@@ -2205,7 +2208,6 @@ line-height: 1.5;
 }
 #statement .hl,#statement .soft {
 font-family: 'Instrument Serif',serif;
-font-style: italic;
 font-weight: 400;
 font-size: 1.38em;
 letter-spacing: 0;
@@ -3663,7 +3665,6 @@ text-wrap: balance;
 }
 .say em {
 font-family: 'Instrument Serif',serif;
-font-style: italic;
 font-weight: 400;
 font-size: 1.28em;
 letter-spacing: 0;
@@ -3732,6 +3733,13 @@ grid-template-columns: repeat(2,minmax(0,1fr));
 @media (max-width:600px) {
 .c-grid.four {
 grid-template-columns: 1fr;
+}
+.say blockquote {
+font-size: 16px;
+line-height: 1.55;
+}
+.say em {
+font-size: 1.1em;
 }
 }
 @media (min-width:600px) {
@@ -4103,7 +4111,7 @@ top: auto!important;
     <div class="a3" aria-hidden="true"><div class="half"></div><div class="wheel" id="fan"></div></div>
 </section>
 
-<!-- WHAT WE DO: one statement; class "soft" is the italic first line, class "hl" the emerald italic last line. Look: src/pages/home/03-what-we-do/what-we-do.css -->
+<!-- WHAT WE DO: one statement; class "soft" is the serif first line, class "hl" the emerald serif last line. Look: src/pages/home/03-what-we-do/what-we-do.css -->
 <section class="what" id="about">
   <svg viewBox="0 0 398 241" width="160" height="97" aria-hidden="true"><path d="M122.3 10H270.7L270.3 11.7L221.3 57.7H139L122.7 73.3L204.7 157.7L154.7 205L127.3 230.7L11.7 230.3L23.3 218L59 185H111.7L139.7 158.3L55 74.7V73Z"/><path d="M308.3 10H385.7V11.3L308 83L269.3 118.7L234 80.7ZM142.7 74H211L358 228.7L359 229.3L358 230.7H293.3L143 75.7Z"/></svg>
   <div class="wrap">

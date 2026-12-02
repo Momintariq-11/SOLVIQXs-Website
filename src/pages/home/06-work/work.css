@@ -29,7 +29,6 @@
 
 .say em {
   font-family: 'Instrument Serif',serif;
-  font-style: italic;
   font-weight: 400;
   font-size: 1.28em;
   letter-spacing: 0;
@@ -113,6 +112,16 @@
 @media (max-width:600px) {
   .c-grid.four {
     grid-template-columns: 1fr;
+  }
+
+  /* the client's words are smaller on phones, so they fit in three lines */
+  .say blockquote {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .say em {
+    font-size: 1.1em;
   }
 }
 

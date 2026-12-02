@@ -110,6 +110,13 @@ h1 em,h2 em {
   color: var(--em-ink);
 }
 
+/* nothing slants: the highlighted phrases keep the serif letters but stand upright */
+
+em,
+i {
+  font-style: normal;
+}
+
 .lead {
   font-size: clamp(16px,1.35vw,19px);
   color: var(--mut);

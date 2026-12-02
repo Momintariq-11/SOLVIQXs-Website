@@ -91,7 +91,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 
 ### `pages/home/03-what-we-do/`
 
-- [`what-we-do.html`](pages/home/03-what-we-do/what-we-do.html): WHAT WE DO: one statement; class "soft" is the italic first line, class "hl" the emerald italic last line
+- [`what-we-do.html`](pages/home/03-what-we-do/what-we-do.html): WHAT WE DO: one statement; class "soft" is the serif first line, class "hl" the emerald serif last line
 - [`what-we-do.css`](pages/home/03-what-we-do/what-we-do.css): Home page "What we do": the dark statement card
 - [`what-we-do.js`](pages/home/03-what-we-do/what-we-do.js): The statement is split into words, so each can arrive by itself
 

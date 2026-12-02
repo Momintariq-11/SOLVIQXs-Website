@@ -85,7 +85,7 @@ main>.what:last-child {
   gap: 26px;
 }
 
-/* the front page statement: three lines (italic, plain, emerald italic), the same space above and below */
+/* the front page statement: three lines (serif, plain, emerald serif), the same space above and below */
 
 #about {
   padding: clamp(76px,9vw,108px) 0;
@@ -100,7 +100,6 @@ main>.what:last-child {
 
 #statement .hl,#statement .soft {
   font-family: 'Instrument Serif',serif;
-  font-style: italic;
   font-weight: 400;
   font-size: 1.38em;
   letter-spacing: 0;
