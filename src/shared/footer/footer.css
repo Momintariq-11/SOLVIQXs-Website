@@ -156,3 +156,7 @@ footer {
     margin-top: 30px;
   }
 }
+
+/* author and date line under the copyright */
+.fend > span { display: block; }
+.fend a { color: inherit; text-decoration: underline; }

@@ -1,0 +1,33 @@
+{
+ "name": "SOLVIQX",
+ "capabilities": [
+  {
+   "name": "Mobile apps",
+   "url": "https://solviqx.com/mobile-app-development/"
+  },
+  {
+   "name": "Desktop and POS software",
+   "url": "https://solviqx.com/pos-desktop-software/"
+  },
+  {
+   "name": "Websites",
+   "url": "https://solviqx.com/website-development/"
+  },
+  {
+   "name": "Web apps and SaaS",
+   "url": "https://solviqx.com/saas-web-app-development/"
+  },
+  {
+   "name": "AI solutions and automation",
+   "url": "https://solviqx.com/ai-automation/"
+  },
+  {
+   "name": "Branding and design",
+   "url": "https://solviqx.com/branding-design/"
+  },
+  {
+   "name": "Digital marketing",
+   "url": "https://solviqx.com/digital-marketing/"
+  }
+ ]
+}

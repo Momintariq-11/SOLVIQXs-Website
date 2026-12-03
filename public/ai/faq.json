@@ -1,0 +1,64 @@
+{
+ "faqs": [
+  {
+   "question": "What kind of products do you build?",
+   "answer": "iOS and Android apps, Mac and Windows software, websites, web apps and SaaS products including ledgers and management systems, AI solutions, and the branding and marketing around them."
+  },
+  {
+   "question": "Which industries do you work with?",
+   "answer": "Any industry. We can build new products, better systems and stronger brands for founders, startups and established businesses, including retail, food, education, services and B2B companies."
+  },
+  {
+   "question": "Do you build for both iPhone and Android?",
+   "answer": "Yes. We build apps for iOS and Android, whether they are for your customers or for your own team."
+  },
+  {
+   "question": "Can you build a system around how we already work?",
+   "answer": "Yes. We start with your workflow, your users and the problem, then design the product around them."
+  },
+  {
+   "question": "What can AI do for my business?",
+   "answer": "It can read documents, fill in records, sort requests, summarise reports and automate follow-ups. We can also add AI features inside your software."
+  },
+  {
+   "question": "How do we start?",
+   "answer": "Send us the form or an email. We talk through what you need, then share a plan, a timeline and a quote."
+  },
+  {
+   "question": "How much does a project cost?",
+   "answer": "It depends on the product you need, the features you want and can do without, and what you already have that we can reuse or fix. After a short conversation, we send a clear quote."
+  },
+  {
+   "question": "How long does a project take?",
+   "answer": "A simple website is much quicker than a custom management system. You get a timeline before any work starts, and progress demos along the way."
+  },
+  {
+   "question": "Do you work with clients in other countries?",
+   "answer": "Yes. We work with businesses anywhere in the world."
+  },
+  {
+   "question": "Can you improve what we already have?",
+   "answer": "Yes. We review it, explain what works and what does not, and recommend whether to improve it or rebuild."
+  },
+  {
+   "question": "Do you support us after launch?",
+   "answer": "Yes. We help with deployment, fix issues and keep improving the system as your business grows."
+  },
+  {
+   "question": "Will you train our team?",
+   "answer": "Yes. Training is part of the launch, so your team is comfortable using what we build."
+  },
+  {
+   "question": "Can we add features later?",
+   "answer": "Yes. We plan products so new features can be added as your needs change."
+  },
+  {
+   "question": "Do you handle marketing once the product is live?",
+   "answer": "Yes. Search and social ads, email, social media and content are handled by the same team."
+  },
+  {
+   "question": "What if something stops working?",
+   "answer": "Write to team@solviqx.com with what you saw, and we will look into it and fix it."
+  }
+ ]
+}
