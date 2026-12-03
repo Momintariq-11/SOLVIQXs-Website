@@ -62,6 +62,15 @@ SCRIPTS = [
 SPECIAL_ADDRESSES = {'home': 'index.html', 'privacy': 'privacy.html', 'not-found': '404.html'}
 
 
+GOOGLE_TAG = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KF6CWN9G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+"""
+
+
 def read(path):
     return (SRC / path).read_text()
 
@@ -182,6 +191,9 @@ def build_page(source, css, js, sheet, colour):
     assert count == 1, (name, 'no <body>')
     if not home and name != '404.html':
         page = page.replace('</head>', company_details() + '\n</head>', 1)
+    # Google tag (Analytics), straight after <head> on every page. The Privacy page describes it.
+    page, count = re.subn(r'<head>\n', lambda m: m.group(0) + GOOGLE_TAG, page, count=1)
+    assert count == 1, (name, 'no <head>')
     note = '<!-- Built by tools/build.py from src/. Change the files in src/, not this one. -->'
     return name, page.replace('<!doctype html>\n', f'<!doctype html>\n{note}\n', 1)
 

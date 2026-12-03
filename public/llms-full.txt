@@ -622,7 +622,7 @@ Build with us →
 
 Privacy Policy.
 Your information, your work and how we work together.
-Last updated: 27 November 2026
+Last updated: 4 December 2026
 Privacy Who we are
 What we collect
 How it reaches us
@@ -667,7 +667,7 @@ Your project details, files and business information are shared only with the pe
 06 Sharing
 We do not sell your information. We pass it on only to services we need to run our email, our website and your project, or where the law requires it.
 07 Website data and cookies
-This website does not use advertising or tracking cookies.
+We use Google Analytics cookies to understand how this website is used. You can block or delete them in your browser.
 The services that host the website process technical data, such as your network address, to show the page and keep it secure. Fonts are loaded from Google Fonts, so Google also receives your network address.
 08 How long we keep it
 As long as we need it for your project and our records. You can ask us to delete it sooner, unless the law requires us to keep it.
