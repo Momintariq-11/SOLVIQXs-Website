@@ -19,7 +19,7 @@ Founders, startups and businesses in any industry, in Pakistan and worldwide
 Website
 solviqx.com
 Email
-team@solviqx.com
+hello@solviqx.com
 WhatsApp
 +92 339 8007861
 Profiles
@@ -74,7 +74,7 @@ In Faisalabad, Punjab, Pakistan. We work with businesses across Pakistan and in 
 What services does SOLVIQX offer?
 iOS and Android apps, Mac and Windows software including point of sale, websites, web apps and SaaS products, AI solutions and automation, branding and design, and digital marketing.
 How do I contact SOLVIQX?
-Use the project form on solviqx.com or write to team@solviqx.com.
+Use the project form on solviqx.com or write to hello@solviqx.com.
 Working with us
 Satisfaction goal · Response time · How we work · Partnership
 Have a project in mind?
@@ -269,7 +269,7 @@ Working demos you can try
 Training at launch, then help with fixes and improvements
 Common questions
 Not happy with something?
-Write to team@solviqx.com and tell us what’s wrong. We’ll look into it with you.
+Write to hello@solviqx.com and tell us what’s wrong. We’ll look into it with you.
 How do you measure satisfaction?
 We don’t publish a score. Judge us by what you can see and tell us where we fall short.
 Working with us
@@ -450,7 +450,7 @@ The numbers we hold ourselves to.
 A business doesn't need more software. It needs the right software, built around how it actually works. The right tools make the work lighter, the decisions clearer, and the growth easier. Everything else is noise.
 M Muhammad Momin Tariq Founder,
 Good questions, clear answers.
-Can't find yours? Ask us at team@solviqx.com
+Can't find yours? Ask us at hello@solviqx.com
 Products
 Working with us
 After launch
@@ -470,9 +470,9 @@ Do you support us after launch? Yes. We help with deployment, fix issues and kee
 Will you train our team? Yes. Training is part of the launch, so your team is comfortable using what we build.
 Can we add features later? Yes. We plan products so new features can be added as your needs change.
 Do you handle marketing once the product is live? Yes. Search and social ads, email, social media and content are handled by the same team.
-What if something stops working? Write to team@solviqx.com with what you saw, and we will look into it and fix it.
+What if something stops working? Write to hello@solviqx.com with what you saw, and we will look into it and fix it.
 Have a product in mind?
-Tell us what you want to build or fix. We'll come back with practical next steps, or write to team@solviqx.com
+Tell us what you want to build or fix. We'll come back with practical next steps, or write to hello@solviqx.com
 
 ## https://solviqx.com/how-we-work/
 
@@ -734,7 +734,7 @@ per topic -->
 Your design is yours. Nothing from your project is used without your permission.
 Privacy
 01 Who we are
-SOLVIQX does software, AI and systems engineering, branding and marketing. This page explains how we handle your information and your work. You can reach us at team@solviqx.com .
+SOLVIQX does software, AI and systems engineering, branding and marketing. This page explains how we handle your information and your work. You can reach us at hello@solviqx.com .
 02 What we collect
 Only what you choose to send us:
 your name and email address
@@ -759,7 +759,7 @@ The services that host the website process technical data, such as your network 
 08 How long we keep it
 As long as we need it for your project and our records. You can ask us to delete it sooner, unless the law requires us to keep it.
 09 Your choices
-You can ask to see, correct or delete the information you have sent us. Write to team@solviqx.com .
+You can ask to see, correct or delete the information you have sent us. Write to hello@solviqx.com .
 Ownership
 10 Your design is yours
 The designs and work we create for your project belong to you.
@@ -787,7 +787,7 @@ We help with deployment, fixes and improvements. What is covered, and for how lo
 19 Updates to this page
 When we change this page, we also change the date shown at the top.
 20 Contact
-Questions about privacy, ownership or these terms: team@solviqx.com .
+Questions about privacy, ownership or these terms: hello@solviqx.com .
 
 ## https://solviqx.com/response-time/
 
@@ -796,7 +796,7 @@ Send us a message at any time, including nights and weekends, and hear back in a
 SOLVIQX › Response time Build with us → All capabilities
 What happens
 You write
-Use the project form or email team@solviqx.com .
+Use the project form or email hello@solviqx.com .
 We reply
 We confirm we have your message and ask what we need to know.
 We plan

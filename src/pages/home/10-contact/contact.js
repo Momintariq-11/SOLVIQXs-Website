@@ -26,7 +26,7 @@
         const letter = [Array.from(data.message || '').slice(0, 1500).join(''), '', `Name: ${data.name}`, `Email: ${data.email}`, `Phone: ${data.phone}`].join('\n');
         note.className = 'note retry';
         note.innerHTML = '<b>We couldn’t send it <em>from here.</em></b> <a class="btn em">Email us instead <span aria-hidden="true">→</span></a><small></small>';
-        $('a', note).href = `mailto:team@solviqx.com?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(letter)}`;
+        $('a', note).href = `mailto:hello@solviqx.com?subject=${encodeURIComponent('Project inquiry')}&body=${encodeURIComponent(letter)}`;
         $('small', note).textContent = `Your message is already filled in. Code ${code}`;
       } else {
         const sent = $('.sent', f), name = data.name.trim();
