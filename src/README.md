@@ -105,7 +105,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 
 - [`capabilities.html`](pages/home/05-capabilities/capabilities.html): CAPABILITIES: one <article> per card. t-soft, t-dark, t-em, t-white, t-deep set its colour; data-art picks its drawing
 - [`capabilities.css`](pages/home/05-capabilities/capabilities.css): Home page "Capabilities": the stacked service cards, including every screen size
-- [`sample-pictures-boards.css`](pages/home/05-capabilities/sample-pictures-boards.css): Sample pictures: dashboard, website, AI flow, brand and marketing boards
+- [`sample-pictures-boards.css`](pages/home/05-capabilities/sample-pictures-boards.css): Sample pictures: dashboard, website, AI flow, marketing boards
 - [`sample-pictures-computers.css`](pages/home/05-capabilities/sample-pictures-computers.css): Sample pictures: Mac and Windows laptops with their software screens
 - [`sample-pictures-phones.css`](pages/home/05-capabilities/sample-pictures-phones.css): Sample pictures: phone frames and the app screens inside them
 - [`capability-cards.js`](pages/home/05-capabilities/capability-cards.js): Capability cards: sized to the screen, stacked while scrolling, leaning toward the mouse
@@ -156,10 +156,6 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 ### `pages/ai-automation/`
 
 - [`ai-automation.html`](pages/ai-automation/ai-automation.html): SERVICE PAGE: AI automation
-
-### `pages/branding-design/`
-
-- [`branding-design.html`](pages/branding-design/branding-design.html): SERVICE PAGE: branding and design
 
 ### `pages/client-satisfaction/`
 

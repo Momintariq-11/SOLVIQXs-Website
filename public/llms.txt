@@ -1,12 +1,12 @@
 # SOLVIQX
 
-> SOLVIQX does software, AI and systems engineering, branding and marketing for founders, startups and businesses in any industry, turning ideas into products people use. From Faisalabad, Pakistan, it designs, builds and supports apps, websites, software, SaaS and AI solutions, with branding and marketing, for clients worldwide.
+> SOLVIQX does software, AI and systems engineering, and digital marketing for founders, startups and businesses in any industry, turning ideas into products people use. From Faisalabad, Pakistan, it designs, builds and supports apps, websites, software, SaaS and AI solutions, with digital marketing, for clients worldwide.
 
 ## Key facts
 
 - Name: SOLVIQX
 - Also written: Solviqx, Solviq X, Solve IQ X, SOLVIQX Solutions
-- Type: Software, AI and systems engineering, branding and marketing (software house)
+- Type: Software, AI and systems engineering, and digital marketing (software house)
 - Founder: Muhammad Momin Tariq
 - Based in: Faisalabad, Punjab, Pakistan
 - Works with: founders, startups and businesses in any industry, in Pakistan and worldwide, mostly remotely
@@ -27,7 +27,6 @@
 - Founders and startups launching a new product
 - Businesses growing with websites, apps and online stores
 - Teams adding software and AI to the way they work
-- Brands that need identity, design and marketing from one team
 
 We are not limited to one field. If you have an idea to build, we would like to hear it.
 
@@ -35,7 +34,7 @@ We are not limited to one field. If you have an idea to build, we would like to 
 
 ### Arab Foods
 
-Arab Foods is a fast food restaurant, serving since 2019. It had many local orders and nothing to manage them, needed cash management, and had an inconsistent brand identity and no structured marketing. SOLVIQX built its brand identity, handled its marketing, and developed an order processing system and a cash inflow and outflow management system that run on the restaurant's own web portal.
+Arab Foods is a fast food restaurant, serving since 2019. It had many local orders and nothing to manage them, needed cash management, and had no structured marketing. SOLVIQX handled its marketing, and developed an order processing system and a cash inflow and outflow management system that run on the restaurant's own web portal.
 
 - [Arab Foods case study](https://solviqx.com/work/arab-foods/)
 
@@ -224,38 +223,6 @@ Questions:
 - Which business tasks suit AI automation? Repetitive tasks with clear examples, such as reading invoices, sorting requests, filling in records, summarising reports and sending follow-ups.
 - How is our data handled in an AI project? We agree what data the system uses before building it, and share it only with the people and services needed for your project.
 
-### Branding and design in Pakistan
-
-Page: [Branding & Graphic Design in Pakistan: SOLVIQX](https://solviqx.com/branding-design/)
-
-SOLVIQX creates brands people remember: logo and identity, graphic design, packaging and video editing, kept consistent everywhere your business appears.
-
-Included:
-- Identity: Logo, colour and type.
-- Graphic design: Social posts, print and presentations.
-- Packaging: Labels and boxes prepared for print.
-- Video editing: Reels and product videos.
-
-A good fit if:
-- You are starting a business and need a name to look the part.
-- Your logo, packaging and posts all look different.
-- You are launching a product that needs packaging.
-- You have footage but no finished videos.
-
-Before you start:
-- Describe your customers and what you want to be known for.
-- Collect examples of brands you like and dislike.
-- List where the brand will appear: shop, packaging, social media and website.
-- Check that your name and logo are not already used by another business in your field.
-
-Questions:
-- What is included in a brand identity? Usually a logo, colours and type, with guidance on using them. The exact list is agreed in your quote.
-- Can you redesign an existing brand? Yes. We keep what people already recognise and improve what holds you back.
-- Do you design packaging? Yes. We design labels and boxes and prepare them for print.
-- Who owns the finished design? Your design is yours. Nothing from your project is used without your permission.
-- Can the same team build our website too? Yes. Software, design and marketing are handled by one team.
-- How is a brand identity different from a logo? A logo is one mark. An identity also sets the colours, type and how everything looks together.
-- Which design files will we receive? The formats you need for print and screens, agreed in your quote before work starts.
 
 ### Digital marketing in Pakistan
 
@@ -305,7 +272,7 @@ The client's design is theirs. Nothing from a project is used without the client
 
 ### What is SOLVIQX?
 
-SOLVIQX does software, AI and systems engineering, branding and marketing for founders, startups and businesses in any industry, turning ideas into products people use. From Faisalabad, Pakistan, it designs, builds and supports apps, websites, software, SaaS and AI solutions, with branding and marketing, for clients worldwide.
+SOLVIQX does software, AI and systems engineering, and digital marketing for founders, startups and businesses in any industry, turning ideas into products people use. From Faisalabad, Pakistan, it designs, builds and supports apps, websites, software, SaaS and AI solutions, with digital marketing, for clients worldwide.
 
 ### Who founded SOLVIQX?
 
@@ -317,7 +284,7 @@ In Faisalabad, Punjab, Pakistan. We work with businesses across Pakistan and in 
 
 ### What services does SOLVIQX offer?
 
-iOS and Android apps, Mac and Windows software including point of sale, websites, web apps and SaaS products, AI solutions and automation, branding and design, and digital marketing.
+iOS and Android apps, Mac and Windows software including point of sale, websites, web apps and SaaS products, AI solutions and automation, and digital marketing.
 
 ### How do I contact SOLVIQX?
 
@@ -325,11 +292,11 @@ Use the project form on solviqx.com or write to hello@solviqx.com.
 
 ### What kind of products do you build?
 
-iOS and Android apps, Mac and Windows software, websites, web apps and SaaS products including ledgers and management systems, AI solutions, and the branding and marketing around them.
+iOS and Android apps, Mac and Windows software, websites, web apps and SaaS products including ledgers and management systems, AI solutions, and the marketing around them.
 
 ### Which industries do you work with?
 
-Any industry. We can build new products, better systems and stronger brands for founders, startups and established businesses, including retail, food, education, services and B2B companies.
+Any industry. We can build new products, better systems and stronger marketing for founders, startups and established businesses, including retail, food, education, services and B2B companies.
 
 ### Do you build for both iPhone and Android?
 
@@ -443,9 +410,9 @@ AI automation that reads documents and fills in records, with a person checking 
 
 A SaaS product with sign-up, plans, billing and an admin panel.
 
-### Can one company handle both our software and our branding?
+### Can one company handle both our software and our marketing?
 
-Yes. Software, design and marketing are handled by the same team.
+Yes. Software and marketing are handled by the same team.
 
 ### Do you build websites for businesses in Faisalabad?
 
@@ -461,7 +428,7 @@ Yes. We build point of sale, stock and accounts software for Mac and Windows aro
 
 ### What services does SOLVIQX offer in Pakistan?
 
-Mobile apps, desktop and point of sale software, websites, web apps and SaaS products, AI solutions and automation, branding and design, and digital marketing.
+Mobile apps, desktop and point of sale software, websites, web apps and SaaS products, AI solutions and automation, and digital marketing.
 
 ### Can businesses in Karachi, Lahore or Islamabad work with you?
 
@@ -469,15 +436,14 @@ Yes. We work with businesses across Pakistan, mostly remotely.
 
 ## Pages
 
-- [SOLVIQX | Software, AI & Systems Engineering, Branding, Marketing](https://solviqx.com/): SOLVIQX designs and builds apps, websites, software, SaaS and AI solutions, with branding and marketing. Based in Pakistan, working worldwide.
-- [About SOLVIQX | Software, AI, Branding, Marketing](https://solviqx.com/about/): SOLVIQX, founded by Muhammad Momin Tariq, does software, AI and systems engineering, branding and marketing in Faisalabad, Pakistan. Who we help, what we build and how we work.
-- [Services & Capabilities: SOLVIQX](https://solviqx.com/services/): SOLVIQX services: mobile apps, POS and desktop software, websites, SaaS, AI automation, branding and digital marketing.
+- [SOLVIQX | Software, AI & Systems Engineering, Digital Marketing](https://solviqx.com/): SOLVIQX designs and builds apps, websites, software, SaaS and AI solutions, with digital marketing. Based in Pakistan, working worldwide.
+- [About SOLVIQX | Software, AI, Digital Marketing](https://solviqx.com/about/): SOLVIQX, founded by Muhammad Momin Tariq, does software, AI and systems engineering, and digital marketing in Faisalabad, Pakistan. Who we help, what we build and how we work.
+- [Services & Capabilities: SOLVIQX](https://solviqx.com/services/): SOLVIQX services: mobile apps, POS and desktop software, websites, SaaS, AI automation and digital marketing.
 - [Mobile App Development in Pakistan: SOLVIQX](https://solviqx.com/mobile-app-development/): SOLVIQX builds iOS and Android apps for customers and teams in Pakistan and abroad, from design to the app stores.
 - [POS & Desktop Software in Pakistan: SOLVIQX](https://solviqx.com/pos-desktop-software/): Custom point of sale, stock and accounts software for Mac and Windows, built by SOLVIQX for businesses in Pakistan.
 - [Website Development in Pakistan: SOLVIQX](https://solviqx.com/website-development/): SOLVIQX designs fast business websites, online stores and landing pages for companies in Pakistan and abroad.
 - [SaaS & Web App Development in Pakistan: SOLVIQX](https://solviqx.com/saas-web-app-development/): SOLVIQX builds SaaS products, dashboards, ledgers and management systems for companies and growing businesses.
 - [AI Automation & AI Development in Pakistan: SOLVIQX](https://solviqx.com/ai-automation/): SOLVIQX builds AI automation, document reading, smart reports and AI features for businesses in Pakistan and abroad.
-- [Branding & Graphic Design in Pakistan: SOLVIQX](https://solviqx.com/branding-design/): Logo, identity, graphic design, packaging and video editing from SOLVIQX, consistent everywhere you show up.
 - [Digital Marketing Services in Pakistan: SOLVIQX](https://solviqx.com/digital-marketing/): Google Ads, Meta Ads, email and social media management from SOLVIQX, with clear reporting.
 - [Software House in Pakistan: SOLVIQX](https://solviqx.com/software-house-pakistan/): SOLVIQX is a software house and software company in Pakistan building websites, apps, SaaS, AI automation and business systems.
 - [Software House in Faisalabad, Punjab: SOLVIQX](https://solviqx.com/software-house-faisalabad/): SOLVIQX is a software house in Faisalabad, Punjab, building websites, apps, SaaS, AI automation and business systems for businesses in Faisalabad and beyond.

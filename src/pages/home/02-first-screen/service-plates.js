@@ -2,7 +2,7 @@
      First screen: the turning wheel of service plates. Service names, colours and lines are here. */
     /* ---------- first page: the turning wheel of service plates ---------- */
     // EDIT: services shown on the turning plates
-    const offer = [['iOS & Android apps', 'phone'], ['Mac & Windows software', 'laptop'], ['Websites', 'globe'], ['Web apps & SaaS', 'layers'], ['AI automation', 'spark'], ['Branding & design', 'pen'], ['Digital marketing', 'horn']];
+    const offer = [['iOS & Android apps', 'phone'], ['Mac & Windows software', 'laptop'], ['Websites', 'globe'], ['Web apps & SaaS', 'layers'], ['AI automation', 'spark'], ['Digital marketing', 'horn']];
     // each plate: colour, text colour, one line about the service (company colours only)
     const PLATE = {
       phone: ['#D6F5E8', '#0E1318', 'Apps for iPhone, Android and foldables, from design to the store.'],
@@ -10,7 +10,6 @@
       globe: ['#FFFFFF', '#0E1318', 'Fast, distinctive sites that turn visitors into enquiries.'],
       layers: ['#E1E7E8', '#0E1318', 'Platforms, dashboards, ledgers and management systems.'],
       spark: ['#087A55', '#FFFFFF', 'Automation that reads, records and reports for your team.'],
-      pen: ['#AFEBD2', '#0E1318', 'Logo, identity, packaging and video that stay consistent.'],
       horn: ['#1F2B32', '#FFFFFF', 'Google, Meta, email and social campaigns with clear reports.'],
     };
     const wheel = $('#fan'), area = $('.a3'), small = matchMedia('(max-width: 699px)'), pointer = matchMedia('(hover: hover)');
