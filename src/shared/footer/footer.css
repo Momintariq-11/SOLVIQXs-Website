@@ -94,7 +94,10 @@ footer {
   }
 }
 
-.giant img {
+.giant span {
+  display: block;
+  aspect-ratio: 800 / 119;
+  background: center / contain no-repeat;
   display: block;
   width: 100%;
   height: auto;
@@ -160,3 +163,4 @@ footer {
 /* author and date line under the copyright */
 .fend > span { display: block; }
 .fend a { color: inherit; text-decoration: underline; }
+.fend time { white-space: nowrap; }

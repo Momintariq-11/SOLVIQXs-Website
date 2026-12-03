@@ -15,6 +15,8 @@ Styles, script and logo are written inside every page, so a page looks and works
 or network fails to fetch any other file.
 """
 import datetime
+import html
+import json
 import pathlib
 import re
 import sys
@@ -115,6 +117,33 @@ def page_sources():
     return sorted(f for f in (SRC / 'pages').rglob('*.html') if f.stem == f.parent.name)
 
 
+def company_details():
+    """Company and website details for pages other than the home page, copied from the home page so they never differ."""
+    blocks = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>',
+                                                read(f'{HOME}/home.html'), re.S)]
+    org = next(b for b in blocks if 'Organization' in b.get('@type', ''))
+    keep = ('@context', '@type', '@id', 'name', 'url', 'logo', 'description', 'email', 'telephone', 'address', 'contactPoint', 'sameAs')
+    site = next(b for b in blocks if b.get('@type') == 'WebSite')
+    return '\n'.join(f'<script type="application/ld+json">\n{json.dumps(b, ensure_ascii=False)}\n</script>'
+                     for b in (site, {k: org[k] for k in keep}))
+
+
+def full_text(pages):
+    """public/llms-full.txt: the readable text of every page, for AI tools."""
+    parts = []
+    for name, page in pages:
+        main_part = re.search(r'<main.*?</main>', page, re.S)
+        if name == '404.html' or not main_part:
+            continue
+        text = re.sub(r'<(script|style|svg|form)\b.*?</\1>', ' ', main_part.group(0), flags=re.S)
+        text = re.sub(r'</(p|h\d|li|div|summary|dt|dd)>', '\n', text)
+        text = html.unescape(re.sub(r'<[^>]+>', ' ', text))
+        lines = [' '.join(line.split()) for line in text.splitlines()]
+        address = 'https://solviqx.com/' + name.replace('index.html', '').replace('.html', '')
+        parts.append(f'## {address}\n\n' + '\n'.join(line for line in lines if line))
+    (PUBLIC / 'llms-full.txt').write_text('# SOLVIQX: full site text\n\n' + '\n\n'.join(parts) + '\n')
+
+
 def build_page(source, css, js, sheet, colour):
     folder = source.parent.relative_to(SRC / 'pages').as_posix()
     name = SPECIAL_ADDRESSES.get(folder, f'{folder}/index.html')
@@ -151,6 +180,8 @@ def build_page(source, css, js, sheet, colour):
         page = page.replace(marker, text)
     page, count = re.subn(r'<body[^>]*>', lambda m: m.group(0) + '\n' + sheet, page, count=1)
     assert count == 1, (name, 'no <body>')
+    if not home and name != '404.html':
+        page = page.replace('</head>', company_details() + '\n</head>', 1)
     note = '<!-- Built by tools/build.py from src/. Change the files in src/, not this one. -->'
     return name, page.replace('<!doctype html>\n', f'<!doctype html>\n{note}\n', 1)
 
@@ -197,9 +228,10 @@ def main():
     listed = {f'{n}.css' for n in STYLES} | {f'{n}.js' for i in SCRIPTS for n in ([i] if isinstance(i, str) else i[1])}
     unused = {f.relative_to(SRC).as_posix() for f in SRC.rglob('*') if f.suffix in ('.css', '.js')} - listed
     assert not unused, f'add these to STYLES or SCRIPTS: {sorted(unused)}'
-    stale = []
+    stale, built = [], []
     for source in sources:
         name, page = build_page(source, css, js, sheet, colour)
+        built.append((name, page))
         out = PUBLIC / name
         if '--check' in sys.argv:
             if not out.exists() or out.read_text() != page:
@@ -210,6 +242,7 @@ def main():
     if '--check' in sys.argv:
         print('out of date:', ', '.join(stale) if stale else 'none')
         sys.exit(1 if stale else 0)
+    full_text(built)
     write_map()
     print('built', len(sources), 'pages into public/')
 

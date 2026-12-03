@@ -21,6 +21,10 @@
    "answer": "It can read documents, fill in records, sort requests, summarise reports and automate follow-ups. We can also add AI features inside your software."
   },
   {
+   "question": "How quickly will you reply?",
+   "answer": "On average, we reply in about 4 hours."
+  },
+  {
    "question": "How do we start?",
    "answer": "Send us the form or an email. We talk through what you need, then share a plan, a timeline and a quote."
   },
@@ -30,11 +34,15 @@
   },
   {
    "question": "How long does a project take?",
-   "answer": "A simple website is much quicker than a custom management system. You get a timeline before any work starts, and progress demos along the way."
+   "answer": "It depends on the size of the project. A simple website usually takes about a week or less, desktop software usually under a month, and a mobile app about a month or more. You get a timeline before any work starts."
   },
   {
    "question": "Do you work with clients in other countries?",
-   "answer": "Yes. We work with businesses anywhere in the world."
+   "answer": "Yes. We work worldwide, with clients in Pakistan (including Faisalabad and Jhang), Saudi Arabia, the Netherlands, the United Kingdom and the USA."
+  },
+  {
+   "question": "How much experience do you have?",
+   "answer": "We have more than a year of experience in this field. Some client projects are private, so we do not publish them."
   },
   {
    "question": "Can you improve what we already have?",
