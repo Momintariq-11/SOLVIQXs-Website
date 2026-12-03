@@ -908,6 +908,22 @@ AI solutions
 Automation that reads, records and reports for your team.
 Digital marketing
 Google, Meta, email and social campaigns with clear reports.
+How a project runs
+1. Discover
+We learn how your business works today, who will use the product and what is worth solving first.
+2. Define
+You approve the features, technology, timeline and quote before work begins.
+3. Develop
+We build in stages, and you try working demos and give feedback.
+4. Deliver & grow
+We launch, train your team and keep improving.
+How long it takes
+It depends on the size of the project. A simple website usually takes about a week or less, desktop software under a month, and a mobile app a month or more. You get your own timeline before work starts.
+Which service fits your business
+Shop, restaurant, wholesale or factory: point of sale, stock and accounts software for Windows and Mac. It can be built to keep working offline and sync later.
+A business that needs more enquiries: a website, with Google and Meta campaigns and clear reports.
+A founder or startup with a product idea: a web app, SaaS product or mobile app, built in stages.
+A team doing repetitive work by hand: AI automation that reads, records and reports.
 Our work: Arab Foods
 A fast food restaurant serving since 2019, Arab Foods had many orders and nothing to manage them. We took on its marketing, and developed order and cash management systems on its own web portal.
 “Working with SOLVIQX has been a real pleasure. They handled all our operations very well, and everything is running smoothly. ” Saifur Rehman Arab Foods Read the Arab Foods story
@@ -930,6 +946,10 @@ What services does SOLVIQX offer in Pakistan?
 Mobile apps, desktop and point of sale software, websites, web apps and SaaS products, AI solutions and automation, and digital marketing.
 Can businesses in Karachi, Lahore or Islamabad work with you?
 Yes. We work with businesses across Pakistan, mostly remotely.
+Do you build point of sale software in Pakistan?
+Yes. We build custom point of sale, stock and accounts software shaped around how your business sells, with training at launch.
+What should I send before asking for a quote?
+What you want to build or fix, who will use it and any deadline. We reply in about 4 hours on average, and the quote follows once we understand the work.
 Written by Muhammad Momin Tariq , Founder of SOLVIQX.
 Have a project in mind?
 Build with us →
