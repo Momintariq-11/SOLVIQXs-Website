@@ -458,13 +458,13 @@ Read the full story →
 Our own product · Web app
 Planner
 Your timetable, routine and tasks on one screen
-01 Discover
+Discover
 Timetables sat on paper, tasks in notes and routines in memory.
-02 Define
+Define
 One web app, built around a Today screen in time order.
-03 Develop
+Develop
 Timetable, import from a photo, one-day changes, a checklist and streaks.
-04 Deliver & grow
+Deliver & grow
 Live on the web, free to use, with your data visible only to you.
 Open Planner →
 Measured by what matters.
