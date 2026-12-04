@@ -77,6 +77,7 @@ How do I contact SOLVIQX?
 Use the project form on solviqx.com or write to hello@solviqx.com.
 Working with us
 Satisfaction goal · Response time · How we work · Partnership
+We also built a finance app for KeyStone Investment, a construction firm in Oman .
 Have a project in mind?
 Build with us →
 
@@ -424,22 +425,59 @@ Google Ads Be found when people are searching.
 Meta Ads Reach people on Facebook and Instagram.
 Email Newsletters and follow-ups that bring them back.
 Social media A planned calendar, posts and replies.
+KeyStone Arab Foods Planner
+KeyStone, every payment in view.
+A construction firm in Oman, KeyStone Investment LLC, follows its money from contract to ledger in one Windows app we built.
+The problem
+Contract payments, invoices, site expenses and salaries were spread across spreadsheets and paper, so the full picture was hard to see.
+01 Discover
+We studied how a contract is paid in stages, how site expenses and staff claims come in, and how salaries go out.
+02 Define
+We settled on one Windows app, with separate access for admins and staff, working from the same live data.
+03 Develop
+We built projects and contracts, a ledger with VAT, expenses with invoice photos, claims, payroll and a live dashboard.
+04 Deliver & grow
+The company uses the app for its daily money work.
+The outcome
+Invoices, salaries and company data are managed, and the work runs on one app.
+The app’s dashboard, shown with sample data.
+What changed for KeyStone
+Invoices managed in one place
+Salaries and pay kept on record
+Company data together, not scattered
+Daily work running on one app
+Read the full story →
 Arab Foods, brought together.
 A fast food restaurant, serving since 2019, with plenty of local orders and no easy way to manage everything around them.
-Orders
-The problem Many orders from the local area, and nothing to manage them with.
-What we did An order processing system, designed around the way the restaurant works.
-Cash
-The problem Money coming in and going out needed managing. Accounts and billing were recorded by hand.
-What we did A cash management system on the restaurant's own web portal.
-Brand
-The problem The brand identity was inconsistent.
-What we did One complete, consistent brand identity.
-Marketing
-The problem There was no structured marketing.
-What we did Marketing from start to finish, with accounts managed across platforms.
+The problem
+Plenty of local orders with nothing to manage them, billing recorded by hand, an inconsistent brand identity and no structured marketing.
+01 Discover
+We reviewed the business end to end: its brand, its marketing, and the way orders, billing and accounts were handled.
+02 Define
+One plan covering an order system, a cash management system, and the brand and marketing around them.
+03 Develop
+We built a complete brand identity, order processing and cash inflow and outflow management on the restaurant’s own web portal.
+04 Deliver & grow
+Delivered ready to use, and we continue to manage its accounts across platforms.
+The outcome
+Operations running smoothly.
 “Working with SOLVIQX has been a real pleasure. They handled all our operations very well, and everything is running smoothly. ” Saifur Rehman Arab Foods
 Read the full story →
+Planner, your day in one place.
+Our own product: a daily planner that keeps your timetable, routine and tasks together.
+The problem
+Timetables sat on paper, tasks in notes and routines in memory.
+01 Discover
+The real difficulty was simple: telling what is on now and what comes next.
+02 Define
+One web app, built around a Today screen that puts the day in time order.
+03 Develop
+We built the timetable, import from a photo, one-day changes, a checklist and streaks.
+04 Deliver & grow
+Live on the web, free to use, with each person’s data visible only to them.
+The outcome
+Your day on one screen.
+Open Planner →
 Measured by what matters.
 The numbers we hold ourselves to.
 99 % Satisfaction goal We aim for every client to be happy.
@@ -702,6 +740,7 @@ Web apps & SaaS
 SaaS products, dashboards and more.
 AI solutions
 Workflow automation, document reading and more.
+We also built a finance app for KeyStone Investment, a construction firm in Oman .
 Have a project in mind?
 Build with us →
 
@@ -1044,6 +1083,7 @@ Yes. We build custom point of sale, stock and accounts software shaped around ho
 What should I send before asking for a quote?
 What you want to build or fix, who will use it and any deadline. We reply in about 4 hours on average, and the quote follows once we understand the work.
 Written by Muhammad Momin Tariq , Founder of SOLVIQX.
+We also built a finance app for KeyStone Investment, a construction firm in Oman .
 Have a project in mind?
 Build with us →
 
@@ -1153,8 +1193,50 @@ We built a complete brand identity, took on the marketing, and developed an orde
 Everything was delivered ready to use. Both systems run on the restaurant's own web portal, and we continue to manage its accounts across platforms.
 What changed
 Orders and money are now managed through the restaurant's own systems, the brand is clear and consistent, and its marketing is handled.
-Web apps and systems · Branding and design · Digital marketing · Our long-term partnership
+KeyStone story · Web apps and systems · Branding and design · Digital marketing · Our long-term partnership
 In their words
 “Working with SOLVIQX has been a real pleasure. They handled all our operations very well, and everything is running smoothly. ” Saifur Rehman Arab Foods
+Have a project in mind?
+Build with us →
+
+## https://solviqx.com/work/keystone/
+
+KeyStone: construction finances in one app
+KeyStone Investment LLC is a construction firm in Oman. In 2025 SOLVIQX built the Windows app it uses to follow money from contract to ledger.
+SOLVIQX › KeyStone Build with us → All capabilities
+The problem
+Contracts paid in stages, hard to follow by hand
+Invoices and site expenses spread across paper and spreadsheets
+Salaries and staff claims to track alongside them
+No single view of how much cash the company had
+How we worked, step by step
+The problem
+Contract payments, invoices, site expenses and salaries were spread across spreadsheets and paper, so the full picture was hard to see.
+01 Discover
+We studied how a contract is paid in stages, how site expenses and staff claims come in, and how salaries go out.
+02 Define
+We settled on one Windows app, with separate access for admins and staff, working from the same live data.
+03 Develop
+We built projects and contracts, a ledger with VAT, expenses with invoice photos, claims, payroll and a live dashboard.
+04 Deliver & grow
+The company uses the app for its daily money work.
+The outcome
+Invoices, salaries and company data are managed, and the work runs on one app.
+What is inside the app
+Projects and contracts: clauses and staged payments for each project.
+Ledger: each staged payment posts automatically, with VAT worked out, in Omani Rial.
+Expenses and claims: invoice photos attached, claims approved by an admin.
+Payroll: who has been paid and who is overdue.
+Dashboard: net cash, income, salaries and expenses.
+Roles: admins and staff see different screens.
+The dashboard
+Shown with sample data.
+The outcome
+What changed for KeyStone
+Invoices managed in one place
+Salaries and pay kept on record
+Company data together, not scattered
+Daily work running on one app
+Desktop software · Web apps and systems · Arab Foods story
 Have a project in mind?
 Build with us →

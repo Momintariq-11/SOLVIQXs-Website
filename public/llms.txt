@@ -38,6 +38,7 @@ We are not limited to one field. If you have an idea to build, we would like to 
 Arab Foods is a fast food restaurant, serving since 2019. It had many local orders and nothing to manage them, needed cash management, and had an inconsistent brand identity and no structured marketing. SOLVIQX built its brand identity, handled its marketing, and developed an order processing system and a cash inflow and outflow management system that run on the restaurant's own web portal.
 
 - [Arab Foods case study](https://solviqx.com/work/arab-foods/)
+- [KeyStone case study](https://solviqx.com/work/keystone/)
 
 ## Partnership
 

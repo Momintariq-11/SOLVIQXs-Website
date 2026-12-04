@@ -1,9 +1,46 @@
-<!-- WORK: a real project. The full story is in pages/work/arab-foods/. Look: src/pages/home/06-work/work.css -->
+<!-- WORK: three buttons switch between KeyStone, Arab Foods (full story in pages/work/arab-foods/) and our own Planner. Look: src/pages/home/06-work/work.css -->
 <section class="work" id="work">
-  <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">WORK</text></svg><h2 class="rise">Arab Foods,<br><em>brought together.</em></h2><p class="lead rise" style="--i:1">A fast food restaurant, serving since 2019, with plenty of local orders and no easy way to manage everything around them.</p></div>
+  <div class="head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">WORK</text></svg><div class="picks" role="radiogroup" aria-label="Choose a project"><input type="radio" name="work" id="w-ks" checked><label for="w-ks">KeyStone</label><input type="radio" name="work" id="w-af"><label for="w-af">Arab Foods</label><input type="radio" name="work" id="w-pl"><label for="w-pl">Planner</label></div></div>
+  <div class="proj ks">
+  <div class="head"><h2 class="rise"><img class="logo" src="/assets/work/keystone-logo.png" width="64" height="64" alt="KeyStone Investment LLC logo" loading="lazy">KeyStone,<br><em>every payment in view.</em></h2><p class="lead rise" style="--i:1">A construction firm in Oman, KeyStone Investment LLC, follows its money from contract to ledger in one Windows app we built.</p></div>
   <div class="wrap">
-    <div class="c-grid four"><div class="c-card rise" style="--i:0"><h3>Orders</h3><p><span class="lab">The problem</span>Many orders from the local area, and nothing to manage them with.</p><p class="fix"><span class="lab">What we did</span>An order processing system, designed around the way the restaurant works.</p></div><div class="c-card rise" style="--i:1"><h3>Cash</h3><p><span class="lab">The problem</span>Money coming in and going out needed managing. Accounts and billing were recorded by hand.</p><p class="fix"><span class="lab">What we did</span>A cash management system on the restaurant's own web portal.</p></div><div class="c-card rise" style="--i:2"><h3>Brand</h3><p><span class="lab">The problem</span>The brand identity was inconsistent.</p><p class="fix"><span class="lab">What we did</span>One complete, consistent brand identity.</p></div><div class="c-card rise" style="--i:3"><h3>Marketing</h3><p><span class="lab">The problem</span>There was no structured marketing.</p><p class="fix"><span class="lab">What we did</span>Marketing from start to finish, with accounts managed across platforms.</p></div></div>
+    <ol class="path">
+      <li class="end rise"><h3>The problem</h3><p>Contract payments, invoices, site expenses and salaries were spread across spreadsheets and paper, so the full picture was hard to see.</p></li>
+      <li class="rise"><small>01</small><h3>Discover</h3><p>We studied how a contract is paid in stages, how site expenses and staff claims come in, and how salaries go out.</p></li>
+      <li class="rise"><small>02</small><h3>Define</h3><p>We settled on one Windows app, with separate access for admins and staff, working from the same live data.</p></li>
+      <li class="rise"><small>03</small><h3>Develop</h3><p>We built projects and contracts, a ledger with VAT, expenses with invoice photos, claims, payroll and a live dashboard.</p></li>
+      <li class="rise"><small>04</small><h3>Deliver &amp; grow</h3><p>The company uses the app for its daily money work.</p></li>
+      <li class="end done rise"><h3>The outcome</h3><p>Invoices, salaries and company data are managed, and the work runs on one app.</p></li></ol>
+    <figure class="shot rise"><img src="/assets/work/keystone-dashboard.jpg" width="1600" height="805" alt="KeyStone dashboard with contract value, net cash and expense breakdown, shown with sample data" loading="lazy"><figcaption>The app’s dashboard, shown with sample data.</figcaption></figure>
+    <figure class="say rise"><p class="say-title">What changed for KeyStone</p><ul class="wins"><li><em>Invoices</em> managed in one place</li><li><em>Salaries and pay</em> kept on record</li><li><em>Company data</em> together, not scattered</li><li><em>Daily work</em> running on one app</li></ul></figure>
+    <p class="more rise"><a class="btn dark" href="/work/keystone/">Read the full story <span aria-hidden="true">→</span></a></p>
+  </div>
+  </div>
+  <div class="proj af">
+  <div class="head"><h2 class="rise"><img class="logo" src="/assets/work/arab-foods-logo.png" width="64" height="64" alt="Arab Foods logo" loading="lazy">Arab Foods,<br><em>brought together.</em></h2><p class="lead rise" style="--i:1">A fast food restaurant, serving since 2019, with plenty of local orders and no easy way to manage everything around them.</p></div>
+  <div class="wrap">
+    <ol class="path">
+      <li class="end rise"><h3>The problem</h3><p>Plenty of local orders with nothing to manage them, billing recorded by hand, an inconsistent brand identity and no structured marketing.</p></li>
+      <li class="rise"><small>01</small><h3>Discover</h3><p>We reviewed the business end to end: its brand, its marketing, and the way orders, billing and accounts were handled.</p></li>
+      <li class="rise"><small>02</small><h3>Define</h3><p>One plan covering an order system, a cash management system, and the brand and marketing around them.</p></li>
+      <li class="rise"><small>03</small><h3>Develop</h3><p>We built a complete brand identity, order processing and cash inflow and outflow management on the restaurant’s own web portal.</p></li>
+      <li class="rise"><small>04</small><h3>Deliver &amp; grow</h3><p>Delivered ready to use, and we continue to manage its accounts across platforms.</p></li>
+      <li class="end done rise"><h3>The outcome</h3><p>Operations running smoothly.</p></li></ol>
     <figure class="say rise"><blockquote>“Working with SOLVIQX has been <em>a real pleasure.</em> They handled <em>all our operations</em> very well, and <em>everything is running smoothly.</em>”</blockquote><figcaption><b>Saifur Rehman</b>Arab Foods</figcaption></figure>
     <p class="more rise"><a class="btn dark" href="/work/arab-foods/">Read the full story <span aria-hidden="true">→</span></a></p>
+  </div>
+  </div>
+  <div class="proj pl">
+  <div class="head"><h2 class="rise"><img class="logo" src="/assets/work/planner-logo.png" width="64" height="64" alt="Planner logo" loading="lazy">Planner,<br><em>your day in one place.</em></h2><p class="lead rise" style="--i:1">Our own product: a daily planner that keeps your timetable, routine and tasks together.</p></div>
+  <div class="wrap">
+    <ol class="path">
+      <li class="end rise"><h3>The problem</h3><p>Timetables sat on paper, tasks in notes and routines in memory.</p></li>
+      <li class="rise"><small>01</small><h3>Discover</h3><p>The real difficulty was simple: telling what is on now and what comes next.</p></li>
+      <li class="rise"><small>02</small><h3>Define</h3><p>One web app, built around a Today screen that puts the day in time order.</p></li>
+      <li class="rise"><small>03</small><h3>Develop</h3><p>We built the timetable, import from a photo, one-day changes, a checklist and streaks.</p></li>
+      <li class="rise"><small>04</small><h3>Deliver &amp; grow</h3><p>Live on the web, free to use, with each person’s data visible only to them.</p></li>
+      <li class="end done rise"><h3>The outcome</h3><p>Your day on one screen.</p></li></ol>
+    <p class="more rise"><a class="btn dark" href="https://planner.solviqx.com/">Open Planner <span aria-hidden="true">→</span></a></p>
+  </div>
   </div>
 </section>

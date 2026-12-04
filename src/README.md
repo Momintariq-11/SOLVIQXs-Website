@@ -115,7 +115,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 
 ### `pages/home/06-work/`
 
-- [`work.html`](pages/home/06-work/work.html): WORK: a real project. The full story is in pages/work/arab-foods/
+- [`work.html`](pages/home/06-work/work.html): WORK: three buttons switch between KeyStone, Arab Foods (full story in pages/work/arab-foods/) and our own Planner
 - [`work.css`](pages/home/06-work/work.css): "Work": project cards and the client review (home and project pages); the two-part cards are also used on "How we work"
 
 ### `pages/home/07-measures/`
@@ -223,3 +223,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 ### `pages/work/arab-foods/`
 
 - [`arab-foods.html`](pages/work/arab-foods/arab-foods.html): WORK: the Arab Foods project story
+
+### `pages/work/keystone/`
+
+- [`keystone.html`](pages/work/keystone/keystone.html): WORK: the KeyStone project story

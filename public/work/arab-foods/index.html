@@ -3644,6 +3644,131 @@ padding: 100px 0 40px;
 .work .c-grid {
 margin-top: 56px;
 }
+.work h2 .logo {
+display: block;
+width: 64px;
+height: 64px;
+margin: 0 auto 16px;
+border-radius: 14px;
+}
+.work .head>.picks {
+display: flex;
+justify-content: center;
+gap: 30px;
+margin-top: calc(var(--mh,12vw)*-.28);
+margin-bottom: 44px;
+padding: 0 16px;
+}
+.picks input {
+position: absolute;
+opacity: 0;
+}
+.picks label {
+padding: 12px 2px;
+border-bottom: 2px solid transparent;
+font-size: 15px;
+font-weight: 700;
+color: var(--mut);
+cursor: pointer;
+}
+.picks input:checked+label {
+color: var(--char);
+border-bottom-color: var(--em);
+}
+.picks input:focus-visible+label {
+outline: 2px solid var(--em);
+outline-offset: 2px;
+}
+.work .proj {
+display: none;
+}
+.work:has(#w-ks:checked) .proj.ks,
+.work:has(#w-af:checked) .proj.af,
+.work:has(#w-pl:checked) .proj.pl {
+display: block;
+}
+.work .proj>.head>h2 {
+margin-top: 0;
+}
+.path {
+list-style: none;
+max-width: 620px;
+margin: 52px auto 0;
+padding: 0;
+}
+.path li {
+position: relative;
+padding: 0 0 34px 44px;
+}
+.path li:before {
+content: '';
+position: absolute;
+left: 5px;
+top: 6px;
+width: 11px;
+height: 11px;
+border-radius: 50%;
+border: 2px solid var(--em);
+background: var(--off);
+z-index: 1;
+}
+.path li:after {
+content: '';
+position: absolute;
+left: 11px;
+top: 6px;
+bottom: -6px;
+width: 1px;
+background: rgba(14,19,24,.16);
+}
+.path li:last-child {
+padding-bottom: 0;
+}
+.path li:last-child:after {
+display: none;
+}
+.path .end:before {
+background: var(--em);
+}
+.path small {
+display: block;
+font: 600 10px Orbitron,sans-serif;
+letter-spacing: .22em;
+color: var(--em-ink);
+margin-bottom: 4px;
+}
+.path h3 {
+font-size: 18px;
+margin-bottom: 4px;
+}
+.path p {
+color: var(--mut);
+font-size: 15px;
+}
+.path .done p {
+color: var(--char);
+font-weight: 700;
+}
+.shot {
+max-width: 980px;
+margin: 40px auto 0;
+}
+.shot img {
+display: block;
+width: 100%;
+height: auto;
+border-radius: 20px;
+border: 1px solid rgba(14,19,24,.08);
+box-shadow: var(--soft);
+}
+.shot figcaption {
+margin-top: 14px;
+text-align: center;
+font-size: 13px;
+color: var(--mut);
+}
+@media (max-width:900px) {
+}
 .say {
 max-width: 880px;
 margin: 40px auto 0;
@@ -3676,6 +3801,25 @@ color: rgba(255,255,255,.65);
 display: block;
 font-size: 16px;
 color: #fff;
+}
+.say-title {
+font: 600 10px Orbitron,sans-serif;
+letter-spacing: .22em;
+text-transform: uppercase;
+color: rgba(255,255,255,.65);
+margin-bottom: 18px;
+}
+.wins {
+list-style: none;
+padding: 0;
+font-size: clamp(17px,2vw,24px);
+font-weight: 600;
+}
+.wins li {
+padding: 14px 0;
+}
+.wins li+li {
+border-top: 1px solid rgba(255,255,255,.1);
 }
 .work .more {
 margin-top: 34px;
@@ -4100,7 +4244,7 @@ top: auto!important;
 <section class="p-top head"><svg class="mega" aria-hidden="true"><text x="50%" y="75%">WORK</text></svg><h1>Arab Foods: one identity and two working systems</h1><p class="lead">Arab Foods is a fast food restaurant, serving since 2019. SOLVIQX worked on its brand, its marketing and the systems behind its daily work.</p><nav class="crumbs" aria-label="Breadcrumb"><a href="/">SOLVIQX</a> › <span aria-current="page">Arab Foods</span></nav><div class="cta"><a class="btn em" href="/#contact">Build with us <span aria-hidden="true">→</span></a><a class="btn white" href="/services/"><span>All capabilities</span></a></div></section>
 <section class="c-block"><div class="wrap c-faq"><h2>The problem</h2><ul class="c-list"><li>Many local orders, with nothing to manage them</li><li>Money coming in and going out needed proper management</li><li>Accounts and billing recorded by hand</li><li>An inconsistent brand identity</li><li>No structured marketing</li></ul></div></section>
 <section class="c-block"><div class="wrap"><h2>How we worked, step by step</h2><div class="c-grid four"><div class="c-card rise" style="--i:0"><h3>1. Understand</h3><p>We reviewed the business from end to end: its brand, its marketing, and the way orders, billing and accounts were handled.</p></div><div class="c-card rise" style="--i:1"><h3>2. Plan</h3><p>From that review we set out one plan covering both the brand and the systems the restaurant needed.</p></div><div class="c-card rise" style="--i:2"><h3>3. Build</h3><p>We built a complete brand identity, took on the marketing, and developed an order processing system and a cash inflow and outflow system.</p></div><div class="c-card rise" style="--i:3"><h3>4. Launch and support</h3><p>Everything was delivered ready to use. Both systems run on the restaurant's own web portal, and we continue to manage its accounts across platforms.</p></div></div></div></section>
-<section class="c-block"><div class="wrap c-faq"><h2>What changed</h2><p class="c-text">Orders and money are now managed through the restaurant's own systems, the brand is clear and consistent, and its marketing is handled.</p><p class="c-by"><a href="/saas-web-app-development/">Web apps and systems</a> · <a href="/branding-design/">Branding and design</a> · <a href="/digital-marketing/">Digital marketing</a> · <a href="/partnership/">Our long-term partnership</a></p></div></section>
+<section class="c-block"><div class="wrap c-faq"><h2>What changed</h2><p class="c-text">Orders and money are now managed through the restaurant's own systems, the brand is clear and consistent, and its marketing is handled.</p><p class="c-by"><a href="/work/keystone/">KeyStone story</a> · <a href="/saas-web-app-development/">Web apps and systems</a> · <a href="/branding-design/">Branding and design</a> · <a href="/digital-marketing/">Digital marketing</a> · <a href="/partnership/">Our long-term partnership</a></p></div></section>
 <section class="c-block"><div class="wrap c-faq"><h2>In their words</h2><figure class="say rise"><blockquote>“Working with SOLVIQX has been <em>a real pleasure.</em> They handled <em>all our operations</em> very well, and <em>everything is running smoothly.</em>”</blockquote><figcaption><b>Saifur Rehman</b>Arab Foods</figcaption></figure></div></section>
 <section class="what"><div class="wrap"><h2>Have a project in mind?</h2><a class="go" href="/#contact">Build with us <span aria-hidden="true">→</span></a></div></section>
 </main>
