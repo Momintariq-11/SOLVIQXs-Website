@@ -284,38 +284,13 @@ form.done > :not(.sent,.flyer,.trail) {
   }
 }
 
-@media (min-width:1200px) {
-  .contact>.wrap {
-    max-width: 1360px;
-  }
-  .talk {
-    gap: 56px;
-    padding: 18px 18px 18px 68px;
-  }
-  .talk h2 {
-    font-size: clamp(46px,4.4vw,66px);
-  }
-  .talk .lead {
-    font-size: 20px;
-  }
-  form {
-    padding: 26px;
-    gap: 14px;
-  }
-  form input,form textarea {
-    font-size: 17px;
-    padding: 18px 22px;
-  }
-}
-
 /* the card lifts into place the first time it is reached, then stays */
 @media (prefers-reduced-motion:no-preference) {
   .js .talk {
-    transition: translate .9s var(--e),scale .9s var(--e),opacity .5s;
+    transition: translate .6s var(--e),opacity .45s;
   }
   .js .talk:not(.up) {
     opacity: 0;
-    translate: 0 120px;
-    scale: .94;
+    translate: 0 48px;
   }
 }

@@ -1,5 +1,5 @@
   /* work.js
-     Work: the green line moves to the chosen name, and choosing a name brings its card up over the heading. */
+     Work: the green line moves to the chosen name, without scrolling the page. */
   const picks = $('.picks');
   if (picks) {
     const line = () => {
@@ -9,9 +9,5 @@
     };
     new ResizeObserver(line).observe(picks);
     document.fonts.ready.then(line);
-    picks.addEventListener('change', () => {
-      line();
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      scrollTo({ top: picks.getBoundingClientRect().top + scrollY - 90, behavior: calm ? 'auto' : 'smooth' });
-    });
+    picks.addEventListener('change', line);
   }

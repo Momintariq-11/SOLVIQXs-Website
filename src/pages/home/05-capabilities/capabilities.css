@@ -291,24 +291,3 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
-/* laptops tall enough for a bigger card to stay on one screen */
-@media (min-width:1200px) and (min-height:761px) {
-  .svc {
-    width: min(1360px,calc(100% - 64px));
-    padding: 64px;
-  }
-  .svc h3 {
-    font-size: clamp(40px,3.5vw,54px);
-  }
-  .svc p {
-    font-size: 18px;
-    max-width: 500px;
-  }
-  .points b {
-    font-size: 16px;
-  }
-  .points span {
-    font-size: 14px;
-  }
-}

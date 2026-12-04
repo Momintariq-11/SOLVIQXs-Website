@@ -117,7 +117,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 
 - [`work.html`](pages/home/06-work/work.html): WORK: three buttons switch between KeyStone, Arab Foods (full story in pages/work/arab-foods/) and our own Planner
 - [`work.css`](pages/home/06-work/work.css): "Work": project cards and the client review (home and project pages); the two-part cards are also used on "How we work"
-- [`work.js`](pages/home/06-work/work.js): Work: the green line moves to the chosen name, and choosing a name brings its card up over the heading
+- [`work.js`](pages/home/06-work/work.js): Work: the green line moves to the chosen name, without scrolling the page
 
 ### `pages/home/07-measures/`
 
