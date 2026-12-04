@@ -54,7 +54,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 - [`reveal-on-scroll.css`](shared/scrolling/reveal-on-scroll.css): Pieces fading and rising in as they reach the screen (script: reveal-on-scroll.js)
 - [`remember-place.js`](shared/scrolling/remember-place.js): After a reload or Back, the page returns to where the visitor was. Browsers try this themselves, but before the page has its final height, so the place can be lost or shifted
 - [`reveal-on-scroll.js`](shared/scrolling/reveal-on-scroll.js): Elements with class "rise" come in as they reach the screen and leave again at the top or bottom
-- [`smooth-wheel-scroll.js`](shared/scrolling/smooth-wheel-scroll.js): Computers only: each wheel or trackpad push glides to its place. Phones keep their own scrolling
+- [`smooth-wheel-scroll.js`](shared/scrolling/smooth-wheel-scroll.js): Switched off: it replaced the browser's own wheel and trackpad scrolling, which made the page lag and feel stuck
 
 ### `shared/section-headings/`
 
