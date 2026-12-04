@@ -39,3 +39,7 @@
       }
       clearTimeout(timer); send.disabled = false;
     });
+
+  // the card lifts into place once; it never leaves again, so nothing moves while someone is typing
+  const talk = $('.talk');
+  if (talk) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { talk.classList.add('up'); io.disconnect(); } }, { threshold: .05 }).observe(talk);

@@ -141,3 +141,17 @@ main>.what:last-child {
     font-size: 18px;
   }
 }
+
+@media (min-width:1200px) {
+  #statement {
+    max-width: 1240px;
+    font-size: clamp(32px,2.9vw,46px);
+  }
+  #about .eye {
+    font-size: 15px;
+  }
+  #about .go {
+    padding: 17px 32px;
+    font-size: 13.5px;
+  }
+}

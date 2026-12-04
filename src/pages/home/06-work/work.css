@@ -10,22 +10,30 @@
 }
 
 /* each project's logo sits above its name */
-.work h2 .logo {
-  display: block;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 16px;
-  border-radius: 14px;
-}
-
 /* the three project buttons; the checked one decides which panel shows (no script) */
+/* the names, and one green line that takes the width of the chosen one (placed by work.js) */
 .work .head>.picks {
+  position: relative;
   display: flex;
   justify-content: center;
-  gap: 30px;
-  margin-top: calc(var(--mh,12vw)*-.28);
-  margin-bottom: 44px;
-  padding: 0 16px;
+  gap: 34px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 36px;
+  margin-bottom: 36px;
+  padding: 0;
+}
+
+.picks:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--w,0);
+  height: 2px;
+  background: var(--em);
+  transform: translateX(var(--x,0));
+  transition: transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1);
 }
 
 .picks input {
@@ -33,19 +41,21 @@
   opacity: 0;
 }
 
-/* words only: no box, a line under the chosen one */
+/* words only: no box */
 .picks label {
-  padding: 12px 2px;
-  border-bottom: 2px solid transparent;
+  display: grid;
+  place-items: center;
+  padding: 12px 6px;
   font-size: 15px;
   font-weight: 700;
+  line-height: 1.3;
   color: var(--mut);
   cursor: pointer;
+  transition: color .3s;
 }
 
 .picks input:checked+label {
   color: var(--char);
-  border-bottom-color: var(--em);
 }
 
 .picks input:focus-visible+label {
@@ -61,10 +71,127 @@
 .work:has(#w-af:checked) .proj.af,
 .work:has(#w-pl:checked) .proj.pl {
   display: block;
+  animation: proj-in .6s cubic-bezier(.22,1,.36,1);
 }
 
-.work .proj>.head>h2 {
-  margin-top: 0;
+@keyframes proj-in {
+  from {
+    opacity: 0;
+    transform: translateY(70px);
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .picks:after {
+    transition: none;
+  }
+  .work .proj {
+    animation: none!important;
+  }
+}
+
+/* one wide card per project: title, then problem, approach and outcome side by side, then the client's words */
+.work .proj>.wrap {
+  max-width: 1240px;
+}
+
+.big {
+  padding: 44px 0 36px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--soft);
+  text-align: center;
+}
+
+.big .kind {
+  font: 600 10px Orbitron,sans-serif;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.big h3 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 16px 8px;
+  font-size: clamp(28px,3vw,40px);
+}
+
+.big h3 img {
+  border-radius: 9px;
+}
+
+.big .sub {
+  padding: 0 22px;
+  font-size: 18px;
+  color: var(--mut);
+}
+
+.big .cols {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  margin-top: 32px;
+  border-block: 1px solid rgba(14,19,24,.09);
+  text-align: left;
+}
+
+.big .cols>div {
+  padding: 26px 24px;
+}
+
+.big small {
+  display: block;
+  margin-bottom: 4px;
+  font: 600 10px Orbitron,sans-serif;
+  letter-spacing: .22em;
+  color: var(--mut);
+}
+
+.big .cols>div+div {
+  border-left: 1px solid rgba(14,19,24,.09);
+}
+
+.big h4 {
+  margin-bottom: 10px;
+  font: 600 10px Orbitron,sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--em-ink);
+}
+
+.big .cols p {
+  font-size: 15px;
+}
+
+.big .word {
+  max-width: 760px;
+  margin: 30px auto 0;
+  padding: 0 22px;
+}
+
+.big blockquote {
+  margin-top: 10px;
+  font-size: clamp(17px,1.8vw,21px);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.big figcaption {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.big figcaption b {
+  display: block;
+  font-size: 15px;
+  color: var(--char);
+}
+
+.big .more {
+  margin: 28px 0 0;
 }
 
 /* each project's story: one thin line from the problem, through our four steps, to the outcome */
@@ -241,6 +368,26 @@
     padding: 34px 22px;
     border-radius: 32px;
   }
+  .work .head>.picks {
+    gap: 18px;
+  }
+  .picks label {
+    font-size: 13px;
+  }
+  .big h3 {
+    flex-direction: column;
+    font-size: 24px;
+  }
+  .big .cols {
+    grid-template-columns: 1fr;
+  }
+  .big .cols>div {
+    padding: 22px;
+  }
+  .big .cols>div+div {
+    border-left: 0;
+    border-top: 1px solid rgba(14,19,24,.09);
+  }
 }
 
 /* problem first, then what we did, inside each work card */
@@ -305,5 +452,33 @@
 @media (min-width:600px) {
   .say em {
     white-space: nowrap;
+  }
+}
+
+/* laptops and larger: use the width, and read comfortably */
+@media (min-width:1200px) {
+  .work .proj>.wrap {
+    max-width: 1400px;
+  }
+  .picks label {
+    font-size: 18px;
+  }
+  .big h3 {
+    font-size: 46px;
+  }
+  .big .sub {
+    font-size: 21px;
+  }
+  .big .cols>div {
+    padding: 30px 34px;
+  }
+  .big .cols p {
+    font-size: 17px;
+  }
+  .big blockquote {
+    font-size: 24px;
+  }
+  .big .word {
+    max-width: 920px;
   }
 }

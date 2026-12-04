@@ -133,3 +133,24 @@
     rotate: -10deg;
   }
 }
+
+@media (min-width:1200px) {
+  .flow .wrap {
+    max-width: 1440px;
+  }
+  .steps {
+    gap: 24px;
+  }
+  .steps .box {
+    padding: 38px 32px 42px;
+  }
+  .num {
+    font-size: 68px;
+  }
+  .steps h3 {
+    font-size: 26px;
+  }
+  .steps p {
+    font-size: 17px;
+  }
+}

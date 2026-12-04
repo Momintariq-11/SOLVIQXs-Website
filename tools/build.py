@@ -14,7 +14,6 @@ How a page is put together
 Styles, script and logo are written inside every page, so a page looks and works right even when a phone
 or network fails to fetch any other file.
 """
-import datetime
 import html
 import json
 import pathlib
@@ -53,6 +52,7 @@ SCRIPTS = [
         f'{HOME}/used-by-several-sections/word-by-word-text', f'{HOME}/08-founder/founder',
         f'{HOME}/03-what-we-do/what-we-do', f'{HOME}/05-capabilities/capability-cards',
         f'{HOME}/04-approach/approach', f'{HOME}/used-by-several-sections/section-links',
+        f'{HOME}/06-work/work',
     ]),
     ("$('.p-doc')", ['pages/privacy/privacy']),
     'shared/page-wiring/page-wiring', 'shared/scrolling/remember-place',
@@ -157,14 +157,7 @@ def build_page(source, css, js, sheet, colour):
     folder = source.parent.relative_to(SRC / 'pages').as_posix()
     name = SPECIAL_ADDRESSES.get(folder, f'{folder}/index.html')
     home = name == 'index.html'
-    date = re.search(r'"dateModified": "([\d-]+)"', source.read_text())
-    byline = ''
-    if date:
-        d = datetime.date.fromisoformat(date.group(1))
-        byline = ('<span>By <a href="/about/#founder" rel="author">Muhammad Momin Tariq</a>, Founder · '
-                  f'Updated <time datetime="{d}">{d.day} {d:%B %Y}</time></span>')
     values = {
-        'byline': byline,
         # the home page links to its own sections; every other page links back to the home page
         'home': '#top' if home else '/',
         'section': '#' if home else '/#',

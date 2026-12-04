@@ -425,58 +425,47 @@ Google Ads Be found when people are searching.
 Meta Ads Reach people on Facebook and Instagram.
 Email Newsletters and follow-ups that bring them back.
 Social media A planned calendar, posts and replies.
-KeyStone Arab Foods Planner
-KeyStone, every payment in view.
-A construction firm in Oman, KeyStone Investment LLC, follows its money from contract to ledger in one Windows app we built.
-The problem
-Contract payments, invoices, site expenses and salaries were spread across spreadsheets and paper, so the full picture was hard to see.
+Real work, in daily use.
+What was getting in the way, what we did about it, and where it stands now.
+KeyStone Investment Arab Foods Planner
+Windows app · Construction · Oman
+KeyStone Investment LLC
+Contracts, expenses and payroll in one desktop app
 01 Discover
-We studied how a contract is paid in stages, how site expenses and staff claims come in, and how salaries go out.
+Payments, invoices, expenses and salaries sat in spreadsheets and paper.
 02 Define
-We settled on one Windows app, with separate access for admins and staff, working from the same live data.
+One Windows app, with separate access for admins and staff.
 03 Develop
-We built projects and contracts, a ledger with VAT, expenses with invoice photos, claims, payroll and a live dashboard.
+A ledger with VAT, expenses with invoice photos, claims, payroll and a dashboard.
 04 Deliver & grow
-The company uses the app for its daily money work.
-The outcome
-Invoices, salaries and company data are managed, and the work runs on one app.
-The app’s dashboard, shown with sample data.
-What changed for KeyStone
-Invoices managed in one place
-Salaries and pay kept on record
-Company data together, not scattered
-Daily work running on one app
+In daily use, and we continue to manage it, checking the dashboard with them.
+Review
+“We were glad to work with SOLVIQX. Communication was easy, they understood our problems and worked around them to find solutions, and they updated us at every milestone. They delivered our project well and ahead of the timeline, and we look forward to taking our work together further.” KeyStone Investment LLC
 Read the full story →
-Arab Foods, brought together.
-A fast food restaurant, serving since 2019, with plenty of local orders and no easy way to manage everything around them.
-The problem
-Plenty of local orders with nothing to manage them, billing recorded by hand, an inconsistent brand identity and no structured marketing.
+Brand and business systems · Restaurant
+Arab Foods
+Orders, cash and brand for a fast food restaurant
 01 Discover
-We reviewed the business end to end: its brand, its marketing, and the way orders, billing and accounts were handled.
+Orders had nothing to manage them, billing was by hand and the brand was inconsistent.
 02 Define
-One plan covering an order system, a cash management system, and the brand and marketing around them.
+One plan for orders, cash, the brand and the marketing around them.
 03 Develop
-We built a complete brand identity, order processing and cash inflow and outflow management on the restaurant’s own web portal.
+A complete brand identity, plus order and cash management on its own web portal.
 04 Deliver & grow
-Delivered ready to use, and we continue to manage its accounts across platforms.
-The outcome
-Operations running smoothly.
-“Working with SOLVIQX has been a real pleasure. They handled all our operations very well, and everything is running smoothly. ” Saifur Rehman Arab Foods
+Running smoothly, and we continue to manage its accounts across platforms.
+“Working with SOLVIQX has been a real pleasure. They handled all our operations very well, and everything is running smoothly.” Saifur Rehman Founder
 Read the full story →
-Planner, your day in one place.
-Our own product: a daily planner that keeps your timetable, routine and tasks together.
-The problem
+Our own product · Web app
+Planner
+Your timetable, routine and tasks on one screen
+01 Discover
 Timetables sat on paper, tasks in notes and routines in memory.
-01 Discover
-The real difficulty was simple: telling what is on now and what comes next.
 02 Define
-One web app, built around a Today screen that puts the day in time order.
+One web app, built around a Today screen in time order.
 03 Develop
-We built the timetable, import from a photo, one-day changes, a checklist and streaks.
+Timetable, import from a photo, one-day changes, a checklist and streaks.
 04 Deliver & grow
-Live on the web, free to use, with each person’s data visible only to them.
-The outcome
-Your day on one screen.
+Live on the web, free to use, with your data visible only to you.
 Open Planner →
 Measured by what matters.
 The numbers we hold ourselves to.
@@ -1219,7 +1208,7 @@ We settled on one Windows app, with separate access for admins and staff, workin
 03 Develop
 We built projects and contracts, a ledger with VAT, expenses with invoice photos, claims, payroll and a live dashboard.
 04 Deliver & grow
-The company uses the app for its daily money work.
+The company uses the app for its daily money work, and we continue to manage it, checking the dashboard with them.
 The outcome
 Invoices, salaries and company data are managed, and the work runs on one app.
 What is inside the app

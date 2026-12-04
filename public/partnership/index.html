@@ -2234,6 +2234,19 @@ margin-top: 34px;
 font-size: 18px;
 }
 }
+@media (min-width:1200px) {
+#statement {
+max-width: 1240px;
+font-size: clamp(32px,2.9vw,46px);
+}
+#about .eye {
+font-size: 15px;
+}
+#about .go {
+padding: 17px 32px;
+font-size: 13.5px;
+}
+}
 .services {
 background: #fff;
 padding-top: 130px;
@@ -2488,6 +2501,25 @@ opacity: .55;
 text-decoration: underline;
 text-underline-offset: 3px;
 }
+@media (min-width:1200px) and (min-height:761px) {
+.svc {
+width: min(1360px,calc(100% - 64px));
+padding: 64px;
+}
+.svc h3 {
+font-size: clamp(40px,3.5vw,54px);
+}
+.svc p {
+font-size: 18px;
+max-width: 500px;
+}
+.points b {
+font-size: 16px;
+}
+.points span {
+font-size: 14px;
+}
+}
 .flow {
 padding: 120px 0 130px;
 background: var(--off);
@@ -2600,6 +2632,26 @@ translate: 0 100px;
 translate: 0 0;
 scale: .5;
 rotate: -10deg;
+}
+}
+@media (min-width:1200px) {
+.flow .wrap {
+max-width: 1440px;
+}
+.steps {
+gap: 24px;
+}
+.steps .box {
+padding: 38px 32px 42px;
+}
+.num {
+font-size: 68px;
+}
+.steps h3 {
+font-size: 26px;
+}
+.steps p {
+font-size: 17px;
 }
 }
 .founder {
@@ -3126,6 +3178,39 @@ font-size: 11px;
 letter-spacing: .06em;
 }
 }
+@media (min-width:1200px) {
+.contact>.wrap {
+max-width: 1360px;
+}
+.talk {
+gap: 56px;
+padding: 18px 18px 18px 68px;
+}
+.talk h2 {
+font-size: clamp(46px,4.4vw,66px);
+}
+.talk .lead {
+font-size: 20px;
+}
+form {
+padding: 26px;
+gap: 14px;
+}
+form input,form textarea {
+font-size: 17px;
+padding: 18px 22px;
+}
+}
+@media (prefers-reduced-motion:no-preference) {
+.js .talk {
+transition: translate .9s var(--e),scale .9s var(--e),opacity .5s;
+}
+.js .talk:not(.up) {
+opacity: 0;
+translate: 0 120px;
+scale: .94;
+}
+}
 footer {
 position: relative;
 margin-top: -44px;
@@ -3259,9 +3344,6 @@ width: calc(100vw - 8px);
 margin-top: 30px;
 }
 }
-.fend > span { display: block; }
-.fend a { color: inherit; text-decoration: underline; }
-.fend time { white-space: nowrap; }
 .p-top {
 padding: 150px 0 64px;
 }
@@ -3644,36 +3726,45 @@ padding: 100px 0 40px;
 .work .c-grid {
 margin-top: 56px;
 }
-.work h2 .logo {
-display: block;
-width: 64px;
-height: 64px;
-margin: 0 auto 16px;
-border-radius: 14px;
-}
 .work .head>.picks {
+position: relative;
 display: flex;
 justify-content: center;
-gap: 30px;
-margin-top: calc(var(--mh,12vw)*-.28);
-margin-bottom: 44px;
-padding: 0 16px;
+gap: 34px;
+width: fit-content;
+max-width: 100%;
+margin-top: 36px;
+margin-bottom: 36px;
+padding: 0;
+}
+.picks:after {
+content: '';
+position: absolute;
+bottom: 0;
+left: 0;
+width: var(--w,0);
+height: 2px;
+background: var(--em);
+transform: translateX(var(--x,0));
+transition: transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1);
 }
 .picks input {
 position: absolute;
 opacity: 0;
 }
 .picks label {
-padding: 12px 2px;
-border-bottom: 2px solid transparent;
+display: grid;
+place-items: center;
+padding: 12px 6px;
 font-size: 15px;
 font-weight: 700;
+line-height: 1.3;
 color: var(--mut);
 cursor: pointer;
+transition: color .3s;
 }
 .picks input:checked+label {
 color: var(--char);
-border-bottom-color: var(--em);
 }
 .picks input:focus-visible+label {
 outline: 2px solid var(--em);
@@ -3686,9 +3777,107 @@ display: none;
 .work:has(#w-af:checked) .proj.af,
 .work:has(#w-pl:checked) .proj.pl {
 display: block;
+animation: proj-in .6s cubic-bezier(.22,1,.36,1);
 }
-.work .proj>.head>h2 {
-margin-top: 0;
+@keyframes proj-in {
+from {
+opacity: 0;
+transform: translateY(70px);
+}
+}
+@media (prefers-reduced-motion:reduce) {
+.picks:after {
+transition: none;
+}
+.work .proj {
+animation: none!important;
+}
+}
+.work .proj>.wrap {
+max-width: 1240px;
+}
+.big {
+padding: 44px 0 36px;
+border-radius: 28px;
+background: #fff;
+box-shadow: var(--soft);
+text-align: center;
+}
+.big .kind {
+font: 600 10px Orbitron,sans-serif;
+letter-spacing: .2em;
+text-transform: uppercase;
+color: var(--mut);
+}
+.big h3 {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 12px;
+margin: 14px 16px 8px;
+font-size: clamp(28px,3vw,40px);
+}
+.big h3 img {
+border-radius: 9px;
+}
+.big .sub {
+padding: 0 22px;
+font-size: 18px;
+color: var(--mut);
+}
+.big .cols {
+display: grid;
+grid-template-columns: repeat(4,minmax(0,1fr));
+margin-top: 32px;
+border-block: 1px solid rgba(14,19,24,.09);
+text-align: left;
+}
+.big .cols>div {
+padding: 26px 24px;
+}
+.big small {
+display: block;
+margin-bottom: 4px;
+font: 600 10px Orbitron,sans-serif;
+letter-spacing: .22em;
+color: var(--mut);
+}
+.big .cols>div+div {
+border-left: 1px solid rgba(14,19,24,.09);
+}
+.big h4 {
+margin-bottom: 10px;
+font: 600 10px Orbitron,sans-serif;
+letter-spacing: .22em;
+text-transform: uppercase;
+color: var(--em-ink);
+}
+.big .cols p {
+font-size: 15px;
+}
+.big .word {
+max-width: 760px;
+margin: 30px auto 0;
+padding: 0 22px;
+}
+.big blockquote {
+margin-top: 10px;
+font-size: clamp(17px,1.8vw,21px);
+font-weight: 600;
+line-height: 1.6;
+}
+.big figcaption {
+margin-top: 14px;
+font-size: 13px;
+color: var(--mut);
+}
+.big figcaption b {
+display: block;
+font-size: 15px;
+color: var(--char);
+}
+.big .more {
+margin: 28px 0 0;
 }
 .path {
 list-style: none;
@@ -3836,6 +4025,26 @@ margin-top: 36px;
 padding: 34px 22px;
 border-radius: 32px;
 }
+.work .head>.picks {
+gap: 18px;
+}
+.picks label {
+font-size: 13px;
+}
+.big h3 {
+flex-direction: column;
+font-size: 24px;
+}
+.big .cols {
+grid-template-columns: 1fr;
+}
+.big .cols>div {
+padding: 22px;
+}
+.big .cols>div+div {
+border-left: 0;
+border-top: 1px solid rgba(14,19,24,.09);
+}
 }
 .work .c-card .lab,
 .pair .c-card .lab {
@@ -3886,6 +4095,32 @@ font-size: 1.1em;
 @media (min-width:600px) {
 .say em {
 white-space: nowrap;
+}
+}
+@media (min-width:1200px) {
+.work .proj>.wrap {
+max-width: 1400px;
+}
+.picks label {
+font-size: 18px;
+}
+.big h3 {
+font-size: 46px;
+}
+.big .sub {
+font-size: 21px;
+}
+.big .cols>div {
+padding: 30px 34px;
+}
+.big .cols p {
+font-size: 17px;
+}
+.big blockquote {
+font-size: 24px;
+}
+.big .word {
+max-width: 920px;
 }
 }
 .count {
@@ -4277,7 +4512,7 @@ top: auto!important;
     </div>
     <!-- the large name, then the copyright line -->
     <div class="giant" aria-hidden="true"><div class="sink"><span style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 119%22 width=%22800%22 height=%22119%22%3E%3Cdefs%3E%3ClinearGradient id=%22silver%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%2211%22 x2=%220%22 y2=%2299%22%3E%3Cstop offset=%220%22 stop-color=%22%23FFFFFF%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%23DCE1E4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23B4BCC1%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22green%22 gradientUnits=%22userSpaceOnUse%22 x1=%220%22 y1=%2211%22 x2=%220%22 y2=%2299%22%3E%3Cstop offset=%220%22 stop-color=%22%236FF0BE%22/%3E%3Cstop offset=%220.5%22 stop-color=%22%2313C98A%22/%3E%3Cstop offset=%221%22 stop-color=%22%230FA874%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill=%22url(%23silver)%22 fill-rule=%22evenodd%22 d=%22M30 12H125.9V32.9H39.6C35.8 32.9 33.8 35 33.8 37.9C33.8 40.8 35.8 42.9 39.6 42.9H108.4C120.6 42.9 128.7 50.8 128.7 62.4V79.4C128.7 91 120.6 98.9 108.4 98.9H9.6V75.6H99.2C102.8 75.6 104.9 73.4 104.9 70.3C104.9 67.2 102.8 65.1 99.2 65.1H30.2C17.7 65.1 9.5 56.8 9.5 44.6V32.4C9.5 20.2 17.7 12 30 12ZM159 12H237.8C250.8 12 259.8 21 259.8 34V76.9C259.8 89.9 250.8 98.9 237.8 98.9H159C146 98.9 137 89.9 137 76.9V34C137 21 146 12 159 12ZM169 32.9C164.4 32.9 161.6 35.8 161.6 40.4V68.1C161.6 72.7 164.4 75.6 169 75.6H227.4C232 75.6 234.8 72.7 234.8 68.1V40.4C234.8 35.8 232 32.9 227.4 32.9ZM269.2 12H294.1V75.5H360.6L378 98.9H269.2ZM337.6 12H367.5L406.7 71L446.4 12H475L416.8 98.6H396ZM479.7 12H504.8V98.6H479.7ZM536.5 12H619.6C632.6 12 641.6 21 641.6 34V66C641.6 75.5 638.8 82.8 634.4 88.2C633.2 89.6 631.9 89.5 630.8 88.2L616.9 71.3V40.4C616.9 35.8 614 32.9 609.4 32.9H546.3C541.7 32.9 538.9 35.8 538.9 40.4V68.1C538.9 72.7 541.7 75.6 546.3 75.6H579.6L568.9 63C568.4 62.3 568.7 61.9 569.6 61.9H598.5L638.2 109C638.7 109.8 638.4 110.4 637.4 110.4H608.6L601.4 102.2C599.4 100 597 98.9 594 98.9H536.5C523.5 98.9 514.5 89.9 514.5 76.9V34C514.5 21 523.5 12 536.5 12Z%22/%3E%3Cpath fill=%22url(%23green)%22 d=%22M643.8 11H686.5L717.5 36.2L748.2 11H789.8L738 55L790 98.9H748.2L718 73.6L684.2 98.9H643.2L694.6 54.7Z%22/%3E%3C/svg%3E&quot;)"></span></div></div>
-    <div class="fend"><span>© <span id="year">2026</span> solviqx.com. All rights reserved.</span><span>By <a href="/about/#founder" rel="author">Muhammad Momin Tariq</a>, Founder · Updated <time datetime="2026-12-01">1 December 2026</time></span></div>
+    <div class="fend"><span>© <span id="year">2026</span> solviqx.com. All rights reserved.</span></div>
   </div>
 </footer>
 <script id="site-js">
@@ -4654,6 +4889,8 @@ top: auto!important;
       }
       clearTimeout(timer); send.disabled = false;
     });
+  const talk = $('.talk');
+  if (talk) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { talk.classList.add('up'); io.disconnect(); } }, { threshold: .05 }).observe(talk);
     const perWord = (el, base) => { let i = 0; el.innerHTML = [...el.childNodes].map((n) => n.nodeName === 'BR' ? '<br>' : n.textContent.split(/[ \t\n]+/).filter(Boolean).map((w) => `<span class="${base}${n.className || ''}" style="--i:${i++}">${w}</span>`).join(' ')).join(' '); return $$('span', el); };
     const quote = $('#quote'), words = perWord(quote, 'w ');
     let reached = 0;  // how far the note has darkened (0 to 1)
@@ -4712,6 +4949,21 @@ top: auto!important;
       const card = location.hash.match(/^#service-([0-6])$/);
       if (card) goCraft(+card[1], 'instant'); else document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     }));
+  const picks = $('.picks');
+  if (picks) {
+    const line = () => {
+      const l = picks.querySelector('input:checked + label');
+      picks.style.setProperty('--x', l.offsetLeft + 'px');
+      picks.style.setProperty('--w', l.offsetWidth + 'px');
+    };
+    new ResizeObserver(line).observe(picks);
+    document.fonts.ready.then(line);
+    picks.addEventListener('change', () => {
+      line();
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      scrollTo({ top: picks.getBoundingClientRect().top + scrollY - 90, behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
   }
   if ($('.p-doc')) {
     const marks = $$('.p-toc a'), blocks = $$('.p-doc section');
