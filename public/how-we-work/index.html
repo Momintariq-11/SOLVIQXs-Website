@@ -3720,20 +3720,20 @@ animation: none!important;
 .work .proj>.wrap {
 max-width: 1100px;
 }
-.big {
+.wk {
 padding: 30px 0 26px;
 border-radius: 28px;
 background: #fff;
 box-shadow: var(--soft);
 text-align: center;
 }
-.big .kind {
+.wk .kind {
 font: 600 10px Orbitron,sans-serif;
 letter-spacing: .2em;
 text-transform: uppercase;
 color: var(--mut);
 }
-.big h3 {
+.wk h3 {
 display: flex;
 align-items: center;
 justify-content: center;
@@ -3741,66 +3741,66 @@ gap: 12px;
 margin: 14px 16px 8px;
 font-size: clamp(24px,2.4vw,32px);
 }
-.big h3 img {
+.wk h3 img {
 border-radius: 9px;
 }
-.big .sub {
+.wk .sub {
 padding: 0 22px;
 font-size: 18px;
 color: var(--mut);
 }
-.big .cols {
+.wk .cols {
 display: grid;
 grid-template-columns: repeat(4,minmax(0,1fr));
 margin-top: 22px;
 border-block: 1px solid rgba(14,19,24,.09);
 text-align: left;
 }
-.big .cols>div {
+.wk .cols>div {
 padding: 20px 22px;
 }
-.big small {
+.wk small {
 display: block;
 margin-bottom: 4px;
 font: 600 10px Orbitron,sans-serif;
 letter-spacing: .22em;
 color: var(--mut);
 }
-.big .cols>div+div {
+.wk .cols>div+div {
 border-left: 1px solid rgba(14,19,24,.09);
 }
-.big h4 {
+.wk h4 {
 margin-bottom: 10px;
 font: 600 10px Orbitron,sans-serif;
 letter-spacing: .22em;
 text-transform: uppercase;
 color: var(--em-ink);
 }
-.big .cols p {
+.wk .cols p {
 font-size: 15px;
 }
-.big .word {
+.wk .word {
 max-width: 760px;
 margin: 20px auto 0;
 padding: 0 22px;
 }
-.big blockquote {
+.wk blockquote {
 margin-top: 10px;
 font-size: clamp(16px,1.25vw,18px);
 font-weight: 600;
 line-height: 1.55;
 }
-.big figcaption {
+.wk figcaption {
 margin-top: 14px;
 font-size: 13px;
 color: var(--mut);
 }
-.big figcaption b {
+.wk figcaption b {
 display: block;
 font-size: 15px;
 color: var(--char);
 }
-.big .more {
+.wk .more {
 margin: 20px 0 0;
 }
 .path {
@@ -3955,17 +3955,17 @@ gap: 18px;
 .picks label {
 font-size: 13px;
 }
-.big h3 {
+.wk h3 {
 flex-direction: column;
 font-size: 24px;
 }
-.big .cols {
+.wk .cols {
 grid-template-columns: 1fr;
 }
-.big .cols>div {
+.wk .cols>div {
 padding: 22px;
 }
-.big .cols>div+div {
+.wk .cols>div+div {
 border-left: 0;
 border-top: 1px solid rgba(14,19,24,.09);
 }
@@ -4353,13 +4353,13 @@ font-size: clamp(26px,2.5vw,38px);
 .talk h2 {
 font-size: clamp(36px,3.8vw,54px);
 }
-.steps h3,.big .sub {
+.steps h3,.wk .sub {
 font-size: 22px;
 }
-.svc h3,.big h3 {
+.svc h3,.wk h3 {
 font-size: clamp(30px,2.8vw,40px);
 }
-.steps p,.svc p,.big .cols p,form input,form textarea {
+.steps p,.svc p,.wk .cols p,form input,form textarea {
 font-size: 16px;
 }
 .points b {
@@ -4368,7 +4368,7 @@ font-size: 15px;
 .points span {
 font-size: 14px;
 }
-.big .kind,.big small,.big h4 {
+.wk .kind,.wk small,.wk h4 {
 font-size: 11px;
 }
 .flow .wrap,.contact>.wrap,.work .proj>.wrap {
@@ -4931,6 +4931,22 @@ top: auto!important;
     new ResizeObserver(line).observe(picks);
     document.fonts.ready.then(line);
     picks.addEventListener('change', line);
+  }
+  const head = $('.work > .head');
+  if (head) {
+    let waiting = false;
+    const fade = () => {
+      waiting = false;
+      const card = $$('.work .wk').find((c) => c.offsetHeight);
+      if (!card) return;
+      const stuck = getComputedStyle(head).position === 'sticky';
+      const covered = stuck ? (head.getBoundingClientRect().bottom - card.getBoundingClientRect().top) / (head.offsetHeight * .45) : 0;
+      head.style.opacity = 1 - Math.min(1, Math.max(0, covered));
+      head.style.visibility = covered >= 1 ? 'hidden' : '';
+    };
+    addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(fade); } }, { passive: true });
+    addEventListener('resize', fade);
+    fade();
   }
   }
   if ($('.p-doc')) {

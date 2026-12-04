@@ -20,14 +20,14 @@
     font-size: clamp(36px,3.8vw,54px);
   }
   /* 3. card headings */
-  .steps h3,.big .sub {
+  .steps h3,.wk .sub {
     font-size: 22px;
   }
-  .svc h3,.big h3 {
+  .svc h3,.wk h3 {
     font-size: clamp(30px,2.8vw,40px);
   }
   /* 4. body */
-  .steps p,.svc p,.big .cols p,form input,form textarea {
+  .steps p,.svc p,.wk .cols p,form input,form textarea {
     font-size: 16px;
   }
   .points b {
@@ -37,7 +37,7 @@
   .points span {
     font-size: 14px;
   }
-  .big .kind,.big small,.big h4 {
+  .wk .kind,.wk small,.wk h4 {
     font-size: 11px;
   }
   /* one content width, so the sides line up from section to section */

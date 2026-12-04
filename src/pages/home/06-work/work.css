@@ -95,7 +95,7 @@
   max-width: 1100px;
 }
 
-.big {
+.wk {
   padding: 30px 0 26px;
   border-radius: 28px;
   background: #fff;
@@ -103,14 +103,14 @@
   text-align: center;
 }
 
-.big .kind {
+.wk .kind {
   font: 600 10px Orbitron,sans-serif;
   letter-spacing: .2em;
   text-transform: uppercase;
   color: var(--mut);
 }
 
-.big h3 {
+.wk h3 {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -119,17 +119,17 @@
   font-size: clamp(24px,2.4vw,32px);
 }
 
-.big h3 img {
+.wk h3 img {
   border-radius: 9px;
 }
 
-.big .sub {
+.wk .sub {
   padding: 0 22px;
   font-size: 18px;
   color: var(--mut);
 }
 
-.big .cols {
+.wk .cols {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
   margin-top: 22px;
@@ -137,11 +137,11 @@
   text-align: left;
 }
 
-.big .cols>div {
+.wk .cols>div {
   padding: 20px 22px;
 }
 
-.big small {
+.wk small {
   display: block;
   margin-bottom: 4px;
   font: 600 10px Orbitron,sans-serif;
@@ -149,11 +149,11 @@
   color: var(--mut);
 }
 
-.big .cols>div+div {
+.wk .cols>div+div {
   border-left: 1px solid rgba(14,19,24,.09);
 }
 
-.big h4 {
+.wk h4 {
   margin-bottom: 10px;
   font: 600 10px Orbitron,sans-serif;
   letter-spacing: .22em;
@@ -161,36 +161,36 @@
   color: var(--em-ink);
 }
 
-.big .cols p {
+.wk .cols p {
   font-size: 15px;
 }
 
-.big .word {
+.wk .word {
   max-width: 760px;
   margin: 20px auto 0;
   padding: 0 22px;
 }
 
-.big blockquote {
+.wk blockquote {
   margin-top: 10px;
   font-size: clamp(16px,1.25vw,18px);
   font-weight: 600;
   line-height: 1.55;
 }
 
-.big figcaption {
+.wk figcaption {
   margin-top: 14px;
   font-size: 13px;
   color: var(--mut);
 }
 
-.big figcaption b {
+.wk figcaption b {
   display: block;
   font-size: 15px;
   color: var(--char);
 }
 
-.big .more {
+.wk .more {
   margin: 20px 0 0;
 }
 
@@ -374,17 +374,17 @@
   .picks label {
     font-size: 13px;
   }
-  .big h3 {
+  .wk h3 {
     flex-direction: column;
     font-size: 24px;
   }
-  .big .cols {
+  .wk .cols {
     grid-template-columns: 1fr;
   }
-  .big .cols>div {
+  .wk .cols>div {
     padding: 22px;
   }
-  .big .cols>div+div {
+  .wk .cols>div+div {
     border-left: 0;
     border-top: 1px solid rgba(14,19,24,.09);
   }
