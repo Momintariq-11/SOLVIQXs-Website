@@ -37,7 +37,7 @@ STYLES = [
     f'{HOME}/08-founder/founder', f'{HOME}/09-questions/questions', f'{HOME}/10-contact/contact',
     'shared/footer/footer', 'pages/privacy/privacy', 'shared/content-pages/content-pages', f'{HOME}/06-work/work',
     'pages/partnership/partnership', f'{HOME}/07-measures/measures', 'shared/scrolling/menu-link-landings',
-    'shared/silver-headings/silver-headings', 'shared/reduced-motion/reduced-motion',
+    'shared/silver-headings/silver-headings', 'shared/type-scale/type-scale', 'shared/reduced-motion/reduced-motion',
 ]
 
 # Script files, in order. A pair (condition, files) runs those files only on pages that match.

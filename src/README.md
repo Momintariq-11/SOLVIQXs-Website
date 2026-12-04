@@ -71,6 +71,10 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 - [`top-bar.css`](shared/top-bar/top-bar.css): The top bar on every page: logo, page names, project button and the phone menu
 - [`menu-highlight.js`](shared/top-bar/menu-highlight.js): Which top bar name shows in green
 
+### `shared/type-scale/`
+
+- [`type-scale.css`](shared/type-scale/type-scale.css): Laptops and larger: one ladder for the home page. Section heading, then line under it, card heading, body, small print. Phones keep their own sizes
+
 ## Home page (`pages/home/`)
 
 ### `pages/home/`
