@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="125 35 690 690">
+<rect x="125" y="35" width="690" height="690" fill="#FAF9FD"/>
+<path fill="#0F2680" d="M185 455A285 290 0 0 1 755 455H665A195 198 0 0 0 275 455Z"/>
+<path fill="#0F2680" d="M286 455A184 187 0 0 1 654 455H628A158 160 0 0 0 312 455Z"/>
+<path stroke="#FAF9FD" stroke-width="8" d="M245 268L343 345M697 268L599 345"/>
+<path fill="#E8472A" stroke="#FAF9FD" stroke-width="10" stroke-linejoin="round" d="M418 102H524Q537 102 535 116L507 308Q505 320 494 320H448Q437 320 435 308L407 116Q405 102 418 102Z"/>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="700" text-anchor="middle">
+<text x="472" y="567" font-size="104" fill="#E8472A" textLength="548" lengthAdjust="spacingAndGlyphs">KEYSTONE</text>
+<text x="470" y="650" font-size="64" fill="#0F2680" textLength="556" lengthAdjust="spacingAndGlyphs">INVESTMENT LLC</text>
+</g>
+</svg>
