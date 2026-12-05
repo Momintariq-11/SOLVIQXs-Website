@@ -130,7 +130,7 @@ This map is written by `python3 tools/build.py` from the first comment in each f
 
 ### `pages/home/08-founder/`
 
-- [`founder.html`](pages/home/08-founder/founder.html): VISION: the founder's note; class "hl" shows in emerald
+- [`founder.html`](pages/home/08-founder/founder.html): FOUNDER: the founder's note; class "hl" shows in emerald
 - [`founder.css`](pages/home/08-founder/founder.css): Home page "Vision": the founder's note and signature
 - [`founder.js`](pages/home/08-founder/founder.js): The founder's note darkens word by word on the way down, stays dark on the way up, and replays on the next visit from above
 
