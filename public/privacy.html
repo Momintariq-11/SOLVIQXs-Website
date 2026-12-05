@@ -2670,7 +2670,8 @@ transform: scale(1.07);
 }
 .sign b {
 margin-top: 18px;
-font-size: 18px;
+font: 600 17px Orbitron,sans-serif;
+letter-spacing: .05em;
 }
 .sign span {
 font-size: 14px;
@@ -4040,6 +4041,25 @@ top: 0;
 .work .proj {
 margin-top: 0;
 }
+}
+.wk blockquote:before,.wk blockquote:after {
+font-family: 'Instrument Serif',serif;
+font-weight: 400;
+font-size: 2em;
+line-height: 0;
+vertical-align: -.28em;
+color: var(--em);
+}
+.wk blockquote:before {
+content: "\201C";
+margin-right: .08em;
+}
+.wk blockquote:after {
+content: "\201D";
+margin-left: .08em;
+}
+.wk blockquote .hl {
+color: var(--em-ink);
 }
 .count {
 max-width: 880px;

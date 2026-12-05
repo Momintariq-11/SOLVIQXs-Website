@@ -81,7 +81,8 @@
 
 .sign b {
   margin-top: 18px;
-  font-size: 18px;
+  font: 600 17px Orbitron,sans-serif;
+  letter-spacing: .05em;
 }
 
 .sign span {
